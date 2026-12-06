@@ -1,8 +1,14 @@
 services:
-  sathi:
+  kiranpath:
     build: .
     ports:
-      - "3000:3000"
+      - "3001:3000"
+    environment:
+      # Sathi is optional. Leave these empty to run the bank without it.
+      SATHI_URL: ${SATHI_URL:-}
+      SATHI_SITE_ID: ${SATHI_SITE_ID:-}
+      SATHI_PAIRING_CODE: ${SATHI_PAIRING_CODE:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3001}
     volumes:
       - bank-data:/app/data
 volumes:
