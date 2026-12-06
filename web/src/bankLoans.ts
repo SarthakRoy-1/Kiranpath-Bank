@@ -23,7 +23,7 @@ function offered(page: BankPage): Node[] {
       el('div', {}, el('strong', { textContent: money.format(o.amount) }), el('span', { textContent: monthsLabel(page, o.tenureMonths) })),
       el('div', {}, el('strong', { textContent: money.format(o.kfs.emi) }), el('span', { textContent: t('perMonth') })),
       el('small', { textContent: `${t('apr')} ${o.kfs.apr}% · ${t('totalPayable')} ${money.format(o.kfs.totalPayable)}` })))),
-    el('a', { href: '#', className: 'button', textContent: t('start') }),
+    el('a', { id: 'loans-start', href: '#', className: 'button', textContent: t('start') }),
     card(t('simpleSteps'), steps([[t('stepTell'), t('stepTellText')], [t('stepCheck'), t('stepCheckText')], [t('stepSign'), t('stepSignText')]])),
     card(t('importantTitle'), el('div', {}, more(t('safetyTitle'), '#help/safety'), more(t('faqTitle'), '#help/questions'), more(t('docsTitle'), '#help/papers')),
       el('p', { className: 'hint', textContent: footnote })),
@@ -71,7 +71,6 @@ function repayments(page: BankPage, loan: Loan): HTMLElement {
 function loanCard(page: BankPage, loan: Loan): HTMLElement {
   const t = words(page)
   const box = el('div', { className: 'card' })
-  if (!loan.closed) box.dataset.sathi = 'loan'
   const title = `${t('loanName')} LN-${1000 + loan.id}`
   const left = outstanding(loan)
   box.append(el('h2', { textContent: title }),
@@ -95,7 +94,8 @@ export function loans(page: BankPage): Node[] {
   const taken = [...page.account.loans].reverse()
   const body = view === 'calculator' ? calculator(page)
     : view !== 'mine' ? offered(page)
-      : taken.length ? [el('div', { className: 'page-list' }, ...taken.map((loan) => loanCard(page, loan)))]
-        : [el('p', { className: 'hint', textContent: t('noLoans') }), el('a', { href: '#', className: 'button', textContent: t('start') })]
+      : [card(t('outstanding'), el('p', { id: 'loans-outstanding', className: 'figure', textContent: money.format(taken.reduce((sum, loan) => sum + outstanding(loan), 0)) })),
+        ...(taken.length ? [el('div', { className: 'page-list' }, ...taken.map((loan) => loanCard(page, loan)))]
+          : [el('p', { className: 'hint', textContent: t('noLoans') }), el('a', { href: '#', className: 'button', textContent: t('start') })])]
   return [innerTabs('loans', view, [['', t('loanOffers')], ['mine', t('myLoans')], ['calculator', t('calculator')]]), ...body]
 }

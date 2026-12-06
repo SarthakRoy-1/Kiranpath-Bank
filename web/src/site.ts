@@ -15,8 +15,9 @@ export const rows = (name: IconName[], texts: string[]) => el('ul', { className:
 export const disclosure = (id: string, title: string, ...children: Node[]) =>
   el('details', { id, className: 'more' }, el('summary', { textContent: title }), el('div', { className: 'more-body' }, ...children))
 
-export const terms = (list: [string, string][]) =>
-  el('dl', {}, ...list.map(([name, value]) => el('div', {}, el('dt', { textContent: name }), el('dd', { textContent: value }))))
+/** Name and value pairs. `ids` gives the value of each row a stable id, for the figures that Sathi may read out. */
+export const terms = (list: [string, string][], ids: string[] = []) =>
+  el('dl', {}, ...list.map(([name, value], i) => el('div', {}, el('dt', { textContent: name }), el('dd', { textContent: value, ...(ids[i] ? { id: ids[i] } : {}) }))))
 
 export const logo = () => el('img', { src: '/logo.svg', alt: '', width: 44, height: 44, className: 'logo' })
 

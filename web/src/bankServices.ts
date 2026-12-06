@@ -20,12 +20,11 @@ export function services(page: BankPage): Node[] {
       error.textContent = t(refusal)
     }, 'button secondary')
     node.disabled = done
+    node.id = `request-${topic}`
     return node
   }
   const cheque = card(t('chequeTitle'), ...CHEQUE_BOOKS.map(ask))
   const complaint = card(t('complaintTitle'), ...COMPLAINTS.map(ask))
-  cheque.dataset.sathi = 'cheque'
-  complaint.dataset.sathi = 'complaint'
   return [
     cheque,
     complaint,

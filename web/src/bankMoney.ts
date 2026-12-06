@@ -46,7 +46,7 @@ export function accounts(page: BankPage): Node[] {
   const list = el('div', {})
   const filters: [string, (amount: number) => boolean][] = [['filterAll', () => true], ['filterIn', (a) => a > 0], ['filterOut', (a) => a < 0]]
   const pick = chooser(filters, ([key]) => t(key), 0, ([, keep]) => list.replaceChildren(activity(page, account.entries.filter((e) => keep(e.amount)))))
-  return [card(t('savings'), el('p', { className: 'figure', textContent: money.format(account.balance) }),
+  return [card(t('savings'), el('p', { id: 'balance-figure', className: 'figure', textContent: money.format(account.balance) }),
     el('p', { className: 'hint', textContent: `${pack.bank.account} · ${t('sampleData')}` })),
     card(t('statement'), pick, list, button(t('downloadStatement'), () => {
       // The mark at the start lets spreadsheet programs read Hindi.
@@ -61,7 +61,6 @@ export function pay(page: BankPage): Node[] {
   const t = words(page)
   const { account, pack, lang, section } = page
   const box = el('div', { className: 'card' })
-  box.dataset.sathi = 'send'
   let payee = pack.bank.payees.find((p) => p.id === section) ?? pack.bank.payees[0]
   const who = el('div', {})
   const search = finder(t('findPayee'), pack.bank.payees, (p) => p.name[lang], (found) => {
@@ -80,10 +79,11 @@ export function pay(page: BankPage): Node[] {
     confirmInside(page, box, t('sendTitle'), [[t('payTo'), chosen.name[lang]], [t('amountLabel'), money.format(amount)]],
       { type: 'transfer', payee: chosen.id, amount })
   })
+  next.id = 'send-review'
   box.append(el('h2', { textContent: t('payTo') }), search, who, field, error, next, note(page))
   return [box,
     el('div', { className: 'tiles' }, shortcut('bank', t('statement'), '#accounts'), shortcut('receipt', t('navBills'), '#bills')),
-    card(t('balanceLabel'), el('p', { className: 'figure', textContent: money.format(account.balance) }))]
+    card(t('balanceLabel'), el('p', { id: 'send-balance', className: 'figure', textContent: money.format(account.balance) }))]
 }
 
 export function deposits(page: BankPage): Node[] {
@@ -94,7 +94,6 @@ export function deposits(page: BankPage): Node[] {
   const least = recurring ? MIN_MONTHLY : MIN_DEPOSIT
   const worth = recurring ? recurringMaturity : maturity
   const box = el('div', { className: 'card' })
-  box.dataset.sathi = 'deposit'
   const [field, input] = amountInput(t(recurring ? 'monthlyAmount' : 'amountLabel'))
   const result = el('p', { className: 'hint' })
   result.setAttribute('aria-live', 'polite')
@@ -118,12 +117,13 @@ export function deposits(page: BankPage): Node[] {
     confirmInside(page, box, title, [[t(recurring ? 'monthlyAmount' : 'amountLabel'), money.format(amount)], [months(plan.months), `${plan.rate}%`]],
       { type: 'deposit', months: plan.months, amount, recurring })
   })
+  open.id = 'deposit-open'
   box.append(el('h2', { textContent: t('depositRates') }), period, field, result, open, note(page))
-  const mine = account.deposits.length
-    ? [card(t('yourDeposits'), terms(account.deposits.map((d) =>
-      [`${t(d.recurring ? 'recurringEntry' : 'depositEntry')} · ${money.format(d.amount)} · ${months(d.months)}`, money.format(d.maturity)])))]
-    : []
-  return [innerTabs('deposits', recurring ? 'rd' : '', [['', t('depositEntry')], ['rd', t('recurringEntry')]]), box, ...mine,
+  const total = account.deposits.reduce((sum, d) => sum + d.amount, 0)
+  const mine = card(t('yourDeposits'), el('p', { id: 'deposits-total', className: 'figure', textContent: money.format(total) }), ...(account.deposits.length
+    ? [terms(account.deposits.map((d) => [`${t(d.recurring ? 'recurringEntry' : 'depositEntry')} · ${money.format(d.amount)} · ${months(d.months)}`, money.format(d.maturity)]))]
+    : []))
+  return [innerTabs('deposits', recurring ? 'rd' : '', [['', t('depositEntry')], ['rd', t('recurringEntry')]]), box, mine,
     carousel(pack.bank.deposits.map((d, i) => tile((['violet', 'sky', 'gold'] as const)[i % 3], 'wallet', `${d.rate}%`,
       `${t(recurring ? 'recurringEntry' : 'depositEntry')} · ${months(d.months)}`, t('sampleData'), recurring ? '#deposits/rd' : '#deposits')))]
 }

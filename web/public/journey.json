@@ -6,6 +6,9 @@
     "en": "English"
   },
   "ui": {
+    "siteOpen": {"hi": "{page} खोल रही हूँ।", "en": "Opening {page}."},
+    "siteRead": {"hi": "{label}: {value}।", "en": "{label}: {value}."},
+    "siteMissing": {"hi": "यह मुझे इस पेज पर नहीं दिख रहा।", "en": "I cannot see that on this page."},
     "bvHint": {"hi": "मैं कैसे मदद करूँ? बैलेंस, बिल, कार्ड, पैसे भेजने या लोन के बारे में पूछिए।", "en": "How can I help? Ask about your balance, bills, cards, sending money or a loan."},
     "bvYourPress": {"hi": "बटन आप खुद दबाइए। मैं कभी पैसे नहीं भेजती और कार्ड में बदलाव नहीं करती।", "en": "Press the button yourself. I never move money or change a card."},
     "bvSecret": {"hi": "अपना OTP, PIN या पासवर्ड किसी को न बताएँ, मुझे भी नहीं।", "en": "Never tell anyone your OTP, PIN or password, not even me."},
@@ -266,12 +269,12 @@
       "en": "Business banking"
     },
     "voiceTitle": {
-      "hi": "बोलकर आवेदन करें",
-      "en": "Apply by speaking"
+      "hi": "ऑनलाइन आवेदन करें",
+      "en": "Apply online"
     },
     "voiceText": {
-      "hi": "\"साथी से पूछें\" दबाएँ। साथी रास्ता दिखाता है, या आपके बोलते-बोलते फ़ॉर्म भरकर आपसे जाँच करवाता है।",
-      "en": "Press \"Ask Sathi\". It guides you, or fills the form as you speak and checks it with you."
+      "hi": "कुछ जानकारी भरें, जाँचें और खुद साइन करें। आवाज़ वाली सहायक साथी पन्नों में रास्ता दिखा सकती है।",
+      "en": "Fill in a few details, check them and sign yourself. Sathi, the voice helper, can guide you around the pages."
     },
     "docsTitle": {
       "hi": "ये तैयार रखें",
@@ -992,8 +995,8 @@
       "en": "Tell us about you"
     },
     "stepTellText": {
-      "hi": "नमूना आधार कार्ड चुनें और लोन की जानकारी दें, चाहें तो बोलकर।",
-      "en": "Use the sample Aadhaar card and give your loan details, by voice if you like."
+      "hi": "नमूना आधार कार्ड चुनें और लोन की जानकारी दें।",
+      "en": "Use the sample Aadhaar card and give your loan details."
     },
     "stepCheck": {
       "hi": "जाँच करें",
@@ -1072,16 +1075,16 @@
       "en": "Start your loan"
     },
     "tourFillText": {
-      "hi": "लोन यहाँ से शुरू होता है। आपका हर जवाब भरता जाता है, और आख़िर में आप जाँचते हैं।",
-      "en": "The loan begins here. Each answer you speak fills in, and you check them at the end."
+      "hi": "लोन यहाँ से शुरू होता है। जानकारी भरें और आख़िर में जाँच लें।",
+      "en": "The loan begins here. Fill in your details and check them at the end."
     },
     "tourSafeTitle": {
       "hi": "नियंत्रण आपके हाथ में",
       "en": "You stay in control"
     },
     "tourSafeText": {
-      "hi": "मदद के लिए यहाँ संपर्क करें। साथी कुछ भी दबाने से पहले पूछती है; OTP, फ़ाइल, सहमति और ई-साइन आप करते हैं।",
-      "en": "Reach us here for help. Sathi asks before pressing anything; OTP, files, consent and e-sign are yours."
+      "hi": "मदद के लिए यहाँ संपर्क करें। OTP, फ़ाइल, सहमति और ई-साइन आप खुद करते हैं।",
+      "en": "Reach us here for help. OTP, files, consent and e-sign are always yours to do."
     },
     "tourNext": {
       "hi": "आगे",
@@ -3197,5 +3200,137 @@
     "birth": "•• ••• ••••",
     "aadhaar": "XXXX XXXX XXXX",
     "pan": "XXXXX0000X"
+  },
+  "site": {
+    "pages": [
+      {"id":"home","path":"#home","title":{"hi":"होम","en":"Home"},"phrases":{"hi":["होम","मुख्य पन्ना","शुरुआत"],"en":["home","home page","main page","start page"]}},
+      {"id":"accounts","path":"#accounts","title":{"hi":"खाता","en":"Account"},"phrases":{"hi":["खाता","स्टेटमेंट","खाते का पन्ना"],"en":["account","my account","statement","account page"]}},
+      {"id":"pay","path":"#pay","title":{"hi":"पैसे भेजें","en":"Send money"},"phrases":{"hi":["पैसे भेजें","पैसे भेजना","भुगतान"],"en":["send money","pay someone","transfer","payments"]}},
+      {"id":"bills","path":"#bills","title":{"hi":"बिल","en":"Bills"},"phrases":{"hi":["बिल","मेरे बिल","बिल भरना"],"en":["bills","my bills","pay bills","bill page"]}},
+      {"id":"deposits","path":"#deposits","title":{"hi":"जमा","en":"Deposits"},"phrases":{"hi":["जमा","एफडी","सावधि जमा"],"en":["deposits","fixed deposit","fd","savings deposit"]}},
+      {"id":"deposits-rd","path":"#deposits/rd","title":{"hi":"आवर्ती जमा","en":"Recurring deposit"},"phrases":{"hi":["आवर्ती जमा","आरडी"],"en":["recurring deposit","rd"]}},
+      {"id":"cards","path":"#cards","title":{"hi":"डेबिट कार्ड","en":"Debit card"},"phrases":{"hi":["कार्ड","डेबिट कार्ड","मेरा कार्ड"],"en":["cards","debit card","my card","card page"]}},
+      {"id":"cards-credit","path":"#cards/credit","title":{"hi":"क्रेडिट कार्ड","en":"Credit card"},"phrases":{"hi":["क्रेडिट कार्ड"],"en":["credit card"]}},
+      {"id":"cards-rewards","path":"#cards/rewards","title":{"hi":"इनाम","en":"Rewards"},"phrases":{"hi":["इनाम","रिवॉर्ड","पॉइंट"],"en":["rewards","reward points","points page"]}},
+      {"id":"loans","path":"#loans","title":{"hi":"लोन के विकल्प और शुल्क","en":"Loan options and charges"},"phrases":{"hi":["लोन","लोन के विकल्प","कर्ज़"],"en":["loan","loans","loan options","loan charges"]}},
+      {"id":"loans-mine","path":"#loans/mine","title":{"hi":"मेरे लोन","en":"My loans"},"phrases":{"hi":["मेरे लोन","मेरा लोन","चालू लोन"],"en":["my loans","my loan","running loan"]}},
+      {"id":"loans-calculator","path":"#loans/calculator","title":{"hi":"किस्त कैलकुलेटर","en":"EMI calculator"},"phrases":{"hi":["किस्त कैलकुलेटर","ईएमआई कैलकुलेटर"],"en":["emi calculator","loan calculator","calculator"]}},
+      {"id":"score","path":"#score","title":{"hi":"स्कोर","en":"Score"},"phrases":{"hi":["स्कोर","क्रेडिट स्कोर","सिबिल"],"en":["score","credit score","my score"]}},
+      {"id":"services","path":"#services","title":{"hi":"सेवाएँ","en":"Services"},"phrases":{"hi":["सेवाएँ","चेक बुक","शिकायत"],"en":["services","cheque book","complaint","service requests"]}},
+      {"id":"help","path":"#help","title":{"hi":"संपर्क","en":"Reach us"},"phrases":{"hi":["संपर्क","मदद","सहायता","हेल्प"],"en":["reach us","contact","help page","contact us"]}},
+      {"id":"profile","path":"#profile","title":{"hi":"प्रोफ़ाइल","en":"Profile"},"phrases":{"hi":["प्रोफ़ाइल","मेरी जानकारी"],"en":["profile","my profile","my details"]}},
+      {"id":"settings","path":"#settings","title":{"hi":"सेटिंग्स","en":"Settings"},"phrases":{"hi":["सेटिंग","सेटिंग्स"],"en":["settings","preferences"]}},
+      {"id":"alerts","path":"#alerts","title":{"hi":"सूचनाएँ","en":"Notifications"},"phrases":{"hi":["सूचनाएँ","नोटिफिकेशन","अलर्ट"],"en":["notifications","alerts","my alerts"]}},
+      {"id":"search","path":"#search","title":{"hi":"खोजें","en":"Search"},"phrases":{"hi":["खोजें","सर्च"],"en":["search","search page"]}}
+    ],
+    "readables": [
+      {"page":"accounts","selector":"#balance-figure","label":{"hi":"खाते का बैलेंस","en":"Account balance"},"phrases":{"hi":["बैलेंस","कितने पैसे हैं","खाते में कितना है","बचत खाता"],"en":["balance","how much money do i have","my balance","savings balance"]}},
+      {"page":"pay","selector":"#send-balance","label":{"hi":"भेजने के लिए उपलब्ध बैलेंस","en":"Balance available to send"},"phrases":{"hi":["उपलब्ध बैलेंस"],"en":["available balance"]}},
+      {"page":"bills","selector":"#bill-power-amount","label":{"hi":"बिजली का बिल","en":"Electricity bill"},"phrases":{"hi":["बिजली का बिल कितना है","बिजली बिल","बिजली"],"en":["how much is the electricity bill","electricity amount","electricity"]}},
+      {"page":"bills","selector":"#bill-power-due","label":{"hi":"बिजली बिल की आख़िरी तारीख","en":"Electricity bill due date"},"phrases":{"hi":["बिजली बिल कब तक भरना है","बिजली की आख़िरी तारीख"],"en":["when is the electricity bill due","electricity due date"]}},
+      {"page":"bills","selector":"#bill-water-amount","label":{"hi":"पानी का बिल","en":"Water bill"},"phrases":{"hi":["पानी का बिल कितना है","पानी बिल","पानी"],"en":["how much is the water bill","water amount","water"]}},
+      {"page":"bills","selector":"#bill-water-due","label":{"hi":"पानी बिल की आख़िरी तारीख","en":"Water bill due date"},"phrases":{"hi":["पानी बिल कब तक भरना है","पानी की आख़िरी तारीख"],"en":["when is the water bill due","water due date"]}},
+      {"page":"bills","selector":"#bill-gas-amount","label":{"hi":"पाइप गैस का बिल","en":"Piped gas bill"},"phrases":{"hi":["पाइप गैस का बिल कितना है","पाइप गैस बिल","पाइप गैस"],"en":["how much is the piped gas bill","piped gas amount","piped gas"]}},
+      {"page":"bills","selector":"#bill-gas-due","label":{"hi":"पाइप गैस बिल की आख़िरी तारीख","en":"Piped gas bill due date"},"phrases":{"hi":["पाइप गैस बिल कब तक भरना है","पाइप गैस की आख़िरी तारीख"],"en":["when is the piped gas bill due","piped gas due date"]}},
+      {"page":"bills","selector":"#bill-lpg-amount","label":{"hi":"एलपीजी सिलेंडर का बिल","en":"LPG cylinder bill"},"phrases":{"hi":["एलपीजी सिलेंडर का बिल कितना है","एलपीजी सिलेंडर बिल","एलपीजी सिलेंडर"],"en":["how much is the lpg cylinder bill","lpg cylinder amount","lpg cylinder"]}},
+      {"page":"bills","selector":"#bill-lpg-due","label":{"hi":"एलपीजी सिलेंडर बिल की आख़िरी तारीख","en":"LPG cylinder bill due date"},"phrases":{"hi":["एलपीजी सिलेंडर बिल कब तक भरना है","एलपीजी सिलेंडर की आख़िरी तारीख"],"en":["when is the lpg cylinder bill due","lpg cylinder due date"]}},
+      {"page":"bills","selector":"#bill-phone-amount","label":{"hi":"मोबाइल रिचार्ज का बिल","en":"Mobile recharge bill"},"phrases":{"hi":["मोबाइल रिचार्ज का बिल कितना है","मोबाइल रिचार्ज बिल","मोबाइल रिचार्ज"],"en":["how much is the mobile recharge bill","mobile recharge amount","mobile recharge"]}},
+      {"page":"bills","selector":"#bill-phone-due","label":{"hi":"मोबाइल रिचार्ज बिल की आख़िरी तारीख","en":"Mobile recharge bill due date"},"phrases":{"hi":["मोबाइल रिचार्ज बिल कब तक भरना है","मोबाइल रिचार्ज की आख़िरी तारीख"],"en":["when is the mobile recharge bill due","mobile recharge due date"]}},
+      {"page":"bills","selector":"#bill-postpaid-amount","label":{"hi":"मोबाइल पोस्टपेड का बिल","en":"Mobile postpaid bill"},"phrases":{"hi":["मोबाइल पोस्टपेड का बिल कितना है","मोबाइल पोस्टपेड बिल","मोबाइल पोस्टपेड"],"en":["how much is the mobile postpaid bill","mobile postpaid amount","mobile postpaid"]}},
+      {"page":"bills","selector":"#bill-postpaid-due","label":{"hi":"मोबाइल पोस्टपेड बिल की आख़िरी तारीख","en":"Mobile postpaid bill due date"},"phrases":{"hi":["मोबाइल पोस्टपेड बिल कब तक भरना है","मोबाइल पोस्टपेड की आख़िरी तारीख"],"en":["when is the mobile postpaid bill due","mobile postpaid due date"]}},
+      {"page":"bills","selector":"#bill-broadband-amount","label":{"hi":"ब्रॉडबैंड का बिल","en":"Broadband bill"},"phrases":{"hi":["ब्रॉडबैंड का बिल कितना है","ब्रॉडबैंड बिल","ब्रॉडबैंड"],"en":["how much is the broadband bill","broadband amount","broadband"]}},
+      {"page":"bills","selector":"#bill-broadband-due","label":{"hi":"ब्रॉडबैंड बिल की आख़िरी तारीख","en":"Broadband bill due date"},"phrases":{"hi":["ब्रॉडबैंड बिल कब तक भरना है","ब्रॉडबैंड की आख़िरी तारीख"],"en":["when is the broadband bill due","broadband due date"]}},
+      {"page":"bills","selector":"#bill-landline-amount","label":{"hi":"लैंडलाइन का बिल","en":"Landline bill"},"phrases":{"hi":["लैंडलाइन का बिल कितना है","लैंडलाइन बिल","लैंडलाइन"],"en":["how much is the landline bill","landline amount","landline"]}},
+      {"page":"bills","selector":"#bill-landline-due","label":{"hi":"लैंडलाइन बिल की आख़िरी तारीख","en":"Landline bill due date"},"phrases":{"hi":["लैंडलाइन बिल कब तक भरना है","लैंडलाइन की आख़िरी तारीख"],"en":["when is the landline bill due","landline due date"]}},
+      {"page":"bills","selector":"#bill-dth-amount","label":{"hi":"टीवी रिचार्ज का बिल","en":"TV recharge bill"},"phrases":{"hi":["टीवी रिचार्ज का बिल कितना है","टीवी रिचार्ज बिल","टीवी रिचार्ज"],"en":["how much is the tv recharge bill","tv recharge amount","tv recharge"]}},
+      {"page":"bills","selector":"#bill-dth-due","label":{"hi":"टीवी रिचार्ज बिल की आख़िरी तारीख","en":"TV recharge bill due date"},"phrases":{"hi":["टीवी रिचार्ज बिल कब तक भरना है","टीवी रिचार्ज की आख़िरी तारीख"],"en":["when is the tv recharge bill due","tv recharge due date"]}},
+      {"page":"bills","selector":"#bill-cable-amount","label":{"hi":"केबल टीवी का बिल","en":"Cable TV bill"},"phrases":{"hi":["केबल टीवी का बिल कितना है","केबल टीवी बिल","केबल टीवी"],"en":["how much is the cable tv bill","cable tv amount","cable tv"]}},
+      {"page":"bills","selector":"#bill-cable-due","label":{"hi":"केबल टीवी बिल की आख़िरी तारीख","en":"Cable TV bill due date"},"phrases":{"hi":["केबल टीवी बिल कब तक भरना है","केबल टीवी की आख़िरी तारीख"],"en":["when is the cable tv bill due","cable tv due date"]}},
+      {"page":"bills","selector":"#bill-rent-amount","label":{"hi":"दुकान का किराया का बिल","en":"Shop rent bill"},"phrases":{"hi":["दुकान का किराया का बिल कितना है","दुकान का किराया बिल","दुकान का किराया"],"en":["how much is the shop rent bill","shop rent amount","shop rent"]}},
+      {"page":"bills","selector":"#bill-rent-due","label":{"hi":"दुकान का किराया बिल की आख़िरी तारीख","en":"Shop rent bill due date"},"phrases":{"hi":["दुकान का किराया बिल कब तक भरना है","दुकान का किराया की आख़िरी तारीख"],"en":["when is the shop rent bill due","shop rent due date"]}},
+      {"page":"bills","selector":"#bill-society-amount","label":{"hi":"सोसाइटी रखरखाव का बिल","en":"Society maintenance bill"},"phrases":{"hi":["सोसाइटी रखरखाव का बिल कितना है","सोसाइटी रखरखाव बिल","सोसाइटी रखरखाव"],"en":["how much is the society maintenance bill","society maintenance amount","society maintenance"]}},
+      {"page":"bills","selector":"#bill-society-due","label":{"hi":"सोसाइटी रखरखाव बिल की आख़िरी तारीख","en":"Society maintenance bill due date"},"phrases":{"hi":["सोसाइटी रखरखाव बिल कब तक भरना है","सोसाइटी रखरखाव की आख़िरी तारीख"],"en":["when is the society maintenance bill due","society maintenance due date"]}},
+      {"page":"bills","selector":"#bill-property-amount","label":{"hi":"संपत्ति कर का बिल","en":"Property tax bill"},"phrases":{"hi":["संपत्ति कर का बिल कितना है","संपत्ति कर बिल","संपत्ति कर"],"en":["how much is the property tax bill","property tax amount","property tax"]}},
+      {"page":"bills","selector":"#bill-property-due","label":{"hi":"संपत्ति कर बिल की आख़िरी तारीख","en":"Property tax bill due date"},"phrases":{"hi":["संपत्ति कर बिल कब तक भरना है","संपत्ति कर की आख़िरी तारीख"],"en":["when is the property tax bill due","property tax due date"]}},
+      {"page":"bills","selector":"#bill-municipal-amount","label":{"hi":"नगर निगम कर का बिल","en":"Municipal tax bill"},"phrases":{"hi":["नगर निगम कर का बिल कितना है","नगर निगम कर बिल","नगर निगम कर"],"en":["how much is the municipal tax bill","municipal tax amount","municipal tax"]}},
+      {"page":"bills","selector":"#bill-municipal-due","label":{"hi":"नगर निगम कर बिल की आख़िरी तारीख","en":"Municipal tax bill due date"},"phrases":{"hi":["नगर निगम कर बिल कब तक भरना है","नगर निगम कर की आख़िरी तारीख"],"en":["when is the municipal tax bill due","municipal tax due date"]}},
+      {"page":"bills","selector":"#bill-insurance-amount","label":{"hi":"दुकान बीमा का बिल","en":"Shop insurance bill"},"phrases":{"hi":["दुकान बीमा का बिल कितना है","दुकान बीमा बिल","दुकान बीमा"],"en":["how much is the shop insurance bill","shop insurance amount","shop insurance"]}},
+      {"page":"bills","selector":"#bill-insurance-due","label":{"hi":"दुकान बीमा बिल की आख़िरी तारीख","en":"Shop insurance bill due date"},"phrases":{"hi":["दुकान बीमा बिल कब तक भरना है","दुकान बीमा की आख़िरी तारीख"],"en":["when is the shop insurance bill due","shop insurance due date"]}},
+      {"page":"bills","selector":"#bill-life-amount","label":{"hi":"जीवन बीमा प्रीमियम का बिल","en":"Life insurance premium bill"},"phrases":{"hi":["जीवन बीमा प्रीमियम का बिल कितना है","जीवन बीमा प्रीमियम बिल","जीवन बीमा प्रीमियम"],"en":["how much is the life insurance premium bill","life insurance premium amount","life insurance premium"]}},
+      {"page":"bills","selector":"#bill-life-due","label":{"hi":"जीवन बीमा प्रीमियम बिल की आख़िरी तारीख","en":"Life insurance premium bill due date"},"phrases":{"hi":["जीवन बीमा प्रीमियम बिल कब तक भरना है","जीवन बीमा प्रीमियम की आख़िरी तारीख"],"en":["when is the life insurance premium bill due","life insurance premium due date"]}},
+      {"page":"bills","selector":"#bill-health-amount","label":{"hi":"स्वास्थ्य बीमा प्रीमियम का बिल","en":"Health insurance premium bill"},"phrases":{"hi":["स्वास्थ्य बीमा प्रीमियम का बिल कितना है","स्वास्थ्य बीमा प्रीमियम बिल","स्वास्थ्य बीमा प्रीमियम"],"en":["how much is the health insurance premium bill","health insurance premium amount","health insurance premium"]}},
+      {"page":"bills","selector":"#bill-health-due","label":{"hi":"स्वास्थ्य बीमा प्रीमियम बिल की आख़िरी तारीख","en":"Health insurance premium bill due date"},"phrases":{"hi":["स्वास्थ्य बीमा प्रीमियम बिल कब तक भरना है","स्वास्थ्य बीमा प्रीमियम की आख़िरी तारीख"],"en":["when is the health insurance premium bill due","health insurance premium due date"]}},
+      {"page":"bills","selector":"#bill-school-amount","label":{"hi":"स्कूल फ़ीस का बिल","en":"School fees bill"},"phrases":{"hi":["स्कूल फ़ीस का बिल कितना है","स्कूल फ़ीस बिल","स्कूल फ़ीस"],"en":["how much is the school fees bill","school fees amount","school fees"]}},
+      {"page":"bills","selector":"#bill-school-due","label":{"hi":"स्कूल फ़ीस बिल की आख़िरी तारीख","en":"School fees bill due date"},"phrases":{"hi":["स्कूल फ़ीस बिल कब तक भरना है","स्कूल फ़ीस की आख़िरी तारीख"],"en":["when is the school fees bill due","school fees due date"]}},
+      {"page":"bills","selector":"#bill-college-amount","label":{"hi":"कॉलेज फ़ीस का बिल","en":"College fees bill"},"phrases":{"hi":["कॉलेज फ़ीस का बिल कितना है","कॉलेज फ़ीस बिल","कॉलेज फ़ीस"],"en":["how much is the college fees bill","college fees amount","college fees"]}},
+      {"page":"bills","selector":"#bill-college-due","label":{"hi":"कॉलेज फ़ीस बिल की आख़िरी तारीख","en":"College fees bill due date"},"phrases":{"hi":["कॉलेज फ़ीस बिल कब तक भरना है","कॉलेज फ़ीस की आख़िरी तारीख"],"en":["when is the college fees bill due","college fees due date"]}},
+      {"page":"bills","selector":"#bill-tuition-amount","label":{"hi":"ट्यूशन फ़ीस का बिल","en":"Tuition fees bill"},"phrases":{"hi":["ट्यूशन फ़ीस का बिल कितना है","ट्यूशन फ़ीस बिल","ट्यूशन फ़ीस"],"en":["how much is the tuition fees bill","tuition fees amount","tuition fees"]}},
+      {"page":"bills","selector":"#bill-tuition-due","label":{"hi":"ट्यूशन फ़ीस बिल की आख़िरी तारीख","en":"Tuition fees bill due date"},"phrases":{"hi":["ट्यूशन फ़ीस बिल कब तक भरना है","ट्यूशन फ़ीस की आख़िरी तारीख"],"en":["when is the tuition fees bill due","tuition fees due date"]}},
+      {"page":"bills","selector":"#bill-fastag-amount","label":{"hi":"फ़ास्टैग रिचार्ज का बिल","en":"FASTag recharge bill"},"phrases":{"hi":["फ़ास्टैग रिचार्ज का बिल कितना है","फ़ास्टैग रिचार्ज बिल","फ़ास्टैग रिचार्ज"],"en":["how much is the fastag recharge bill","fastag recharge amount","fastag recharge"]}},
+      {"page":"bills","selector":"#bill-fastag-due","label":{"hi":"फ़ास्टैग रिचार्ज बिल की आख़िरी तारीख","en":"FASTag recharge bill due date"},"phrases":{"hi":["फ़ास्टैग रिचार्ज बिल कब तक भरना है","फ़ास्टैग रिचार्ज की आख़िरी तारीख"],"en":["when is the fastag recharge bill due","fastag recharge due date"]}},
+      {"page":"bills","selector":"#bill-metro-amount","label":{"hi":"मेट्रो कार्ड का बिल","en":"Metro card bill"},"phrases":{"hi":["मेट्रो कार्ड का बिल कितना है","मेट्रो कार्ड बिल","मेट्रो कार्ड"],"en":["how much is the metro card bill","metro card amount","metro card"]}},
+      {"page":"bills","selector":"#bill-metro-due","label":{"hi":"मेट्रो कार्ड बिल की आख़िरी तारीख","en":"Metro card bill due date"},"phrases":{"hi":["मेट्रो कार्ड बिल कब तक भरना है","मेट्रो कार्ड की आख़िरी तारीख"],"en":["when is the metro card bill due","metro card due date"]}},
+      {"page":"bills","selector":"#bill-hospital-amount","label":{"hi":"अस्पताल बिल का बिल","en":"Hospital bill bill"},"phrases":{"hi":["अस्पताल बिल का बिल कितना है","अस्पताल बिल बिल","अस्पताल बिल"],"en":["how much is the hospital bill bill","hospital bill amount","hospital bill"]}},
+      {"page":"bills","selector":"#bill-hospital-due","label":{"hi":"अस्पताल बिल बिल की आख़िरी तारीख","en":"Hospital bill bill due date"},"phrases":{"hi":["अस्पताल बिल बिल कब तक भरना है","अस्पताल बिल की आख़िरी तारीख"],"en":["when is the hospital bill bill due","hospital bill due date"]}},
+      {"page":"bills","selector":"#bill-subscription-amount","label":{"hi":"सदस्यता शुल्क का बिल","en":"Subscription bill"},"phrases":{"hi":["सदस्यता शुल्क का बिल कितना है","सदस्यता शुल्क बिल","सदस्यता शुल्क"],"en":["how much is the subscription bill","subscription amount","subscription"]}},
+      {"page":"bills","selector":"#bill-subscription-due","label":{"hi":"सदस्यता शुल्क बिल की आख़िरी तारीख","en":"Subscription bill due date"},"phrases":{"hi":["सदस्यता शुल्क बिल कब तक भरना है","सदस्यता शुल्क की आख़िरी तारीख"],"en":["when is the subscription bill due","subscription due date"]}},
+      {"page":"bills","selector":"#bill-donation-amount","label":{"hi":"दान का बिल","en":"Donation bill"},"phrases":{"hi":["दान का बिल कितना है","दान बिल","दान"],"en":["how much is the donation bill","donation amount","donation"]}},
+      {"page":"bills","selector":"#bill-donation-due","label":{"hi":"दान बिल की आख़िरी तारीख","en":"Donation bill due date"},"phrases":{"hi":["दान बिल कब तक भरना है","दान की आख़िरी तारीख"],"en":["when is the donation bill due","donation due date"]}},
+      {"page":"deposits","selector":"#deposits-total","label":{"hi":"आपकी कुल जमा","en":"Your total deposits"},"phrases":{"hi":["कुल जमा","मेरी जमा कितनी है"],"en":["total deposits","how much in deposits","my deposits"]}},
+      {"page":"cards-credit","selector":"#credit-outstanding","label":{"hi":"क्रेडिट कार्ड का बकाया","en":"Credit card amount due"},"phrases":{"hi":["क्रेडिट कार्ड का बिल कितना है","कार्ड का बकाया","क्रेडिट बकाया"],"en":["credit card bill","how much do i owe on the card","how much do i owe on the credit card","how much do i owe on my credit card","credit card outstanding","card due","credit card due"]}},
+      {"page":"cards-credit","selector":"#credit-due-date","label":{"hi":"क्रेडिट कार्ड की आख़िरी तारीख","en":"Credit card due date"},"phrases":{"hi":["कार्ड का बिल कब भरना है","कार्ड की आख़िरी तारीख"],"en":["when is the card bill due","card due date"]}},
+      {"page":"cards-credit","selector":"#credit-limit","label":{"hi":"क्रेडिट कार्ड की कुल सीमा","en":"Credit limit"},"phrases":{"hi":["कार्ड की सीमा","कुल सीमा"],"en":["credit limit","card limit"]}},
+      {"page":"cards-credit","selector":"#credit-available","label":{"hi":"क्रेडिट कार्ड की बची सीमा","en":"Available credit"},"phrases":{"hi":["बची सीमा","कितना खर्च कर सकता हूँ"],"en":["available credit","how much can i spend","remaining limit"]}},
+      {"page":"cards-rewards","selector":"#points-figure","label":{"hi":"आपके रिवॉर्ड पॉइंट","en":"Your reward points"},"phrases":{"hi":["मेरे पॉइंट कितने हैं","कितने पॉइंट हैं","रिवॉर्ड पॉइंट"],"en":["how many points do i have","my points","reward points","points balance"]}},
+      {"page":"loans-mine","selector":"#loans-outstanding","label":{"hi":"लोन का कुल बकाया","en":"Total loan outstanding"},"phrases":{"hi":["लोन में कितना बाकी है","लोन का बकाया","कितना लोन बाकी है"],"en":["how much do i owe on my loan","loan outstanding","loan balance","how much loan is left"]}},
+      {"page":"score","selector":"#offer-score","label":{"hi":"आपका क्रेडिट स्कोर","en":"Your credit score"},"phrases":{"hi":["मेरा स्कोर कितना है","क्रेडिट स्कोर","सिबिल स्कोर"],"en":["what is my credit score","my score","credit score"]}},
+      {"page":"score","selector":"#offer-rate","label":{"hi":"आपकी ब्याज दर","en":"Your interest rate"},"phrases":{"hi":["ब्याज दर","मुझे कितना ब्याज लगेगा"],"en":["interest rate","my rate","what rate do i get"]}}
+    ],
+    "buttons": [
+      {"page":"pay","selector":"#send-review","label":{"hi":"भुगतान जाँचें","en":"Review the payment"},"phrases":{"hi":["पैसे भेजने का बटन","भेजने की जाँच"],"en":["send money button","review payment","send the payment"]}},
+      {"page":"bills","selector":"#pay-power","label":{"hi":"बिजली बिल भरें","en":"Pay electricity bill"},"phrases":{"hi":["बिजली बिल भरना है","बिजली बिल भरो"],"en":["pay the electricity bill","i want to pay electricity","pay electricity"]}},
+      {"page":"bills","selector":"#pay-water","label":{"hi":"पानी बिल भरें","en":"Pay water bill"},"phrases":{"hi":["पानी बिल भरना है","पानी बिल भरो"],"en":["pay the water bill","i want to pay water","pay water"]}},
+      {"page":"bills","selector":"#pay-gas","label":{"hi":"पाइप गैस बिल भरें","en":"Pay piped gas bill"},"phrases":{"hi":["पाइप गैस बिल भरना है","पाइप गैस बिल भरो"],"en":["pay the piped gas bill","i want to pay piped gas","pay piped gas"]}},
+      {"page":"bills","selector":"#pay-lpg","label":{"hi":"एलपीजी सिलेंडर बिल भरें","en":"Pay lpg cylinder bill"},"phrases":{"hi":["एलपीजी सिलेंडर बिल भरना है","एलपीजी सिलेंडर बिल भरो"],"en":["pay the lpg cylinder bill","i want to pay lpg cylinder","pay lpg cylinder"]}},
+      {"page":"bills","selector":"#pay-phone","label":{"hi":"मोबाइल रिचार्ज बिल भरें","en":"Pay mobile recharge bill"},"phrases":{"hi":["मोबाइल रिचार्ज बिल भरना है","मोबाइल रिचार्ज बिल भरो"],"en":["pay the mobile recharge bill","i want to pay mobile recharge","pay mobile recharge"]}},
+      {"page":"bills","selector":"#pay-postpaid","label":{"hi":"मोबाइल पोस्टपेड बिल भरें","en":"Pay mobile postpaid bill"},"phrases":{"hi":["मोबाइल पोस्टपेड बिल भरना है","मोबाइल पोस्टपेड बिल भरो"],"en":["pay the mobile postpaid bill","i want to pay mobile postpaid","pay mobile postpaid"]}},
+      {"page":"bills","selector":"#pay-broadband","label":{"hi":"ब्रॉडबैंड बिल भरें","en":"Pay broadband bill"},"phrases":{"hi":["ब्रॉडबैंड बिल भरना है","ब्रॉडबैंड बिल भरो"],"en":["pay the broadband bill","i want to pay broadband","pay broadband"]}},
+      {"page":"bills","selector":"#pay-landline","label":{"hi":"लैंडलाइन बिल भरें","en":"Pay landline bill"},"phrases":{"hi":["लैंडलाइन बिल भरना है","लैंडलाइन बिल भरो"],"en":["pay the landline bill","i want to pay landline","pay landline"]}},
+      {"page":"bills","selector":"#pay-dth","label":{"hi":"टीवी रिचार्ज बिल भरें","en":"Pay tv recharge bill"},"phrases":{"hi":["टीवी रिचार्ज बिल भरना है","टीवी रिचार्ज बिल भरो"],"en":["pay the tv recharge bill","i want to pay tv recharge","pay tv recharge"]}},
+      {"page":"bills","selector":"#pay-cable","label":{"hi":"केबल टीवी बिल भरें","en":"Pay cable tv bill"},"phrases":{"hi":["केबल टीवी बिल भरना है","केबल टीवी बिल भरो"],"en":["pay the cable tv bill","i want to pay cable tv","pay cable tv"]}},
+      {"page":"bills","selector":"#pay-rent","label":{"hi":"दुकान का किराया बिल भरें","en":"Pay shop rent bill"},"phrases":{"hi":["दुकान का किराया बिल भरना है","दुकान का किराया बिल भरो"],"en":["pay the shop rent bill","i want to pay shop rent","pay shop rent"]}},
+      {"page":"bills","selector":"#pay-society","label":{"hi":"सोसाइटी रखरखाव बिल भरें","en":"Pay society maintenance bill"},"phrases":{"hi":["सोसाइटी रखरखाव बिल भरना है","सोसाइटी रखरखाव बिल भरो"],"en":["pay the society maintenance bill","i want to pay society maintenance","pay society maintenance"]}},
+      {"page":"bills","selector":"#pay-property","label":{"hi":"संपत्ति कर बिल भरें","en":"Pay property tax bill"},"phrases":{"hi":["संपत्ति कर बिल भरना है","संपत्ति कर बिल भरो"],"en":["pay the property tax bill","i want to pay property tax","pay property tax"]}},
+      {"page":"bills","selector":"#pay-municipal","label":{"hi":"नगर निगम कर बिल भरें","en":"Pay municipal tax bill"},"phrases":{"hi":["नगर निगम कर बिल भरना है","नगर निगम कर बिल भरो"],"en":["pay the municipal tax bill","i want to pay municipal tax","pay municipal tax"]}},
+      {"page":"bills","selector":"#pay-insurance","label":{"hi":"दुकान बीमा बिल भरें","en":"Pay shop insurance bill"},"phrases":{"hi":["दुकान बीमा बिल भरना है","दुकान बीमा बिल भरो"],"en":["pay the shop insurance bill","i want to pay shop insurance","pay shop insurance"]}},
+      {"page":"bills","selector":"#pay-life","label":{"hi":"जीवन बीमा प्रीमियम बिल भरें","en":"Pay life insurance premium bill"},"phrases":{"hi":["जीवन बीमा प्रीमियम बिल भरना है","जीवन बीमा प्रीमियम बिल भरो"],"en":["pay the life insurance premium bill","i want to pay life insurance premium","pay life insurance premium"]}},
+      {"page":"bills","selector":"#pay-health","label":{"hi":"स्वास्थ्य बीमा प्रीमियम बिल भरें","en":"Pay health insurance premium bill"},"phrases":{"hi":["स्वास्थ्य बीमा प्रीमियम बिल भरना है","स्वास्थ्य बीमा प्रीमियम बिल भरो"],"en":["pay the health insurance premium bill","i want to pay health insurance premium","pay health insurance premium"]}},
+      {"page":"bills","selector":"#pay-school","label":{"hi":"स्कूल फ़ीस बिल भरें","en":"Pay school fees bill"},"phrases":{"hi":["स्कूल फ़ीस बिल भरना है","स्कूल फ़ीस बिल भरो"],"en":["pay the school fees bill","i want to pay school fees","pay school fees"]}},
+      {"page":"bills","selector":"#pay-college","label":{"hi":"कॉलेज फ़ीस बिल भरें","en":"Pay college fees bill"},"phrases":{"hi":["कॉलेज फ़ीस बिल भरना है","कॉलेज फ़ीस बिल भरो"],"en":["pay the college fees bill","i want to pay college fees","pay college fees"]}},
+      {"page":"bills","selector":"#pay-tuition","label":{"hi":"ट्यूशन फ़ीस बिल भरें","en":"Pay tuition fees bill"},"phrases":{"hi":["ट्यूशन फ़ीस बिल भरना है","ट्यूशन फ़ीस बिल भरो"],"en":["pay the tuition fees bill","i want to pay tuition fees","pay tuition fees"]}},
+      {"page":"bills","selector":"#pay-fastag","label":{"hi":"फ़ास्टैग रिचार्ज बिल भरें","en":"Pay fastag recharge bill"},"phrases":{"hi":["फ़ास्टैग रिचार्ज बिल भरना है","फ़ास्टैग रिचार्ज बिल भरो"],"en":["pay the fastag recharge bill","i want to pay fastag recharge","pay fastag recharge"]}},
+      {"page":"bills","selector":"#pay-metro","label":{"hi":"मेट्रो कार्ड बिल भरें","en":"Pay metro card bill"},"phrases":{"hi":["मेट्रो कार्ड बिल भरना है","मेट्रो कार्ड बिल भरो"],"en":["pay the metro card bill","i want to pay metro card","pay metro card"]}},
+      {"page":"bills","selector":"#pay-hospital","label":{"hi":"अस्पताल बिल बिल भरें","en":"Pay hospital bill bill"},"phrases":{"hi":["अस्पताल बिल बिल भरना है","अस्पताल बिल बिल भरो"],"en":["pay the hospital bill bill","i want to pay hospital bill","pay hospital bill"]}},
+      {"page":"bills","selector":"#pay-subscription","label":{"hi":"सदस्यता शुल्क बिल भरें","en":"Pay subscription bill"},"phrases":{"hi":["सदस्यता शुल्क बिल भरना है","सदस्यता शुल्क बिल भरो"],"en":["pay the subscription bill","i want to pay subscription","pay subscription"]}},
+      {"page":"bills","selector":"#pay-donation","label":{"hi":"दान बिल भरें","en":"Pay donation bill"},"phrases":{"hi":["दान बिल भरना है","दान बिल भरो"],"en":["pay the donation bill","i want to pay donation","pay donation"]}},
+      {"page":"deposits","selector":"#deposit-open","label":{"hi":"जमा खोलें","en":"Open a deposit"},"phrases":{"hi":["जमा खोलना है","एफडी खोलना है"],"en":["open a deposit","open fixed deposit","start a deposit"]}},
+      {"page":"deposits-rd","selector":"#deposit-open","label":{"hi":"आवर्ती जमा खोलें","en":"Open a recurring deposit"},"phrases":{"hi":["आवर्ती जमा खोलना है","आरडी खोलना है"],"en":["open a recurring deposit","start an rd"]}},
+      {"page":"cards-credit","selector":"#card-pay-review","label":{"hi":"कार्ड का बिल भरने की जाँच","en":"Review the card payment"},"phrases":{"hi":["कार्ड का बिल भरना है","क्रेडिट कार्ड का बिल भरो"],"en":["pay the card bill","pay my credit card","pay credit card due"]}},
+      {"page":"cards-credit","selector":"#creditLock","label":{"hi":"क्रेडिट कार्ड लॉक करें","en":"Lock the credit card"},"phrases":{"hi":["क्रेडिट कार्ड लॉक करो","कार्ड लॉक करना है"],"en":["lock my credit card","lock the credit card"]}},
+      {"page":"cards-credit","selector":"#block-credit","label":{"hi":"क्रेडिट कार्ड ब्लॉक करें","en":"Block the credit card"},"phrases":{"hi":["क्रेडिट कार्ड ब्लॉक करो","कार्ड खो गया"],"en":["block my credit card","block the credit card","credit card is lost"]}},
+      {"page":"cards","selector":"#lockCard","label":{"hi":"डेबिट कार्ड बंद करें","en":"Lock the debit card"},"phrases":{"hi":["डेबिट कार्ड लॉक करो","कार्ड बंद करो"],"en":["lock my debit card","lock the debit card","lock my card","turn off my card"]}},
+      {"page":"cards","selector":"#block-debit","label":{"hi":"डेबिट कार्ड ब्लॉक करें","en":"Block the debit card"},"phrases":{"hi":["डेबिट कार्ड ब्लॉक करो","कार्ड खो गया","कार्ड चोरी हो गया"],"en":["block my debit card","block the debit card","block my card","my card is lost","my card was stolen"]}},
+      {"page":"cards-rewards","selector":"#redeem-cash50","label":{"hi":"₹50 के लिए पॉइंट भुनाएँ","en":"Redeem points for ₹50"},"phrases":{"hi":["₹50 के पॉइंट भुनाओ","50 रुपये कैशबैक"],"en":["redeem points for 50 rupees","redeem 50 cashback","50 rupees cashback"]}},
+      {"page":"cards-rewards","selector":"#redeem-cash100","label":{"hi":"₹100 के लिए पॉइंट भुनाएँ","en":"Redeem points for ₹100"},"phrases":{"hi":["₹100 के पॉइंट भुनाओ","100 रुपये कैशबैक"],"en":["redeem points for 100 rupees","redeem 100 cashback","100 rupees cashback"]}},
+      {"page":"cards-rewards","selector":"#redeem-cash250","label":{"hi":"₹250 के लिए पॉइंट भुनाएँ","en":"Redeem points for ₹250"},"phrases":{"hi":["₹250 के पॉइंट भुनाओ","250 रुपये कैशबैक"],"en":["redeem points for 250 rupees","redeem 250 cashback","250 rupees cashback"]}},
+      {"page":"home","selector":"#start","label":{"hi":"आवेदन शुरू करें","en":"Apply now"},"phrases":{"hi":["लोन के लिए आवेदन","आवेदन शुरू करो","लोन चाहिए"],"en":["apply for a loan","start loan application","i want a loan","apply now"]}},
+      {"page":"loans","selector":"#loans-start","label":{"hi":"आवेदन शुरू करें","en":"Apply now"},"phrases":{"hi":["लोन के लिए आवेदन","आवेदन शुरू करो"],"en":["apply for a loan","start application"]}},
+      {"page":"services","selector":"#request-cheque25","label":{"hi":"चेक बुक (25 पन्ने) माँगें","en":"Ask for a 25-leaf cheque book"},"phrases":{"hi":["25 पन्नों की चेक बुक चाहिए"],"en":["25 leaf cheque book","small cheque book"]}},
+      {"page":"services","selector":"#request-cheque50","label":{"hi":"चेक बुक (50 पन्ने) माँगें","en":"Ask for a 50-leaf cheque book"},"phrases":{"hi":["50 पन्नों की चेक बुक चाहिए"],"en":["50 leaf cheque book","big cheque book"]}},
+      {"page":"services","selector":"#request-complaintCard","label":{"hi":"कार्ड की शिकायत दर्ज करें","en":"Report a card problem"},"phrases":{"hi":["कार्ड की शिकायत करनी है"],"en":["complain about my card","card complaint"]}},
+      {"page":"services","selector":"#request-complaintPayment","label":{"hi":"भुगतान की शिकायत दर्ज करें","en":"Report a payment problem"},"phrases":{"hi":["भुगतान की शिकायत करनी है"],"en":["payment complaint","complain about a payment"]}},
+      {"page":"services","selector":"#request-complaintApp","label":{"hi":"ऐप की शिकायत दर्ज करें","en":"Report an app problem"},"phrases":{"hi":["ऐप की शिकायत करनी है"],"en":["app complaint","complain about the app"]}}
+    ],
+    "protect": ["#otp"]
   }
 }

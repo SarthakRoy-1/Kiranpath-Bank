@@ -30,11 +30,12 @@ function billCard(page: BankPage, bill: Bank['bills'][number]): HTMLElement {
   const { account, lang } = page
   const box = el('div', { className: 'card' })
   const details: [string, string][] = [[t('dueLabel'), bill.due[lang]], [t('amountLabel'), money.format(bill.amount)]]
-  box.dataset.sathi = 'bill'
-  box.append(el('h2', { textContent: bill.name[lang] }), terms(details))
+  box.append(el('h2', { textContent: bill.name[lang] }), terms(details, [`bill-${bill.id}-due`, `bill-${bill.id}-amount`]))
   if (account.paidBills.has(bill.id)) box.append(el('p', { className: 'paid', textContent: t('paidLabel') }))
   else {
-    box.append(button(t('payButton'), () => confirmInside(page, box, bill.name[lang], details, { type: 'bill', bill: bill.id })),
+    const pay = button(t('payButton'), () => confirmInside(page, box, bill.name[lang], details, { type: 'bill', bill: bill.id }))
+    pay.id = `pay-${bill.id}`
+    box.append(pay,
       bankSwitch(page, `auto-${bill.id}`, t('autopayLabel'), account.autopay.includes(bill.id), (on) => ({ type: 'autopay', bill: bill.id, on })))
   }
   return box
