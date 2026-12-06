@@ -30,7 +30,7 @@ export interface BankPage {
   /** What follows the page name in the address: a help section, a payee, a bill or an inner tab. */
   section: string
   heading: HTMLElement
-  /** The loan application's start button, which Sathi can press after a yes. */
+  /** The loan application's start button. */
   start: HTMLElement
   score: number
   account: Account
@@ -38,7 +38,6 @@ export interface BankPage {
   /** The name typed into the loan form, or else the signed-in name. */
   name: string
   user: User | null
-  askSathi(): void
   redraw(): void
   setLang(lang: Lang): void
 }

@@ -1,9 +1,8 @@
 import './styles.css'
 import { fieldError, findOffer, KFS_KEYS, limitMonths, limitText, loanLimit, maxLoan, rateFor, validatePack } from './journey.ts'
 import type { Field, Lang, Pack } from './journey.ts'
-import { el, STEP_DONE } from './dom.ts'
-import { asciiDigits } from './sathi/numbers.ts'
-import { mountSathi } from './sathi/widget.ts'
+import { el } from './dom.ts'
+import { asciiDigits } from './digits.ts'
 import { welcome } from './welcome.ts'
 import { loanSummary, progress, safetyCard, scoreCard, siteFooter, topBar } from './site.ts'
 import { bankHeader, bankPage, tabFrom, TAB_TITLES } from './bank.ts'
@@ -29,7 +28,6 @@ let step = 0
 let lang: Lang = 'en'
 let pack: Pack
 let store: Store
-let sathi: ReturnType<typeof mountSathi> | undefined
 /** The sample score's meter animates once per application. */
 let scoreShown = false
 /** Set while the signed loan is being recorded, so a second press cannot record it twice. */
@@ -41,8 +39,8 @@ let signedIn = false
 /** Whether there is a server with accounts, and who is signed in. */
 let server = false
 let user: User | null = null
-/** What follows the sign-in: the walkthrough, or the pointer to Sathi. */
-let afterSignIn = () => sathi?.invite()
+/** What follows the sign-in: the walkthrough, once the language is chosen. */
+let afterSignIn = () => {}
 const idleOut = takeIdle()
 
 const t = (key: string) => pack.ui[key][lang]
@@ -107,7 +105,7 @@ async function submit() {
   // A choice list is focused through its first button.
   if (firstBad) (firstBad.tagName === 'SELECT' ? (firstBad.nextElementSibling!.firstElementChild as HTMLElement) : firstBad).focus()
   else {
-    // The last screen's button is the user's own e-sign, which Sathi can never press.
+    // The last screen's button is the user's own e-sign.
     if (step === pack.screens.length - 1) {
       if (signing) return
       signing = true
@@ -181,10 +179,7 @@ function control(field: Field): HTMLElement {
 /** A button only the user presses, filling a step with a made-up sample. */
 function sampleButton(label: string, use: () => void): HTMLButtonElement {
   const button = el('button', { type: 'button', className: 'button secondary', textContent: label })
-  button.onclick = () => {
-    use()
-    document.dispatchEvent(new Event(STEP_DONE))
-  }
+  button.onclick = use
   return button
 }
 
@@ -201,7 +196,7 @@ function uploadControl(field: Field, error: HTMLElement): HTMLElement {
   return el('div', { className: 'field' }, button, el('p', { className: 'hint', textContent: t('sampleNote') }), error)
 }
 
-/** Tap targets for a choice. The hidden select stays the value that Sathi and the form read and write. */
+/** Tap targets for a choice. The hidden select stays the value the form reads and writes. */
 function choiceChips(field: Field, select: HTMLSelectElement, error: HTMLElement): HTMLElement {
   select.hidden = true
   const name = el('span', { id: `${field.id}-label`, className: 'label', textContent: field.label[lang] })
@@ -277,7 +272,6 @@ function render() {
     const see = el('button', { type: 'button', className: 'button', textContent: t('seeLoan') })
     see.onclick = leave('#loans/mine')
     app.replaceChildren(el('div', { className: 'page' }, el('div', { className: 'card finished' }, el('img', { src: '/3d/party.png', alt: '', width: 120, height: 120 }), heading, el('p', { textContent: t('doneText') }), el('p', { textContent: t(loanRefusal ?? 'loanListed') }), ...(loanRefusal ? [] : [see]), again)))
-    sathi?.refresh()
     return
   }
 
@@ -290,8 +284,7 @@ function render() {
 
   if (step === 0) {
     if (tab !== 'home') heading.textContent = t(TAB_TITLES[tab])
-    const askSathi = () => sathi?.applyLoan()
-    const page: BankPage = { pack, lang, tab, section, heading, start: form, score, account: store.account, store, user, name: values.name || user?.name || '', askSathi, redraw: render, setLang }
+    const page: BankPage = { pack, lang, tab, section, heading, start: form, score, account: store.account, store, user, name: values.name || user?.name || '', redraw: render, setLang }
     app.replaceChildren(...bankPage(page))
     // After the page, because some pages put the title in the header.
     header.replaceChildren(prototypeTag(), bankHeader(page))
@@ -307,10 +300,9 @@ function render() {
     showSummary()
     showLimit()
   }
-  sathi?.refresh()
 }
 
-/** Sathi is added only now, so it is never on the sign-in screen. */
+/** Everything behind the sign-in is drawn only now. */
 async function signIn(who: User | null) {
   user = who
   store = await openStore(pack)
@@ -325,13 +317,6 @@ async function signIn(who: User | null) {
     if (section) document.getElementById(section)?.scrollIntoView({ block: 'nearest' })
   }
   window.onhashchange = showPage
-  /** The page is drawn before Sathi speaks about it, so it can light up a part of it. */
-  const open = (page: string) => {
-    history.pushState(null, '', page ? `#${page}` : location.pathname + location.search)
-    showPage()
-  }
-  const bank = () => (step === 0 ? { account: store.account, away: tabFrom(location.hash).tab !== 'home' } : null)
-  sathi = mountSathi({ pack, setLang, bank, open, screen: () => pack.screens[step], lang: () => lang, values: () => values, score: () => score })
   render()
   window.scrollTo(0, 0)
   watchIdle(async () => {
@@ -359,7 +344,7 @@ try {
   welcome(pack, setLang, (next) => {
     if (signedIn) next()
     else afterSignIn = next
-  }, () => sathi?.invite())
+  })
 } catch (error) {
   console.error(error)
   app.replaceChildren(el('p', { className: 'error page', textContent: 'The loan journey could not be loaded. Please reload the page.' }))

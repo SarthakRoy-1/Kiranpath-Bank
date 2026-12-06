@@ -1,11 +1,9 @@
 // The 15 minute idle timer. Only the timing is here, so it can be tested with fake timers.
 export const IDLE_MS = 15 * 60 * 1000
 /** Set just before an idle logout reloads the page, so the login screen can say why. Holds no personal data. */
-export const IDLE_FLAG = 'sathi.idleOut'
-/** Sathi dispatches this on the document whenever it hears the user speak. */
-export const HEARD = 'sathi:heard'
+export const IDLE_FLAG = 'kiranpath.idleOut'
 
-const ACTIVITY = ['pointerdown', 'keydown', 'touchstart', 'scroll', HEARD]
+const ACTIVITY = ['pointerdown', 'keydown', 'touchstart', 'scroll']
 
 export const isIdle = (lastActive: number, now: number, limit = IDLE_MS) => now - lastActive >= limit
 

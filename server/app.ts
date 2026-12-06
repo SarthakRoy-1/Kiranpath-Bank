@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
 import type { BankApi } from './bankApi.ts'
+import type { Connector } from './sathiConnector.ts'
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -38,10 +39,22 @@ export function resolveStatic(root: string, url: string): string | null {
   return file.startsWith(base + sep) ? file : null
 }
 
-export function createApp(root: string, api?: BankApi) {
+/** Where index.html says the Sathi script goes. A copy served without Sathi leaves it as a harmless comment. */
+export const SATHI_SLOT = '<!--sathi-->'
+
+const escapeAttr = (value: string) => value.replace(/[&"'<>]/g, (c) => `&#${c.charCodeAt(0)};`)
+
+/** The Sathi script tag for this page, and the policy that lets the page load it: only Sathi's own address is added. */
+export function withSathi(html: string, url: string, token: string): { html: string; headers: typeof HEADERS } {
+  const tag = `<script src="${escapeAttr(url)}/sathi.js" data-token="${escapeAttr(token)}" defer></script>`
+  const csp = HEADERS['Content-Security-Policy'].replace("default-src 'self';", `default-src 'self'; script-src 'self' ${url}; connect-src 'self' ${url};`)
+  return { html: html.replace(SATHI_SLOT, () => tag), headers: { ...HEADERS, 'Content-Security-Policy': csp } }
+}
+
+export function createApp(root: string, api?: BankApi, sathi?: Connector) {
   return createServer(async (req, res) => {
-    const send = (status: number, type: string, body: string | Buffer) => {
-      res.writeHead(status, { ...HEADERS, 'Content-Type': type })
+    const send = (status: number, type: string, body: string | Buffer, headers = HEADERS) => {
+      res.writeHead(status, { ...headers, 'Content-Type': type })
       res.end(req.method === 'HEAD' ? undefined : body)
     }
     const fail = (status: number, message: string) => send(status, 'text/plain; charset=utf-8', message)
@@ -52,7 +65,16 @@ export function createApp(root: string, api?: BankApi) {
     if (!file) return fail(400, 'Bad request')
 
     try {
-      send(200, TYPES[extname(file)] ?? 'application/octet-stream', await readFile(file))
+      const content = await readFile(file)
+      if (sathi && file === resolve(root, 'index.html')) {
+        // The page is sent with Sathi only when the bank is connected and Sathi answers; otherwise as it is.
+        const token = await sathi.pageToken()
+        if (token) {
+          const page = withSathi(content.toString('utf8'), sathi.url, token)
+          return send(200, TYPES['.html'], page.html, page.headers)
+        }
+      }
+      send(200, TYPES[extname(file)] ?? 'application/octet-stream', content)
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code
       if (code === 'ENOENT' || code === 'EISDIR') return fail(404, 'Not found')

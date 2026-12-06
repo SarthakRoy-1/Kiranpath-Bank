@@ -4,8 +4,7 @@ import { createApp } from './app.ts'
 import { openAuth } from './auth.ts'
 import { bankApi } from './bankApi.ts'
 import { openBank } from './bankDb.ts'
-import { sathiApi } from './sathiApi.ts'
-import { openTenants } from './tenants.ts'
+import { sathiConfig, sathiConnector } from './sathiConnector.ts'
 
 const root = fileURLToPath(new URL('../dist', import.meta.url))
 const port = Number(process.env.PORT ?? 3001)
@@ -20,7 +19,10 @@ if (!existsSync(root)) {
 const pack = JSON.parse(readFileSync(new URL('../dist/journey.json', import.meta.url), 'utf8'))
 const bank = openBank(process.env.DB_PATH ?? fileURLToPath(new URL('../data/bank.db', import.meta.url)), pack)
 
-const sathi = sathiApi(openTenants(bank.db))
-const demoBank = bankApi(bank, openAuth(bank.db))
-// Sathi's own routes come first: the demo bank answers anything else under /api/.
-createApp(root, (req, res, headers) => sathi(req, res, headers) || demoBank(req, res, headers)).listen(port, host, () => console.log(`Kiranpath is running at http://localhost:${port}`))
+// Sathi is a separate service this bank connects to. Without SATHI_URL, or if Sathi cannot be reached, the bank simply runs without it.
+const config = sathiConfig(process.env, process.env.SATHI_KEY_FILE ?? fileURLToPath(new URL('../data/sathi-key.json', import.meta.url)))
+const sathi = config ? sathiConnector(config) : undefined
+// Pairs now, rather than at the first page.
+void sathi?.pageToken()
+
+createApp(root, bankApi(bank, openAuth(bank.db)), sathi).listen(port, host, () => console.log(`Kiranpath is running at http://localhost:${port}`))

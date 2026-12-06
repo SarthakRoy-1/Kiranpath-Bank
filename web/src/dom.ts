@@ -4,6 +4,3 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<
   node.append(...children)
   return node
 }
-
-/** Dispatched on the document when the user has used a sample for a step only they may do. */
-export const STEP_DONE = 'sathi:step-done'

@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { HEARD, IDLE_MS, watchIdle } from '../web/src/idle.ts'
+import { IDLE_MS, watchIdle } from '../web/src/idle.ts'
 
 describe('idle sign-out', () => {
   afterEach(() => vi.useRealTimers())
 
-  it('signs out once after 15 minutes, and speech or touch keeps it in', () => {
+  it('signs out once after 15 minutes, and touch or keys keep it in', () => {
     vi.useFakeTimers()
     const host = new EventTarget()
     const onIdle = vi.fn()
     watchIdle(onIdle, host)
-    for (const name of ['pointerdown', 'keydown', HEARD]) {
+    for (const name of ['pointerdown', 'keydown']) {
       vi.advanceTimersByTime(IDLE_MS - 1000)
       host.dispatchEvent(new Event(name))
     }

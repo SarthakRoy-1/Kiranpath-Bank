@@ -31,13 +31,6 @@
   --color-border: #6b7694;
   --color-success: #4ade80;
   --color-danger: #fca5a5;
-  --color-sathi: #101214;
-  --color-sathi-field: #24282d;
-  --color-sathi-text: #f3f4f6;
-  --color-sathi-muted: #b6bdc6;
-  --color-sathi-accent: #5eead4;
-  --color-listening: #4ade80;
-  --color-speaking: #f87171;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -65,8 +58,7 @@
 }
 
 /* Pages scroll by touch, wheel and keys; the vertical scrollbar itself is not drawn. */
-html,
-.sathi-bubble {
+html {
   scrollbar-width: none;
 }
 
@@ -497,13 +489,9 @@ a.button {
   text-decoration: none;
 }
 
-/* Room for the bottom bar, and the Sathi button sits above it. */
+/* Room for the bottom bar. */
 body.home .site-footer {
   padding-bottom: 170px;
-}
-
-body.home .sathi-fab {
-  bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
 .rows {
@@ -1620,7 +1608,6 @@ button.link {
   body.home .plastic { max-width: 420px; }
   body.home .tile { flex-basis: 32%; }
   body.home .site-footer { padding: var(--space-5) var(--space-6) var(--space-6); }
-  body.home .sathi-fab { right: var(--space-5); bottom: var(--space-5); }
   .logout { margin: auto; border-radius: 28px; }
 }
 

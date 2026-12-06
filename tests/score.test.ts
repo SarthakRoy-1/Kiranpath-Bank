@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import { LANGS } from '../web/src/journey.ts'
 import type { Pack } from '../web/src/journey.ts'
 import { sampleScore, SCORE_KEY, scoreBand } from '../web/src/score.ts'
-import { understand } from '../web/src/sathi/brain.ts'
 
 const pack: Pack = JSON.parse(readFileSync(new URL('../web/public/journey.json', import.meta.url), 'utf8'))
 
@@ -45,8 +44,4 @@ describe('sample credit score', () => {
       for (const lang of LANGS) expect(pack.ui[band][lang]).toBeTruthy()
     },
   )
-
-  it.each(['what is my cibil score', 'how can I improve my credit score'])('gets no advice from Sathi: "%s"', (text) => {
-    expect(understand(pack, pack.screens.find((s) => s.id === 'loan')!, 'en', {}, text)).toBeNull()
-  })
 })

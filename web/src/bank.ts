@@ -121,9 +121,8 @@ function balancePanel(page: BankPage): HTMLElement {
 function home(page: BankPage): HTMLElement[] {
   const { pack, lang, heading, start, account } = page
   const t = words(page)
-  const sathi = button(`${t('sathiName')} · ${t('voiceTitle')}`, page.askSathi, 'button secondary')
   const loan = el('div', { className: 'card loan-ad' }, heading,
-    el('p', { className: 'intro', textContent: t('heroRate').replace('{rate}', String(pack.terms.interestRate)) }), start, sathi,
+    el('p', { className: 'intro', textContent: t('heroRate').replace('{rate}', String(pack.terms.interestRate)) }), start,
     more(t('seeCharges'), '#loans'))
 
   const people = el('div', { className: 'people' }, ...pack.bank.payees.map((p) =>

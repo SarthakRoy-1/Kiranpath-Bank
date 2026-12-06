@@ -1,186 +1,61 @@
-# Sathi: Architecture
+# Kiranpath Bank: Architecture
 
-Requirements are in [PRD.md](PRD.md). This is the planned design; update it when the code differs.
+Kiranpath Bank is a made-up bank for a demo. It is a **customer of Sathi**, a separate voice-helper service: the bank has no voice or AI code of its own. It connects to Sathi the way a real bank would (a pairing code, a key on the server, a script in the page). The bank works fully without Sathi.
 
-**Built so far: keyless mode only.** The keyed mode described here (Sarvam, Claude, every `/api` route, `sarvam.ts`, `claude.ts`) is **planned and not built**. The server only serves static files, and no AI model is called.
-
-## 1. System overview
-
-One container. A small Node server serves the built front end and, only when keys exist, proxies calls to Sarvam and Claude so keys never reach the browser.
+## 1. Pieces
 
 ```
-Browser (Chrome)                          Node server              External (keyed mode only)
-┌───────────────────────────────┐        ┌────────────────┐
-│ DemoLoan screens              │        │ static files   │
-│ Sathi widget                  │ /api/* │ GET  /api/mode │──► Sarvam (STT, TTS)
-│  speech ─► brain ─► guard ─►  │ ─────► │ POST /api/stt  │
-│  actions / highlight / voice  │        │ POST /api/turn │──► Claude (Haiku, Sonnet)
-│ journey pack (JSON)           │        │ POST /api/tts  │
-└───────────────────────────────┘        └────────────────┘
+Browser                                   Kiranpath server (Node 22)                Sathi (separate service)
+┌──────────────────────────┐   pages     ┌─────────────────────────────┐  pair     ┌──────────────────┐
+│ bank pages (web/src)     │◄───────────►│ server/app.ts  static files │──────────►│ /api/sathi/pair  │
+│ + sathi.js (if connected)│  /api/bank  │ server/bankApi.ts, auth.ts  │  token    │ /api/sathi/token │
+└────────────┬─────────────┘             │ server/sathiConnector.ts    │──────────►│                  │
+             │ GET /api/sathi/pack       └─────────────────────────────┘           │ /sathi.js        │
+             └────────────────────────────────────────────────────────────────────►│ /api/sathi/pack  │
+                         (bearer: the page token, sent from this site's origin)     └──────────────────┘
 ```
 
-| Concern | Keyless mode | Keyed mode |
-|---|---|---|
-| Speech to text | Web Speech API `SpeechRecognition` | Sarvam |
-| Understanding | Phrase matching from the journey pack | Claude |
-| Text to speech | `speechSynthesis` | Sarvam, browser as fallback |
+- **Front end** (`web/src`, vanilla TypeScript, Vite): sign-in, the bank pages (`bank*.ts`, one hash address per page, for example `#bills`, `#cards/credit`) and the loan application (`main.ts`, driven by `screens` in `journey.json`).
+- **Server** (`server/`, Node built-ins and SQLite): static files, demo sign-up and sign-in (`auth.ts`, scrypt hashes, `HttpOnly` cookie), the demo account (`bankApi.ts`, `bankDb.ts`, rules in `web/src/account.ts`) and the Sathi connector.
+- **Pack** (`web/public/journey.json`): the bank's own strings and sample data, and everything Sathi needs to know about the bank: `ui`, `screens`, `commands`, `bankVoice.secret`, `terms`, `bank` and the `site` section. The bank uses it for its own screens; the Sathi admin uploads the same file for this bank.
 
-Chrome's speech recognition needs internet and sends audio to Google's service. Say so in the app. Browser language codes: `hi-IN`, `en-IN`. If the device has no Hindi voice, captions still show.
+## 2. Connecting to Sathi
 
-## 2. Data flow and architecture
+Settings (`.env`, names only in `.env.example`): `SATHI_URL`, `SATHI_SITE_ID`, `SATHI_PAIRING_CODE`, `PUBLIC_ORIGIN` (this site's exact origin, default `http://localhost:3001`; it must be the origin registered for the bank in Sathi's admin site). Without `SATHI_URL` nothing happens.
 
-### One turn
+`server/sathiConnector.ts`:
+1. **Pairing.** On start, if there is no saved key and a code is set, `POST {SATHI_URL}/api/sathi/pair {code, origin}`. The answer `{siteId, key}` is saved in `data/sathi-key.json` (outside git, mode 0600). A later restart needs no code. If pairing fails (wrong or expired code, Sathi down) one line is logged, without the code, and the bank runs without Sathi; the next page request after 30 seconds tries again.
+2. **Page token.** For a page request the server signs `stamp + "." + body` (body `{}`) with HMAC-SHA256 and the key, and `POST`s it to `/api/sathi/token`. The token (15 minutes) is cached until one minute before it ends. All calls time out after 8 seconds.
+3. **Script tag.** `server/app.ts` replaces the `<!--sathi-->` comment in `index.html` with `<script src="{SATHI_URL}/sathi.js" data-token="{token}" defer></script>` (attribute values escaped) and, for that response only, adds `script-src 'self' {SATHI_URL}` and `connect-src 'self' {SATHI_URL}` to the content policy. `Permissions-Policy: microphone=(self)` is always sent. With no token the page is sent unchanged.
 
-1. User speaks. The mic is muted while Sathi is speaking.
-2. Speech becomes text.
-3. If Sathi is waiting for a confirmation, `confirm.ts` matches yes or no by keyword. The LLM is never asked. Anything unclear is **no**.
-4. Otherwise the brain (rules or Claude) returns an intent.
-5. `guard.ts` validates the intent against the journey pack.
-6. Sathi speaks and shows captions, then highlights, or asks for confirmation.
-7. After a clear yes, `actions.ts` performs the one action and records how to undo it.
+The key and the code never reach the page, a log or git. `sathi.js` fetches the pack from Sathi with the token, and shows its own button. It never clicks, types or presses anything on a bank page.
 
-### Intent contract (both brains return this)
+## 3. The `site` section and stable ids
 
-```json
-{
-  "say": "I will fill your loan amount as twenty thousand rupees. Shall I?",
-  "fieldId": "loan_amount",
-  "action": "fill",
-  "value": "20000"
-}
-```
+The bank tells Sathi what is on its pages in `journey.json` under `site`:
+- `pages`: id, `path` (a hash such as `#bills`, `#cards/credit`; `#home` is the home page), title and phrases in `hi` and `en`.
+- `readables`: figures Sathi may read aloud, each by `#id` and page (balance, every bill's amount and due date, credit card due and limit, reward points, deposits total, loans outstanding, score and rate).
+- `buttons`: things Sathi may light up and point at, never press (pay a bill, block or lock a card, redeem points, send money, open a deposit, ask for a cheque book, start the application).
+- `protect`: boxes where Sathi stops listening (`#otp`; password boxes are protected automatically).
 
-`fieldId`, `action` and `value` are optional. With no `action`, nothing on the page changes.
+Every listed `#id` exists in the page it names: ids are set in `bankBills.ts`, `bankCards.ts`, `bankMoney.ts`, `bankLoans.ts`, `bankServices.ts` and `site.ts` (`terms(list, ids)`). Bill ids are `bill-{id}-amount`, `bill-{id}-due` and `pay-{id}`. Renaming an id means changing the pack and uploading it again. `tests/site.test.ts` keeps the routes and structure in step; Sathi's own `validatePack` checks the pack on upload.
 
-### Guard rules (enforced in code, not in the prompt)
+## 4. Demo data and safety
 
-- `fieldId` must exist on the **current** screen.
-- `action` must be in that field's `actions` list.
-- A field marked `protected` can only be highlighted.
-- `value` must pass the field's validation.
-- In guide mode, or before a mode is chosen, every action becomes a highlight.
-- Form answers are filled silently as they are given, then read back one at a time, each box lit, for one final check: yes confirms; no offers change or cancel, and cancel restores the boxes. Every button press needs its own confirmation.
+- All data is made up. Passwords are stored as salted scrypt hashes; the sign-in screens say to use made-up details. The session is a random token in a cookie, kept hashed, ending after 30 idle minutes, 8 hours or sign-out; five wrong passwords lock the account for 15 minutes; the page signs out after 15 idle minutes.
+- Each customer's demo account (balance, statement, paid bills, deposits, card switches, limits, blocked cards, card dues, points, requests, up to five demo loans) lives in SQLite on the server (`GET`/`POST /api/bank`, signed in only). The rules are in `web/src/account.ts`, used by both sides. No money moves anywhere.
+- The loan application's OTP, documents and e-sign are made-up samples behind buttons only the user presses; no file is read and no typed OTP is accepted.
+- Text from users and data goes on the page with `textContent`, never `innerHTML`.
 
-### Session state
+## 5. Folders
 
 ```
-idle → choosing_mode → listening → thinking → speaking → listening
-                                         └→ awaiting_confirm → acting → listening
+Kiranpath Bank/
+  web/index.html, web/src/*.ts, web/public/journey.json   front end and pack
+  server/   index.ts app.ts auth.ts bankApi.ts bankDb.ts sathiConnector.ts
+  tests/    Vitest
+  data/     SQLite database and the saved Sathi key (gitignored)
+  Dockerfile, docker-compose.yml, .env.example, vercel.json
 ```
 
-Sign up and sign in (`login.ts`, `authRules.ts`, `server/auth.ts`): email or mobile with a password, stored as a salted scrypt hash; the session is a random token in an `HttpOnly`, `SameSite=Strict` cookie, kept hashed, one per account, ending after 30 idle minutes, 8 hours or sign-out; five wrong passwords lock the account for 15 minutes; the page also signs out after 15 idle minutes (`idle.ts`). Sathi is added only after sign-in. There is no email or SMS check yet, so addresses and numbers are not verified. A static copy has no server and offers only a sample button. Each customer's demo bank account (balance, statement, paid bills, deposits, auto-pay choices, card switches, daily limits, blocked cards, credit card dues, reward points, cheque book and complaint requests) is kept in SQLite on the server (`server/bankDb.ts`, `GET`/`POST /api/bank`, signed in only); the rules are in `web/src/account.ts`, used by both sides. All of it is made up. Without a server (static hosting) it stays in memory. The loan form lives in memory in the browser and is not saved. The one exception: when the user presses e-sign themselves, the demo loan's amount, period and rate are recorded in their account (`loan` action; the rate must be one the pack offers, and the server works out every figure). At most five are kept. The Loans page shows them with a repayment schedule on the reducing balance (`schedule` in `journey.ts`; the last instalment takes the rounding), lets the next instalment or the whole principal still owed be paid, and has an instalment calculator. Two items are stored in `localStorage`: the random sample credit score (`score.ts`) and a flag that the walkthrough has been seen (`welcome.ts`).
-
-Sathi on bank pages (`sathi/bankVoice.ts`): a pure function matches the words against `bankVoice` phrases in the journey pack, in a fixed order of topics, and returns the page to open, a sentence built from the account, and the part to light up. It returns no actions, so nothing there can be pressed or changed, and any waiting "yes" is dropped. Words with OTP, PIN, password or CVV are masked and answered with a warning. Unmatched words go to the loan conversation on home only.
-
-Banks as customers (`server/tenants.ts`, started 2026-12-07, owner's plan: Sathi is a B2B service): each bank is registered with a name and its web address. The admin makes a one-time pairing code (only its hash is kept, valid 10 minutes, ten wrong tries a minute stops guessing); the bank's server spends it from its registered address and receives a key that is worked out from a master secret and a counter, so no key is stored. The bank's server signs a request with that key to get a page token (15 minutes, checked against the page's web address). A key lives only on the bank's server, never in its pages. Disconnecting, disabling or pairing again changes the counter and ends the old key and tokens. Not yet built: the admin site, the embeddable script, per-bank packs.
-
-Bank-facing routes (`server/sathiApi.ts`, all JSON, answered before the demo bank's own): `POST /api/sathi/pair` {code, origin} gives {siteId, key}; `POST /api/sathi/token` {siteId, stamp, body, signature} gives a page token, where the signature is HMAC-SHA256 of `stamp.body` with the key, in hex, and the stamp is within five minutes; `GET /api/sathi/pack` with `Authorization: Bearer <token>` returns that bank's journey pack, and CORS allows only the web address the token was made for (the browser's first question is answered for any connected bank's address). A bank's pack is checked by `validatePack` when stored (`setPack`, at most 500 KB) and a refused pack changes nothing. The pack cannot unlock the never-list: `guard.ts` still treats those controls as the user's alone. There is no way yet to register a bank or make a code except in code; the admin site is next.
-
-### Journey pack shape
-
-```json
-{
-  "app": "DemoLoan",
-  "helpline": "demo number",
-  "screens": [
-    {
-      "id": "ekyc",
-      "explain": { "hi": "...", "en": "..." },
-      "fields": [
-        {
-          "id": "otp",
-          "selector": "#otp",
-          "protected": true,
-          "actions": [],
-          "explain": { "hi": "...", "en": "..." },
-          "phrases": { "hi": ["..."], "en": ["where does the otp come from"] }
-        }
-      ]
-    }
-  ],
-  "offers": [
-    { "amount": 20000, "tenureMonths": 12,
-      "kfs": { "emi": 0, "totalPayable": 0, "interestRate": 0, "fees": [] } }
-  ]
-}
-```
-
-Allowed actions: `fill`, `select`, `scroll`, `next`.
-
-The real pack is [web/public/journey.json](web/public/journey.json); it also holds `languages`, `ui` strings and each field's `type` and `label`. Field `phrases` are added in Phase 3. Every field's DOM id equals its field id.
-
-Screens, in order: `welcome`, `aadhaar_upload`, `loan`, `ekyc`, `statement`, `mandate`, `kfs`.
-
-Protected fields: `aadhaar`, `aadhaar_file`, `statement_file`, `otp`, `mandate_consent`, `mandate_approve`, `kfs_consent`, `esign`.
-
-Loan form field IDs, in order: `name`, `business`, `monthly_income`, `existing_emi` (0 allowed; its `zero` and `none` phrases mean 0), `loan_amount`, `purpose`, `tenure` (3, 6, 9 or 12 months). Amount and purpose are free entries. `journey.ts` works out the KFS from `terms` in the pack (reducing-balance EMI, fee, GST, APR) and limits the loan so the new EMI is at most 50% of monthly income minus current EMIs, capped at ₹5,00,000.
-
-Languages are keys in the pack (`hi`, `en`). Adding one means adding its text, phrases, number handling and speech check, with no new screen code.
-
-## 3. Folder and file structure
-
-```
-Sathi/
-  docker-compose.yml
-  Dockerfile
-  .env.example            # variables the app reads (HOST, PORT); no secrets
-  .gitignore
-  .dockerignore
-  README.md
-  package.json
-  PRD.md  Architecture.md  Agents.md  Phases.md  Design.md  Memory.md  CONTEXT.md
-  web/
-    index.html
-    src/
-      main.ts             # draws every screen from the journey pack
-      journey.ts          # pack types, validation, field checks (shared contract)
-      score.ts            # sample credit score: random once, kept in the browser
-      dom.ts              # element helper
-      styles.css          # tokens from Design.md
-      sathi/
-        widget.ts         # button, panel, captions
-        speech.ts         # browser and server speech behind one interface
-        brain.ts          # rules (keyless) or /api/turn
-        confirm.ts        # yes / no matching
-        guard.ts          # intent validation
-        actions.ts        # applies an approved change, returns its undo
-        session.ts        # mode, pending confirmation, prompts, KFS check
-        plain.ts          # hesitant speech to the words that matter
-        capture.ts        # spoken words to a suggested value
-        numbers.ts        # spoken numbers to digits, Indian amount reading
-        text.ts           # text normalising for matching
-    public/
-      journey.json
-  server/
-    index.ts              # static files and routes
-    sarvam.ts
-    claude.ts
-  tests/                  # guard, confirm, numbers, journey pack
-```
-
-## 4. Tech stack
-
-| Layer | Choice | Why |
-|---|---|---|
-| Language | TypeScript everywhere | One language for a two-day build |
-| Front end | Vanilla TypeScript with Vite | Widget must drop into any site without a framework |
-| Server | Node 22, built-in `http` | Four routes do not need a framework |
-| Speech | Web Speech API; Sarvam with keys | Keyless must work |
-| LLM | `@anthropic-ai/sdk`: `claude-haiku-5-5` for most turns, `claude-sonnet-5-5` for KFS and hard cases | Cost and quality |
-| Tests | Vitest | Works with Vite |
-| Run | Docker Compose, port 3000 | Submission requirement |
-
-Claude notes: get the intent with structured outputs (`output_config.format`). Do not force `tool_choice`; Sonnet 5.5 rejects it. Check the Sarvam request format in its current docs before writing `sarvam.ts`.
-
-## 5. Scalability and future considerations
-
-None of this is built in Round 2.
-
-- **Distribution:** one `<script>` tag for web, later an Android SDK. Isolate styles with Shadow DOM.
-- **Many lenders:** one journey pack per lender, versioned and validated.
-- **Languages:** add text to the pack and test speech per language before claiming it.
-- **Latency:** stream speech and replies; cache audio for fixed lines such as the OTP warning.
-- **Cost:** prompt-cache the journey pack; keep replies to two sentences.
-- **Hosting:** stateless server, so it can scale horizontally; offer India-hosted or on-premise.
-- **Compliance:** DPDP Act, UIDAI and RBI digital lending rules need review before any real data.
-- **Analytics:** anonymous step-level drop-off, with consent.
+`vercel.json` is for a static copy with no server: it has no accounts and no Sathi.

@@ -3,7 +3,7 @@ export const SCORE_MIN = 300
 /** The lowest sample score handed out: the meter only shows good to excellent. */
 export const SCORE_FLOOR = 650
 export const SCORE_MAX = 900
-export const SCORE_KEY = 'sathi.sampleScore'
+export const SCORE_KEY = 'kiranpath.sampleScore'
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 
