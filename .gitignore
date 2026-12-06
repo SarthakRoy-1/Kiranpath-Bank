@@ -1,0 +1,15 @@
+# The demo database, made on first run
+data/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+
+# Private planning notes: never publish
+CONTEXT.md
+
+# Personal files and private plans: never publish
+resume/
+ROUND2-PLAN.md

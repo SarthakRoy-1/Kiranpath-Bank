@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Kiranpath Bank</title>
+  <rect width="64" height="64" rx="16" fill="#1d4ed8"/>
+  <!-- rising sun -->
+  <path d="M18 36a14 14 0 0 1 28 0z" fill="#fcd34d"/>
+  <g stroke="#fcd34d" stroke-width="3" stroke-linecap="round"><path d="M32 10v6M15 17l4 4M49 17l-4 4M9 32h5M50 32h5"/></g>
+  <!-- the path leading to it -->
+  <path d="M29 36h6l15 22H14z" fill="#fff"/>
+  <path d="M32 39v4M32 47v5" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+</svg>

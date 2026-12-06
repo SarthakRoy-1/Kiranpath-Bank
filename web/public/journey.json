@@ -1,0 +1,3201 @@
+{
+  "app": "Kiranpath Bank",
+  "helpline": "1800-000-0000",
+  "languages": {
+    "hi": "हिन्दी",
+    "en": "English"
+  },
+  "ui": {
+    "bvHint": {"hi": "मैं कैसे मदद करूँ? बैलेंस, बिल, कार्ड, पैसे भेजने या लोन के बारे में पूछिए।", "en": "How can I help? Ask about your balance, bills, cards, sending money or a loan."},
+    "bvYourPress": {"hi": "बटन आप खुद दबाइए। मैं कभी पैसे नहीं भेजती और कार्ड में बदलाव नहीं करती।", "en": "Press the button yourself. I never move money or change a card."},
+    "bvSecret": {"hi": "अपना OTP, PIN या पासवर्ड किसी को न बताएँ, मुझे भी नहीं।", "en": "Never tell anyone your OTP, PIN or password, not even me."},
+    "bvBalance": {"hi": "आपके नमूना खाते में {amount} हैं।", "en": "Your sample account has {amount}."},
+    "bvLastIn": {"hi": "पिछली प्रविष्टि: {name}, {amount} खाते में आए।", "en": "Latest entry: {name}, {amount} came in."},
+    "bvLastOut": {"hi": "पिछली प्रविष्टि: {name}, {amount} खाते से गए।", "en": "Latest entry: {name}, {amount} went out."},
+    "bvStatement": {"hi": "यह आपका स्टेटमेंट है।", "en": "Here is your statement."},
+    "bvBills": {"hi": "{count} नमूना बिल बाकी हैं।", "en": "Sample bills still due: {count}."},
+    "bvBill": {"hi": "{name} बिल: {amount}, आखिरी तारीख {date}।", "en": "{name} bill: {amount}, due {date}."},
+    "bvPaid": {"hi": "यह भरा जा चुका है।", "en": "It is already paid."},
+    "bvCards": {"hi": "यह आपका कार्ड पन्ना है।", "en": "Here is your card page."},
+    "bvCreditDue": {"hi": "क्रेडिट कार्ड का बकाया {amount} है, आखिरी तारीख {date}।", "en": "Your credit card has {amount} due by {date}."},
+    "bvPoints": {"hi": "आपके पास {points} पॉइंट हैं।", "en": "You have {points} reward points."},
+    "bvDeposits": {"hi": "यहाँ जमा की अवधि और नमूना दरें हैं।", "en": "Here are the deposit periods and sample rates."},
+    "bvDepositTotal": {"hi": "आपकी जमा {amount} है।", "en": "You have {amount} in deposits."},
+    "bvNoLoan": {"hi": "आपका कोई चालू लोन नहीं है।", "en": "You have no running loan."},
+    "bvLoan": {"hi": "चालू लोन: {count}। कुल बकाया {left}। अगली किस्त {next}।", "en": "Running loans: {count}. Still owed: {left}. Next instalment: {next}."},
+    "bvCalculator": {"hi": "रकम लिखिए और अवधि चुनिए, किस्त दिख जाएगी।", "en": "Type an amount and pick a period to see the instalment."},
+    "bvRates": {"hi": "ये लोन के नमूना विकल्प और शुल्क हैं।", "en": "Here are the sample loan options and charges."},
+    "bvSend": {"hi": "पाने वाला चुनिए और रकम लिखिए।", "en": "Pick who to pay and type the amount."},
+    "bvScore": {"hi": "आपका नमूना स्कोर {score} है।", "en": "Your sample score is {score}."},
+    "bvServices": {"hi": "यहाँ से चेक बुक या शिकायत का अनुरोध होता है।", "en": "Cheque book and complaint requests are here."},
+    "bvAlerts": {"hi": "ये आपकी सूचनाएँ हैं।", "en": "Here are your notifications."},
+    "bvProfile": {"hi": "यह आपकी प्रोफ़ाइल है, सब नमूना जानकारी।", "en": "Here is your profile, all sample details."},
+    "bvSettings": {"hi": "ये सेटिंग हैं।", "en": "Here are the settings."},
+    "bvHome": {"hi": "यह होम पन्ना है।", "en": "This is the home page."},
+    "language": {
+      "hi": "भाषा",
+      "en": "Language"
+    },
+    "back": {
+      "hi": "पीछे",
+      "en": "Back"
+    },
+    "choose": {
+      "hi": "चुनें",
+      "en": "Choose"
+    },
+    "required": {
+      "hi": "यह भरना ज़रूरी है",
+      "en": "This is required"
+    },
+    "invalid": {
+      "hi": "सही जानकारी भरें",
+      "en": "Enter a valid value"
+    },
+    "doneTitle": {
+      "hi": "आवेदन पूरा हुआ",
+      "en": "Application complete"
+    },
+    "doneText": {"hi": "यह एक प्रोटोटाइप है: कोई असली लोन नहीं दिया गया। फ़ॉर्म में लिखी आपकी निजी जानकारी सेव नहीं होती।", "en": "This is a prototype: no real loan was given. The personal details you typed are not saved."},
+    "restart": {
+      "hi": "फिर से शुरू करें",
+      "en": "Start again"
+    },
+    "helpline": {
+      "hi": "हेल्पलाइन",
+      "en": "Helpline"
+    },
+    "emi": {
+      "hi": "महीने की किस्त (EMI)",
+      "en": "Monthly instalment (EMI)"
+    },
+    "interestRate": {
+      "hi": "सालाना ब्याज दर",
+      "en": "Interest rate per year"
+    },
+    "apr": {
+      "hi": "कुल सालाना लागत (APR)",
+      "en": "Annual percentage rate (APR)"
+    },
+    "processingFee": {
+      "hi": "प्रोसेसिंग फीस",
+      "en": "Processing fee"
+    },
+    "gst": {
+      "hi": "फीस पर GST",
+      "en": "GST on the fee"
+    },
+    "amountReceived": {
+      "hi": "आपको मिलने वाली रकम",
+      "en": "Amount you receive"
+    },
+    "totalPayable": {
+      "hi": "कुल चुकानी वाली रकम",
+      "en": "Total you repay"
+    },
+    "sathiOpen": {
+      "hi": "साथी से पूछें",
+      "en": "Ask Sathi"
+    },
+    "sathiClose": {
+      "hi": "बंद करें",
+      "en": "Stop"
+    },
+    "ready": {
+      "hi": "तैयार",
+      "en": "Ready"
+    },
+    "listening": {
+      "hi": "सुन रही हूँ",
+      "en": "Listening"
+    },
+    "speaking": {
+      "hi": "बोल रही हूँ",
+      "en": "Speaking"
+    },
+    "paused": {
+      "hi": "माइक बंद है",
+      "en": "Mic paused"
+    },
+    "greeting": {
+      "hi": "नमस्ते, मैं साथी हूँ।",
+      "en": "Hello, I am Sathi."
+    },
+    "repeat": {
+      "hi": "माफ़ कीजिए, फिर से बोलिए।",
+      "en": "Sorry, please say that again."
+    },
+    "noMatch": {
+      "hi": "इसका जवाब मेरे पास नहीं है। नीचे से चुनें या हेल्पलाइन पर बात करें।",
+      "en": "I do not have the answer to that. Choose below or call the helpline."
+    },
+    "otpWarning": {
+      "hi": "OTP सिर्फ़ आप भरें। मैं कभी OTP नहीं पूछूँगी।",
+      "en": "Only you enter the OTP. I will never ask for it."
+    },
+    "noVoice": {
+      "hi": "इस फ़ोन में यह आवाज़ नहीं है, जवाब पढ़ें।",
+      "en": "This device has no voice for this language. Please read the reply."
+    },
+    "micDenied": {
+      "hi": "माइक की अनुमति नहीं मिली। आप नीचे लिख सकते हैं।",
+      "en": "The microphone is not allowed. You can type below."
+    },
+    "micUnavailable": {
+      "hi": "आवाज़ अभी काम नहीं कर रही। आप नीचे लिख सकते हैं।",
+      "en": "Voice is not working right now. You can type below."
+    },
+    "tapMic": {
+      "hi": "फिर बोलने के लिए माइक दबाएँ।",
+      "en": "Press the mic to speak again."
+    },
+    "mic": {
+      "hi": "माइक",
+      "en": "Mic"
+    },
+    "typeLabel": {
+      "hi": "यहाँ लिखें या डिक्टेट करें",
+      "en": "Type or dictate here"
+    },
+    "send": {
+      "hi": "भेजें",
+      "en": "Send"
+    },
+    "heard": {
+      "hi": "आपने कहा",
+      "en": "You said"
+    },
+    "privacy": {
+      "hi": "आवाज़ पहचानने के लिए ब्राउज़र आपकी आवाज़ Google को भेज सकता है। OTP या निजी जानकारी न बोलें।",
+      "en": "To recognise speech, your browser may send audio to Google. Do not say your OTP or private details."
+    },
+    "askStep": {
+      "hi": "यह कदम क्या है?",
+      "en": "What is this step?"
+    },
+    "askFees": {
+      "hi": "फीस समझाएँ",
+      "en": "Explain fees"
+    },
+    "askBank": {
+      "hi": "बैंक से बात करें",
+      "en": "Talk to the bank"
+    },
+    "feesFirst": {
+      "hi": "पहले लोन की रकम और महीने चुनें, फिर मैं फीस बताऊँगी।",
+      "en": "Choose the loan amount and months first, then I can tell you the fees."
+    },
+    "rupees": {
+      "hi": "रुपये",
+      "en": "rupees"
+    },
+    "modeQuestion": {
+      "hi": "लोन का आवेदन मैं आपके लिए भर दूँ, या आप खुद भरेंगे और मैं रास्ता दिखाऊँ?",
+      "en": "Shall I fill in your loan application for you, or will you fill it in yourself while I guide you?"
+    },
+    "doIt": {
+      "hi": "आप कर दो",
+      "en": "Do it for me"
+    },
+    "showMe": {
+      "hi": "मुझे दिखाओ",
+      "en": "Show me"
+    },
+    "modeDo": {
+      "hi": "ठीक है। मैं एक-एक करके सवाल पूछूँगी और हर जवाब साथ-साथ भरूँगी। आख़िर में आप सब जाँच लें।",
+      "en": "Okay. I will ask one question at a time and fill each answer as you give it. At the end you check them all."
+    },
+    "modeGuide": {
+      "hi": "ठीक है, आप खुद भरें। मैं रास्ता दिखाऊँगी।",
+      "en": "Okay. You fill it in and I will guide you."
+    },
+    "ask": {
+      "hi": "बताइए: {field}।",
+      "en": "Please tell me: {field}."
+    },
+    "confirmPress": {
+      "hi": "क्या मैं आगे बढ़कर \"{field}\" दबा दूँ?",
+      "en": "Shall I go ahead and press \"{field}\"?"
+    },
+    "yes": {
+      "hi": "हाँ",
+      "en": "Yes"
+    },
+    "no": {
+      "hi": "नहीं",
+      "en": "No"
+    },
+    "done": {
+      "hi": "हो गया।",
+      "en": "Done."
+    },
+    "cancelled": {
+      "hi": "ठीक है, मैंने कुछ नहीं बदला।",
+      "en": "Okay, I changed nothing."
+    },
+    "yourStep": {
+      "hi": "यह कदम आपको खुद करना है।",
+      "en": "This step must be done by you."
+    },
+    "undo": {
+      "hi": "वापस करें",
+      "en": "Undo"
+    },
+    "undone": {
+      "hi": "पहले जैसा कर दिया।",
+      "en": "I have undone that."
+    },
+    "checkEmi": {
+      "hi": "साइन करने से पहले एक छोटा सवाल: आप हर महीने कितने रुपये चुकाएँगे? रकम बोलिए या लिखिए।",
+      "en": "One quick check before you sign: how many rupees will you pay every month? Say or type the amount."
+    },
+    "checkRight": {
+      "hi": "सही जवाब।",
+      "en": "That is correct."
+    },
+    "checkWrong": {
+      "hi": "महीने की किस्त {value} रुपये है।",
+      "en": "The monthly instalment is {value} rupees."
+    },
+    "sayYesNo": {
+      "hi": "सुनाई नहीं दिया। \"हाँ\" या \"नहीं\" बोलें, या बटन दबाएँ।",
+      "en": "I did not hear that. Say \"yes\" or \"no\", or press a button."
+    },
+    "tagline": {
+      "hi": "कारोबार बैंकिंग",
+      "en": "Business banking"
+    },
+    "voiceTitle": {
+      "hi": "बोलकर आवेदन करें",
+      "en": "Apply by speaking"
+    },
+    "voiceText": {
+      "hi": "\"साथी से पूछें\" दबाएँ। साथी रास्ता दिखाता है, या आपके बोलते-बोलते फ़ॉर्म भरकर आपसे जाँच करवाता है।",
+      "en": "Press \"Ask Sathi\". It guides you, or fills the form as you speak and checks it with you."
+    },
+    "docsTitle": {
+      "hi": "ये तैयार रखें",
+      "en": "Keep these ready"
+    },
+    "docMobile": {
+      "hi": "आधार से जुड़ा मोबाइल, OTP के लिए",
+      "en": "The mobile linked to your Aadhaar, for the OTP"
+    },
+    "docStatement": {
+      "hi": "आपका बैंक स्टेटमेंट",
+      "en": "Your bank statement"
+    },
+    "docAccount": {
+      "hi": "ऑटो-डेबिट के लिए बैंक खाता",
+      "en": "A bank account for auto-debit"
+    },
+    "faqTitle": {
+      "hi": "आम सवाल",
+      "en": "Common questions"
+    },
+    "faqSign": {
+      "hi": "क्या साथी मेरी जगह साइन करेगा?",
+      "en": "Will Sathi sign for me?"
+    },
+    "faqSignA": {
+      "hi": "नहीं। OTP, ऑटो-डेबिट की अनुमति और ई-साइन हमेशा आप खुद करते हैं।",
+      "en": "No. You always enter the OTP, allow auto-debit and e-sign yourself."
+    },
+    "faqPay": {
+      "hi": "मुझे कितना चुकाना होगा?",
+      "en": "What will I have to pay?"
+    },
+    "faqPayA": {
+      "hi": "साइन करने से पहले मुख्य तथ्य विवरण में किस्त, फीस और कुल रकम दिखती है।",
+      "en": "Before you sign, the Key Fact Statement shows the instalment, fees and total."
+    },
+    "safetyTitle": {
+      "hi": "सुरक्षित रहें",
+      "en": "Stay safe"
+    },
+    "safetyText": {
+      "hi": "अपना OTP या PIN किसी को न बताएँ।",
+      "en": "Never share your OTP or PIN with anyone."
+    },
+    "summaryTitle": {
+      "hi": "आपका लोन",
+      "en": "Your loan"
+    },
+    "stepOf": {
+      "hi": "कदम {n} / {total}",
+      "en": "Step {n} of {total}"
+    },
+    "loginTitle": {"hi": "साइन इन (नमूना)", "en": "Sign in (sample)"},
+    "loginButton": {"hi": "नमूना ग्राहक के रूप में साइन इन करें", "en": "Sign in as sample customer"},
+    "loginNote": {"hi": "प्रोटोटाइप: कोई पासवर्ड नहीं माँगा जाता। यहाँ कभी असली जानकारी न लिखें।", "en": "Prototype: no password is asked. Never enter real details here."},
+    "idleLoggedOut": {"hi": "15 मिनट तक कुछ न होने पर आपको लॉग आउट कर दिया गया।", "en": "You were logged out after 15 minutes of inactivity."},
+    "navServices": {"hi": "सेवाएँ", "en": "Services"},
+    "chequeTitle": {"hi": "चेक बुक मँगाएँ", "en": "Order a cheque book"},
+    "cheque25": {"hi": "25 पन्नों की चेक बुक", "en": "Cheque book, 25 leaves"},
+    "cheque50": {"hi": "50 पन्नों की चेक बुक", "en": "Cheque book, 50 leaves"},
+    "complaintTitle": {"hi": "शिकायत दर्ज करें", "en": "Raise a complaint"},
+    "complaintCard": {"hi": "कार्ड की समस्या", "en": "Card problem"},
+    "complaintPayment": {"hi": "भुगतान की समस्या", "en": "Payment problem"},
+    "complaintApp": {"hi": "ऐप की समस्या", "en": "App problem"},
+    "askedLabel": {"hi": "दर्ज हो गया", "en": "requested"},
+    "yourRequests": {"hi": "आपके अनुरोध", "en": "Your requests"},
+    "noRequests": {"hi": "अभी कोई अनुरोध नहीं।", "en": "No requests yet."},
+    "requestNote": {"hi": "प्रोटोटाइप: ये अनुरोध किसी को नहीं भेजे जाते।", "en": "Prototype: nobody receives these requests."},
+    "alreadyAsked": {"hi": "यह अनुरोध पहले से दर्ज है।", "en": "This has already been requested."},
+    "downloadStatement": {"hi": "स्टेटमेंट डाउनलोड करें (CSV)", "en": "Download statement (CSV)"},
+    "dateLabel": {"hi": "तारीख", "en": "Date"},
+    "detailLabel": {"hi": "विवरण", "en": "Details"},
+    "signInTitle": {"hi": "साइन इन करें", "en": "Sign in"},
+    "signUpTitle": {"hi": "खाता बनाएँ", "en": "Create account"},
+    "signInButton": {"hi": "साइन इन", "en": "Sign in"},
+    "signUpButton": {"hi": "खाता बनाएँ", "en": "Create account"},
+    "noAccount": {"hi": "नया खाता बनाएँ", "en": "New here? Create account"},
+    "haveAccount": {"hi": "पहले से खाता है? साइन इन करें", "en": "Have an account? Sign in"},
+    "authNote": {"hi": "प्रोटोटाइप: असली बैंक नहीं। बनावटी जानकारी दें और ऐसा पासवर्ड रखें जो कहीं और इस्तेमाल न होता हो।", "en": "Prototype: not a real bank. Use made-up details and a password you use nowhere else."},
+    "identifierLabel": {"hi": "ईमेल या मोबाइल नंबर", "en": "Email or mobile number"},
+    "nameLabel": {"hi": "पूरा नाम", "en": "Full name"},
+    "confirmEmailLabel": {"hi": "ईमेल दोबारा लिखें", "en": "Confirm email"},
+    "passwordLabel": {"hi": "पासवर्ड", "en": "Password"},
+    "confirmPasswordLabel": {"hi": "पासवर्ड दोबारा लिखें", "en": "Confirm password"},
+    "showPassword": {"hi": "पासवर्ड दिखाएँ", "en": "Show password"},
+    "hidePassword": {"hi": "पासवर्ड छिपाएँ", "en": "Hide password"},
+    "consentLabel": {"hi": "मैंने नियम और शर्तें पढ़ ली हैं और मानता/मानती हूँ, और बनावटी जानकारी दी है।", "en": "I have read and accept the terms and conditions, and I have used made-up details."},
+    "strengthLabel": {"hi": "पासवर्ड की मज़बूती", "en": "Password strength"},
+    "strengthNone": {"hi": "—", "en": "—"},
+    "strengthWeak": {"hi": "कमज़ोर", "en": "Weak"},
+    "strengthFair": {"hi": "ठीक-ठाक", "en": "Fair"},
+    "strengthGood": {"hi": "अच्छा", "en": "Good"},
+    "strengthStrong": {"hi": "मज़बूत", "en": "Strong"},
+    "ruleLength": {"hi": "कम से कम 10 अक्षर", "en": "At least 10 characters"},
+    "ruleUpper": {"hi": "एक बड़ा अंग्रेज़ी अक्षर (A-Z)", "en": "One capital letter"},
+    "ruleLower": {"hi": "एक छोटा अंग्रेज़ी अक्षर (a-z)", "en": "One small letter"},
+    "ruleDigit": {"hi": "एक अंक", "en": "One number"},
+    "ruleSymbol": {"hi": "एक चिह्न, जैसे ! या @", "en": "One symbol, such as ! or @"},
+    "ruleGuess": {"hi": "आसान शब्द, आपका नाम, ईमेल या नंबर नहीं", "en": "No easy word, your name, email or number"},
+    "matches": {"hi": "मेल खाता है", "en": "Matches"},
+    "noMatchYet": {"hi": "अभी मेल नहीं खाता", "en": "Does not match yet"},
+    "nameInvalid": {"hi": "अपना पूरा नाम अक्षरों में लिखें।", "en": "Enter your full name in letters."},
+    "emailInvalid": {"hi": "सही ईमेल पता लिखें।", "en": "Enter a valid email address."},
+    "emailMismatch": {"hi": "दोनों ईमेल एक जैसे नहीं हैं।", "en": "The two email addresses do not match."},
+    "phoneInvalid": {"hi": "10 अंकों का मोबाइल नंबर लिखें।", "en": "Enter a 10-digit mobile number."},
+    "passwordWeak": {"hi": "पासवर्ड को नीचे लिखी सभी शर्तें पूरी करनी होंगी।", "en": "The password must meet every rule listed."},
+    "passwordMismatch": {"hi": "दोनों पासवर्ड एक जैसे नहीं हैं।", "en": "The two passwords do not match."},
+    "consentNeeded": {"hi": "आगे बढ़ने के लिए नीचे का बॉक्स चुनें।", "en": "Tick the box to continue."},
+    "accountExists": {"hi": "इस ईमेल या नंबर से खाता नहीं बन सकता। साइन इन करके देखें।", "en": "An account cannot be made with this email or number. Try signing in."},
+    "loginWrong": {"hi": "ईमेल/नंबर या पासवर्ड सही नहीं है।", "en": "The email, number or password is not right."},
+    "tooManyTries": {"hi": "बहुत बार कोशिश हुई। कुछ देर बाद फिर करें।", "en": "Too many tries. Please wait and try again."},
+    "authOffline": {"hi": "बैंक से बात नहीं हो पाई। फिर कोशिश करें।", "en": "The bank could not be reached. Try again."},
+    "group_all": {"hi": "सब", "en": "All"},
+    "group_utility": {"hi": "बिजली, पानी, गैस", "en": "Utilities"},
+    "group_telecom": {"hi": "फ़ोन और टीवी", "en": "Phone and TV"},
+    "group_home": {"hi": "घर और दुकान", "en": "Home and shop"},
+    "group_finance": {"hi": "बीमा और लोन", "en": "Insurance and loans"},
+    "group_education": {"hi": "पढ़ाई", "en": "Education"},
+    "group_other": {"hi": "अन्य", "en": "Other"},
+    "autopayLabel": {"hi": "तारीख़ पर अपने-आप भरें", "en": "Pay automatically on the due date"},
+    "autopayTitle": {"hi": "ऑटो-पे", "en": "Auto-pay"},
+    "noAutopay": {"hi": "कोई बिल ऑटो-पे पर नहीं है।", "en": "No bill is on auto-pay."},
+    "autopayNote": {"hi": "प्रोटोटाइप: चुनाव सेव होता है, पर कोई भुगतान अपने-आप नहीं होता।", "en": "Prototype: the choice is saved, but nothing is paid automatically."},
+    "creditCard": {"hi": "क्रेडिट कार्ड", "en": "Credit card"},
+    "rewardsTab": {"hi": "इनाम", "en": "Rewards"},
+    "creditLimit": {"hi": "कुल सीमा", "en": "Credit limit"},
+    "availableCredit": {"hi": "बची सीमा", "en": "Available credit"},
+    "outstanding": {"hi": "बकाया", "en": "Outstanding"},
+    "payDue": {"hi": "कार्ड का बिल भरें", "en": "Pay the card bill"},
+    "nothingDue": {"hi": "कोई बकाया नहीं।", "en": "Nothing is due."},
+    "cardPayEntry": {"hi": "क्रेडिट कार्ड भुगतान", "en": "Credit card payment"},
+    "cardStatement": {"hi": "कार्ड स्टेटमेंट", "en": "Card statement"},
+    "limitsTitle": {"hi": "रोज़ की सीमा", "en": "Daily limits"},
+    "limitAtm": {"hi": "एटीएम से निकासी", "en": "Cash from ATM"},
+    "limitOnline": {"hi": "ऑनलाइन भुगतान की सीमा", "en": "Online payments"},
+    "limitShop": {"hi": "दुकान पर भुगतान", "en": "Payments in shops"},
+    "limitSaved": {"hi": "सीमा सेव हो गई।", "en": "Limit saved."},
+    "creditLock": {"hi": "कार्ड लॉक करें", "en": "Lock the card"},
+    "creditOnline": {"hi": "ऑनलाइन भुगतान", "en": "Online payments"},
+    "creditTap": {"hi": "टैप करके भुगतान", "en": "Tap to pay"},
+    "blockCard": {"hi": "कार्ड ब्लॉक करें", "en": "Block the card"},
+    "blockHint": {"hi": "कार्ड खो गया हो तो ब्लॉक करें। फिर नया कार्ड माँगना होगा।", "en": "Block it if the card is lost. You will then need a new card."},
+    "replaceCard": {"hi": "नया कार्ड मँगाएँ", "en": "Order a new card"},
+    "blockedText": {"hi": "यह कार्ड ब्लॉक है।", "en": "This card is blocked."},
+    "requestDone": {"hi": "हो गया", "en": "Done"},
+    "yourPoints": {"hi": "आपके पॉइंट", "en": "Your points"},
+    "pointsLabel": {"hi": "पॉइंट", "en": "Points"},
+    "redeemButton": {"hi": "भुनाएँ", "en": "Redeem"},
+    "cashbackLabel": {"hi": "{value} कैशबैक", "en": "{value} cashback"},
+    "noPoints": {"hi": "पॉइंट काफ़ी नहीं हैं।", "en": "Not enough points."},
+    "rewardEntry": {"hi": "इनाम कैशबैक", "en": "Reward cashback"},
+    "offerNote": {"hi": "विज्ञापन", "en": "Advertisement"},
+    "termsLink": {"hi": "नियम और शर्तें पढ़ें", "en": "Read the terms and conditions"},
+    "termsTitle": {"hi": "नियम और शर्तें (प्रोटोटाइप)", "en": "Terms and conditions (prototype)"},
+    "closeButton": {"hi": "बंद करें", "en": "Close"},
+    "terms1": {"hi": "किरणपथ बैंक असली बैंक नहीं है। यह हैकथॉन के लिए बना प्रोटोटाइप है। कोई पैसा, लोन, कार्ड या बीमा असली नहीं है।", "en": "Kiranpath Bank is not a real bank. It is a prototype made for a hackathon. No money, loan, card or insurance is real."},
+    "terms2": {"hi": "केवल बनावटी नाम, ईमेल और मोबाइल नंबर दें। कभी असली आधार, पैन, बैंक या कार्ड की जानकारी न दें।", "en": "Give only a made-up name, email and mobile number. Never give real Aadhaar, PAN, bank or card details."},
+    "terms3": {"hi": "ऐसा पासवर्ड रखें जो आप कहीं और इस्तेमाल नहीं करते।", "en": "Use a password that you use nowhere else."},
+    "terms4": {"hi": "आपका नाम, ईमेल, मोबाइल नंबर, पासवर्ड का हैश और डेमो लेन-देन एक डेमो डेटाबेस में रखे जाते हैं। अभी कोई ईमेल या SMS नहीं भेजा जाता।", "en": "Your name, email, mobile number, a hash of your password and your demo transactions are kept in a demo database. No email or SMS is sent yet."},
+    "terms5": {"hi": "साइन इन रखने के लिए एक कुकी इस्तेमाल होती है।", "en": "One cookie is used to keep you signed in."},
+    "terms6": {"hi": "साथी आवाज़ के लिए आपके ब्राउज़र की सेवा इस्तेमाल करता है, जो आपकी आवाज़ ब्राउज़र कंपनी को भेज सकती है। साथी कभी पासवर्ड, OTP या PIN नहीं भरता।", "en": "Sathi uses your browser's speech service for voice, which may send your audio to the browser maker. Sathi never enters a password, OTP or PIN."},
+    "terms7": {"hi": "डेमो डेटा कभी भी मिटाया या बदला जा सकता है।", "en": "Demo data may be erased or changed at any time."},
+    "terms8": {"hi": "यहाँ दिखाई कोई भी बात वित्तीय सलाह नहीं है।", "en": "Nothing shown here is financial advice."},
+    "loanOffers": {"hi": "ऑफ़र", "en": "Offers"},
+    "myLoans": {"hi": "मेरे लोन", "en": "My loans"},
+    "calculator": {"hi": "किस्त कैलकुलेटर", "en": "EMI calculator"},
+    "calcHint": {"hi": "{min} से {max} के बीच की रकम लिखें।", "en": "Enter an amount from {min} to {max}."},
+    "noLoans": {"hi": "अभी कोई लोन नहीं है।", "en": "You have no loans yet."},
+    "loanName": {"hi": "व्यापार लोन", "en": "Business loan"},
+    "loanRunning": {"hi": "चालू (डेमो)", "en": "Running (demo)"},
+    "loanDone": {"hi": "बंद", "en": "Closed"},
+    "instalmentsPaid": {"hi": "भरी गई किस्तें", "en": "Instalments paid"},
+    "payEmi": {"hi": "अगली किस्त भरें", "en": "Pay the next instalment"},
+    "prepayLoan": {"hi": "पूरा लोन चुकाएँ", "en": "Pay off the whole loan"},
+    "prepayNote": {"hi": "प्रोटोटाइप: पूरा चुकाने पर बाकी मूलधन कटता है।", "en": "Prototype: paying off takes the principal still owed."},
+    "scheduleTitle": {"hi": "भुगतान की सारणी", "en": "Repayment schedule"},
+    "monthCol": {"hi": "महीना", "en": "Month"},
+    "instalmentCol": {"hi": "किस्त", "en": "Instalment"},
+    "interestCol": {"hi": "ब्याज", "en": "Interest"},
+    "principalCol": {"hi": "मूलधन", "en": "Principal"},
+    "leftCol": {"hi": "बाकी", "en": "Left"},
+    "roundNote": {"hi": "राउंडिंग के कारण आख़िरी किस्त थोड़ी अलग हो सकती है।", "en": "Because of rounding, the last instalment may differ a little."},
+    "loanEntry": {"hi": "लोन मिला (डेमो)", "en": "Loan received (demo)"},
+    "emiEntry": {"hi": "लोन की किस्त", "en": "Loan instalment"},
+    "prepayEntry": {"hi": "लोन चुकाया", "en": "Loan paid off"},
+    "tooManyLoans": {"hi": "आपके पाँच डेमो लोन चालू हैं, इसलिए नया लोन दर्ज नहीं हुआ।", "en": "Five demo loans are already running, so no new one was recorded."},
+    "loanClosed": {"hi": "यह लोन पहले ही बंद है।", "en": "This loan is already closed."},
+    "seeLoan": {"hi": "मेरा लोन देखें", "en": "See my loan"},
+    "loanAmount": {"hi": "लोन की रकम", "en": "Loan amount"},
+    "loanListed": {"hi": "एक डेमो लोन अब \"मेरे लोन\" में दर्ज है।", "en": "A demo loan is now listed under My loans."},
+    "footerNoteSaved": {"hi": "प्रोटोटाइप: असली बैंक नहीं। केवल बनावटी जानकारी दें। साइन-अप की जानकारी, डेमो भुगतान और डेमो लोन की रकम, अवधि और दर एक डेमो डेटाबेस में रहते हैं; लोन फ़ॉर्म सेव नहीं होता।", "en": "Prototype: not a real bank. Use made-up details only. Sign-up details, demo payments and a demo loan's amount, period and rate are kept in a demo database; the loan form is not saved."},
+    "bankOffline": {"hi": "बैंक से बात नहीं हो पाई। पेज दोबारा खोलकर बैलेंस जाँचें।", "en": "The bank could not be reached. Reload the page and check the balance."},
+    "badRequest": {"hi": "यह काम नहीं हो सका।", "en": "That could not be done."},
+    "footerNote": {
+      "hi": "India Runs on Voice के लिए बना प्रोटोटाइप। Kiranpath Bank असली बैंक या ऋणदाता नहीं है; यहाँ कोई खाता, लोन, पहचान जाँच या ई-साइन असली नहीं है।",
+      "en": "A prototype built for India Runs on Voice. Kiranpath Bank is not a real bank or lender; no account, loan, identity check or e-sign here is real."
+    },
+    "ratesTitle": {
+      "hi": "लोन के विकल्प और शुल्क",
+      "en": "Loan options and charges"
+    },
+    "reviewIntro": {
+      "hi": "मैंने यह लिखा है।",
+      "en": "Here is what I have."
+    },
+    "reviewConfirm": {
+      "hi": "क्या सब सही है?",
+      "en": "Is everything correct?"
+    },
+    "whichChange": {
+      "hi": "कौन-सा जवाब बदलना है?",
+      "en": "Which one should I change?"
+    },
+    "otpNote": {
+      "hi": "प्रोटोटाइप: बनावटी OTP के लिए बटन दबाएँ। कोई असली OTP न भेजा जाता है, न चाहिए।",
+      "en": "Prototype: tap the button for a made-up OTP. No real OTP is sent or needed."
+    },
+    "sathiName": {
+      "hi": "साथी",
+      "en": "Sathi"
+    },
+    "sathiRole": {"hi": "आपकी बैंक सहायक", "en": "Your bank helper"},
+    "perMonth": {
+      "hi": "हर महीने",
+      "en": "a month"
+    },
+    "howTitle": {
+      "hi": "कैसे काम करता है",
+      "en": "How it works"
+    },
+    "changeOrCancel": {
+      "hi": "कोई बात नहीं। क्या आप कुछ बदलना चाहेंगे, या पूरा फ़ॉर्म रद्द करना है?",
+      "en": "No problem. Would you like to change something, or cancel the whole form?"
+    },
+    "confirmed": {
+      "hi": "ठीक है, आपके जवाब पक्के हो गए।",
+      "en": "Good, your answers are confirmed."
+    },
+    "formCancelled": {
+      "hi": "ठीक है, मैंने रद्द करके अपना भरा हुआ हटा दिया।",
+      "en": "Okay, I have cancelled and removed what I filled."
+    },
+    "restartHint": {
+      "hi": "फिर से शुरू करने के लिए \"आप कर दो\" बोलें।",
+      "en": "To start again, say \"do it for me\"."
+    },
+    "changeButton": {
+      "hi": "बदलें",
+      "en": "Change"
+    },
+    "cancelButton": {
+      "hi": "फ़ॉर्म रद्द करें",
+      "en": "Cancel form"
+    },
+    "maxHint": {
+      "hi": "आपकी कमाई पर {months} महीनों के लिए {max} तक लोन मिल सकता है।",
+      "en": "With your income you can borrow up to {max} over {months} months."
+    },
+    "overLimit": {
+      "hi": "इस कमाई पर यह रकम ज़्यादा है। {months} महीनों के लिए ज़्यादा से ज़्यादा {max}।",
+      "en": "That is too much for this income. The most for {months} months is {max}."
+    },
+    "overLimitMonths": {
+      "hi": "{months} महीनों में ज़्यादा से ज़्यादा {max}। ज़्यादा महीने चुनें या कम रकम।",
+      "en": "Over {months} months the most is {max}. Choose more months or a smaller amount."
+    },
+    "underMinimum": {
+      "hi": "सबसे छोटा लोन {max} का है।",
+      "en": "The smallest loan is {max}."
+    },
+    "incomeTooLow": {
+      "hi": "यह कमाई हमारे सबसे छोटे लोन {max} के लिए कम है।",
+      "en": "This income is too low for our smallest loan of {max}."
+    },
+    "maxHintEmi": {
+      "hi": "अभी की EMI घटाकर, {months} महीनों के लिए {max} तक लोन मिल सकता है।",
+      "en": "After your current EMIs, you can borrow up to {max} over {months} months."
+    },
+    "noRoom": {
+      "hi": "आपकी अभी की EMI के बाद इस कमाई पर नए लोन की गुंजाइश नहीं बचती। EMI की रकम गलत हो तो सही रकम बताएँ।",
+      "en": "Your current EMIs leave no room for a new loan on this income. If the EMI figure is wrong, correct it."
+    },
+    "scoreTitle": {
+      "hi": "क्रेडिट स्कोर (नमूना)",
+      "en": "Credit score (sample)"
+    },
+    "scoreRange": {
+      "hi": "300 से 900 में से",
+      "en": "on a scale of 300 to 900"
+    },
+    "scoreGood": {
+      "hi": "अच्छा",
+      "en": "Good"
+    },
+    "scoreExcellent": {
+      "hi": "बहुत अच्छा",
+      "en": "Excellent"
+    },
+    "scoreNote": {
+      "hi": "प्रोटोटाइप का नमूना स्कोर, CIBIL या किसी क्रेडिट ब्यूरो से नहीं। इससे ब्याज दर तय होती है: 750 या ज़्यादा पर 11%, 680 से 749 पर 14.5%, 680 से कम पर 19%।",
+      "en": "A sample score for this prototype, not fetched from CIBIL or any credit bureau. It sets your interest rate: 750 and above 11%, 680 to 749 14.5%, below 680 19%."
+    },
+    "yourRate": {
+      "hi": "आपकी सालाना ब्याज दर",
+      "en": "Your interest rate per year"
+    },
+    "heroAmount": {
+      "hi": "{amount} तक बिज़नेस लोन",
+      "en": "Business loan up to {amount}"
+    },
+    "heroRate": {
+      "hi": "आपकी नमूना दर: {rate}% सालाना",
+      "en": "Your sample rate: {rate}% a year"
+    },
+    "seeCharges": {
+      "hi": "लोन के शुल्क देखें",
+      "en": "See loan charges"
+    },
+    "quickSafety": {
+      "hi": "सुरक्षा",
+      "en": "Safety"
+    },
+    "navHome": {
+      "hi": "होम",
+      "en": "Home"
+    },
+    "navScore": {
+      "hi": "स्कोर",
+      "en": "Score"
+    },
+    "navHelp": {
+      "hi": "संपर्क",
+      "en": "Reach us"
+    },
+    "start": {
+      "hi": "आवेदन शुरू करें",
+      "en": "Apply now"
+    },
+    "navAccounts": {
+      "hi": "खाता",
+      "en": "Account"
+    },
+    "navLoans": {
+      "hi": "लोन",
+      "en": "Loans"
+    },
+    "navCards": {
+      "hi": "कार्ड",
+      "en": "Cards"
+    },
+    "navDeposits": {
+      "hi": "जमा",
+      "en": "Deposits"
+    },
+    "navProfile": {
+      "hi": "प्रोफ़ाइल",
+      "en": "Profile"
+    },
+    "savings": {
+      "hi": "बचत खाता",
+      "en": "Savings A/c"
+    },
+    "viewBalance": {
+      "hi": "बैलेंस देखें",
+      "en": "View balance"
+    },
+    "statement": {
+      "hi": "स्टेटमेंट",
+      "en": "Statement"
+    },
+    "recentTitle": {
+      "hi": "हाल का लेन-देन",
+      "en": "Recent activity"
+    },
+    "sampleData": {
+      "hi": "नमूना जानकारी",
+      "en": "Sample details"
+    },
+    "mobileLabel": {
+      "hi": "मोबाइल",
+      "en": "Mobile"
+    },
+    "debitCard": {
+      "hi": "डेबिट कार्ड",
+      "en": "Debit card"
+    },
+    "depositRates": {
+      "hi": "सावधि जमा की सालाना दरें",
+      "en": "Fixed deposit rates per year"
+    },
+    "monthsLabel": {
+      "hi": "{months} महीने",
+      "en": "{months} months"
+    },
+    "adDepositTitle": {
+      "hi": "सावधि जमा में बचत करें",
+      "en": "Save with a fixed deposit"
+    },
+    "adDepositText": {
+      "hi": "नमूना दरें 7% सालाना तक।",
+      "en": "Sample rates up to 7% a year."
+    },
+    "adSafetyTitle": {
+      "hi": "धोखे से बचें",
+      "en": "Stay safe from fraud"
+    },
+    "adSafetyText": {
+      "hi": "अपना OTP या PIN किसी को न बताएँ।",
+      "en": "Never share your OTP or PIN."
+    },
+    "navBills": {
+      "hi": "बिल",
+      "en": "Bills"
+    },
+    "navAlerts": {
+      "hi": "सूचनाएँ",
+      "en": "Notifications"
+    },
+    "navSearch": {
+      "hi": "खोजें",
+      "en": "Search"
+    },
+    "quickSend": {
+      "hi": "भेजें",
+      "en": "Send"
+    },
+    "sendTitle": {
+      "hi": "पैसे भेजें",
+      "en": "Send money"
+    },
+    "payTo": {
+      "hi": "किसे भेजें",
+      "en": "Pay to"
+    },
+    "amountLabel": {
+      "hi": "रकम (₹)",
+      "en": "Amount (₹)"
+    },
+    "reviewButton": {
+      "hi": "जाँचें",
+      "en": "Review"
+    },
+    "confirmButton": {
+      "hi": "पक्का करें",
+      "en": "Confirm"
+    },
+    "cancelButtonShort": {
+      "hi": "रद्द करें",
+      "en": "Cancel"
+    },
+    "doneButton": {
+      "hi": "ठीक है",
+      "en": "Done"
+    },
+    "payButton": {
+      "hi": "भुगतान करें",
+      "en": "Pay"
+    },
+    "paymentDone": {
+      "hi": "सफल रहा",
+      "en": "Successful"
+    },
+    "noMoney": {
+      "hi": "सिर्फ़ नमूना: कोई पैसा नहीं जाता।",
+      "en": "Sample only: no money moves."
+    },
+    "badAmount": {
+      "hi": "सही रकम लिखें।",
+      "en": "Enter a valid amount."
+    },
+    "noFunds": {
+      "hi": "खाते में पैसे कम हैं।",
+      "en": "Not enough balance."
+    },
+    "alreadyPaid": {
+      "hi": "भुगतान हो चुका है।",
+      "en": "Already paid."
+    },
+    "today": {
+      "hi": "आज",
+      "en": "Today"
+    },
+    "balanceLabel": {
+      "hi": "उपलब्ध बैलेंस",
+      "en": "Available balance"
+    },
+    "dueLabel": {
+      "hi": "आख़िरी तारीख",
+      "en": "Due date"
+    },
+    "paidLabel": {
+      "hi": "भुगतान हो गया",
+      "en": "Paid"
+    },
+    "billsDue": {
+      "hi": "बाकी बिल",
+      "en": "Bills due"
+    },
+    "noBills": {
+      "hi": "कोई बिल बाकी नहीं।",
+      "en": "No bills due."
+    },
+    "filterAll": {
+      "hi": "सभी",
+      "en": "All"
+    },
+    "filterIn": {
+      "hi": "मिले",
+      "en": "Received"
+    },
+    "filterOut": {
+      "hi": "खर्च",
+      "en": "Spent"
+    },
+    "maturityLabel": {
+      "hi": "अंत में मिलेंगे: {value}",
+      "en": "Value at the end: {value}"
+    },
+    "minDeposit": {
+      "hi": "कम से कम रकम {value} है।",
+      "en": "The smallest amount is {value}."
+    },
+    "openDeposit": {
+      "hi": "जमा खोलें",
+      "en": "Open deposit"
+    },
+    "yourDeposits": {
+      "hi": "आपकी जमा",
+      "en": "Your deposits"
+    },
+    "depositEntry": {
+      "hi": "सावधि जमा",
+      "en": "Fixed deposit"
+    },
+    "cardControls": {
+      "hi": "कार्ड नियंत्रण",
+      "en": "Card controls"
+    },
+    "lockCard": {
+      "hi": "कार्ड बंद करें",
+      "en": "Lock card"
+    },
+    "onlinePayments": {
+      "hi": "ऑनलाइन भुगतान",
+      "en": "Online payments"
+    },
+    "tapToPay": {
+      "hi": "टैप से भुगतान",
+      "en": "Tap to pay"
+    },
+    "callUs": {
+      "hi": "कॉल करें",
+      "en": "Call"
+    },
+    "searchHint": {
+      "hi": "ऐप में खोजें",
+      "en": "Search the app"
+    },
+    "nothingFound": {
+      "hi": "कुछ नहीं मिला।",
+      "en": "Nothing found."
+    },
+    "navSettings": {
+      "hi": "सेटिंग्स",
+      "en": "Settings"
+    },
+    "logoutAsk": {
+      "hi": "क्या आप लॉग आउट करना चाहते हैं? आपकी भरी सारी जानकारी मिट जाएगी।",
+      "en": "Do you want to log out? This clears everything you entered."
+    },
+    "logoutButton": {
+      "hi": "लॉग आउट",
+      "en": "Log out"
+    },
+    "manageAccount": {
+      "hi": "खाता देखें",
+      "en": "Manage A/c"
+    },
+    "hideSummary": {
+      "hi": "सारांश छिपाएँ",
+      "en": "Hide summary"
+    },
+    "showSummary": {
+      "hi": "सारांश दिखाएँ",
+      "en": "Show summary"
+    },
+    "knowMore": {
+      "hi": "और जानें",
+      "en": "Know more"
+    },
+    "findPayee": {
+      "hi": "पाने वाले का नाम खोजें",
+      "en": "Search payee name"
+    },
+    "findBill": {
+      "hi": "बिल का नाम खोजें",
+      "en": "Search bill name"
+    },
+    "billsBanner": {
+      "hi": "आपके सारे बिल एक जगह। चुनें, जाँचें, फिर भरें।",
+      "en": "All your bills in one place. Pick one, check it, then pay."
+    },
+    "payCategories": {
+      "hi": "बिल भरें",
+      "en": "Pay a bill"
+    },
+    "paidBills": {
+      "hi": "हाल में भरे बिल",
+      "en": "Recent bill payments"
+    },
+    "noPaidBills": {
+      "hi": "अभी कोई बिल नहीं भरा।",
+      "en": "No bills paid yet."
+    },
+    "recurringEntry": {
+      "hi": "आवर्ती जमा",
+      "en": "Recurring deposit"
+    },
+    "openRecurring": {
+      "hi": "आवर्ती जमा खोलें",
+      "en": "Open recurring deposit"
+    },
+    "monthlyAmount": {
+      "hi": "हर महीने (₹)",
+      "en": "Every month (₹)"
+    },
+    "activeCards": {
+      "hi": "चालू",
+      "en": "Active"
+    },
+    "inactiveCards": {
+      "hi": "बंद",
+      "en": "Inactive"
+    },
+    "noInactive": {
+      "hi": "कोई बंद कार्ड नहीं",
+      "en": "No inactive cards"
+    },
+    "noActive": {
+      "hi": "कोई चालू कार्ड नहीं",
+      "en": "No active cards"
+    },
+    "linkedAccount": {
+      "hi": "जुड़ा खाता",
+      "en": "Linked account"
+    },
+    "noAlerts": {
+      "hi": "कोई नई सूचना नहीं",
+      "en": "No new notifications"
+    },
+    "noAlertsText": {
+      "hi": "नई सूचनाएँ यहाँ दिखेंगी।",
+      "en": "New notifications will appear here."
+    },
+    "markRead": {
+      "hi": "सब पढ़ा हुआ करें",
+      "en": "Mark all as read"
+    },
+    "personalTab": {
+      "hi": "निजी जानकारी",
+      "en": "Personal details"
+    },
+    "kycTab": {
+      "hi": "KYC",
+      "en": "KYC"
+    },
+    "customerId": {
+      "hi": "ग्राहक आईडी",
+      "en": "Customer ID"
+    },
+    "emailLabel": {
+      "hi": "ईमेल",
+      "en": "Email"
+    },
+    "birthLabel": {
+      "hi": "जन्म तारीख",
+      "en": "Date of birth"
+    },
+    "aadhaarLabel": {
+      "hi": "आधार नंबर",
+      "en": "Aadhaar number"
+    },
+    "panLabel": {
+      "hi": "PAN",
+      "en": "PAN"
+    },
+    "kycStatus": {
+      "hi": "KYC स्थिति",
+      "en": "KYC status"
+    },
+    "preferences": {
+      "hi": "पसंद",
+      "en": "Preferences"
+    },
+    "support": {
+      "hi": "मदद और सेवाएँ",
+      "en": "Support and services"
+    },
+    "phaseDetails": {
+      "hi": "आपकी जानकारी",
+      "en": "Your details"
+    },
+    "phaseVerify": {
+      "hi": "जाँच",
+      "en": "Verify"
+    },
+    "phaseSign": {
+      "hi": "मंज़ूरी और साइन",
+      "en": "Approve and sign"
+    },
+    "simpleSteps": {
+      "hi": "3 आसान कदमों में करें",
+      "en": "Do it in 3 simple steps"
+    },
+    "stepTell": {
+      "hi": "अपने बारे में बताएँ",
+      "en": "Tell us about you"
+    },
+    "stepTellText": {
+      "hi": "नमूना आधार कार्ड चुनें और लोन की जानकारी दें, चाहें तो बोलकर।",
+      "en": "Use the sample Aadhaar card and give your loan details, by voice if you like."
+    },
+    "stepCheck": {
+      "hi": "जाँच करें",
+      "en": "Verify"
+    },
+    "stepCheckText": {
+      "hi": "डेमो OTP का बटन खुद दबाएँ और नमूना बैंक स्टेटमेंट चुनें।",
+      "en": "Tap for the demo OTP yourself and use the sample bank statement."
+    },
+    "stepSign": {
+      "hi": "मंज़ूरी दें और साइन करें",
+      "en": "Approve and sign"
+    },
+    "stepSignText": {
+      "hi": "शुल्क पढ़ें, ऑटो-डेबिट की अनुमति दें और खुद ई-साइन करें।",
+      "en": "Read the charges, allow auto-debit and e-sign yourself."
+    },
+    "importantTitle": {
+      "hi": "ज़रूरी लिंक",
+      "en": "Important links"
+    },
+    "rateNote": {
+      "hi": "क्रेडिट स्कोर (नमूना) के अनुसार सालाना ब्याज {low}% से {high}%। {short} से {long} महीनों में चुकाएँ। यह प्रोटोटाइप है: कोई लोन नहीं मिलता।",
+      "en": "Sample yearly interest from {low}% to {high}%, set by the sample credit score. Repay over {short} to {long} months. A prototype: no loan is given."
+    },
+    "sure": {
+      "hi": "ज़रूर।",
+      "en": "Sure."
+    },
+    "changedIntro": {
+      "hi": "मैंने बदलाव कर दिया है।",
+      "en": "I have made the change."
+    },
+    "changedConfirm": {
+      "hi": "क्या अब यह सही है?",
+      "en": "Is it correct now?"
+    },
+    "didNotHear": {
+      "hi": "मुझे सुनाई नहीं दिया।",
+      "en": "I did not catch that."
+    },
+    "minimize": {
+      "hi": "छोटा करें",
+      "en": "Minimize"
+    },
+    "trailFilled": {
+      "hi": "भरा: {field}",
+      "en": "Filled: {field}"
+    },
+    "trailPressed": {
+      "hi": "दबाया: {field}",
+      "en": "Pressed: {field}"
+    },
+    "trailRestored": {
+      "hi": "वापस किया: {field}",
+      "en": "Restored: {field}"
+    },
+    "welcomeAsk": {
+      "hi": "नमस्ते। आप कौन-सी भाषा पसंद करेंगे?",
+      "en": "Welcome. Which language do you prefer?"
+    },
+    "welcomeSpoken": {
+      "hi": "Kiranpath Bank में आपका स्वागत है। मैं साथी हूँ, और बोलकर लोन के आवेदन में आपकी मदद कर सकती हूँ।",
+      "en": "Welcome to Kiranpath Bank. I am Sathi, and I can help you apply for a loan by speaking."
+    },
+    "tourStartTitle": {
+      "hi": "साथी से मिलिए",
+      "en": "Meet Sathi"
+    },
+    "tourStartText": {
+      "hi": "यह साथी है। इसे दबाएँ और आम तरीक़े से बोलें। आप इसे खिसका या छोटा कर सकते हैं।",
+      "en": "This is Sathi. Tap it and just talk, the way you normally would. You can drag it or minimize it."
+    },
+    "tourFillTitle": {
+      "hi": "लोन शुरू करें",
+      "en": "Start your loan"
+    },
+    "tourFillText": {
+      "hi": "लोन यहाँ से शुरू होता है। आपका हर जवाब भरता जाता है, और आख़िर में आप जाँचते हैं।",
+      "en": "The loan begins here. Each answer you speak fills in, and you check them at the end."
+    },
+    "tourSafeTitle": {
+      "hi": "नियंत्रण आपके हाथ में",
+      "en": "You stay in control"
+    },
+    "tourSafeText": {
+      "hi": "मदद के लिए यहाँ संपर्क करें। साथी कुछ भी दबाने से पहले पूछती है; OTP, फ़ाइल, सहमति और ई-साइन आप करते हैं।",
+      "en": "Reach us here for help. Sathi asks before pressing anything; OTP, files, consent and e-sign are yours."
+    },
+    "tourNext": {
+      "hi": "आगे",
+      "en": "Next"
+    },
+    "tourDone": {
+      "hi": "शुरू करें",
+      "en": "Start"
+    },
+    "tourSkip": {
+      "hi": "छोड़ें",
+      "en": "Skip"
+    },
+    "expand": {
+      "hi": "साथी खोलें",
+      "en": "Open Sathi"
+    },
+    "scoreCalculating": {
+      "hi": "आपका क्रेडिट स्कोर निकाला जा रहा है…",
+      "en": "Calculating your credit score…"
+    },
+    "offerReady": {
+      "hi": "आपका लोन ऑफ़र यह है।",
+      "en": "Here is your loan offer."
+    },
+    "tapToStart": {
+      "hi": "शुरू करने के लिए यहाँ दबाएँ",
+      "en": "Tap here to start"
+    },
+    "waitUpload": {
+      "hi": "नमूना बटन दबाएँ, फिर मैं आगे बढ़ूँगी।",
+      "en": "Tap the sample button and I will continue."
+    },
+    "prototypeTag": {
+      "hi": "प्रोटोटाइप",
+      "en": "Prototype"
+    },
+    "sampleAdded": {
+      "hi": "नमूना जोड़ा गया ✓",
+      "en": "Sample added ✓"
+    },
+    "sampleNote": {
+      "hi": "प्रोटोटाइप: बनावटी नमूना इस्तेमाल होता है। कोई फ़ाइल न माँगी जाती है, न पढ़ी जाती है।",
+      "en": "Prototype: a made-up sample is used. No file is asked for or read."
+    },
+    "otpDemo": {
+      "hi": "डेमो OTP इस्तेमाल करें",
+      "en": "Use demo OTP"
+    },
+    "spellHint": {
+      "hi": "स्पेलिंग गलत लिखी जाए तो \"स्पेलिंग\" कहें।",
+      "en": "If I spell it wrong, say \"spelling\"."
+    },
+    "spellAsk": {
+      "hi": "{field}: स्पेलिंग एक-एक अक्षर करके बोलिए या लिखिए, जैसे सु, नी, ता।",
+      "en": "{field}: please spell it one letter at a time, like S, U, N, I, T, A. You can also type it."
+    },
+    "spellAgain": {
+      "hi": "मैं स्पेलिंग समझ नहीं पाई। एक-एक अक्षर धीरे बोलिए, या सही शब्द लिख दीजिए। छोड़ना हो तो \"नहीं\" कहें।",
+      "en": "I did not get the spelling. Say one letter at a time, or type the word. Say \"no\" to leave it."
+    },
+    "takeTime": {
+      "hi": "कोई जल्दी नहीं, मैंने कुछ नहीं बदला।",
+      "en": "No hurry. I have changed nothing."
+    },
+    "youTap": {
+      "hi": "यह आप दबाएँ",
+      "en": "You tap this"
+    },
+    "offerScore": {
+      "hi": "आपका नमूना क्रेडिट स्कोर {value} है।",
+      "en": "Your sample credit score is {value}."
+    },
+    "offerRate": {
+      "hi": "ब्याज {value}% सालाना है।",
+      "en": "The interest is {value}% a year."
+    },
+    "offerAmount": {
+      "hi": "लोन की रकम {value} रुपये है।",
+      "en": "The loan amount is {value} rupees."
+    },
+    "offerMonths": {
+      "hi": "चुकाने का समय {value} महीने है।",
+      "en": "You repay it over {value} months."
+    },
+    "offerEmi": {
+      "hi": "हर महीने की किस्त {value} रुपये होगी।",
+      "en": "Your instalment is {value} rupees a month."
+    },
+    "offerTotal": {
+      "hi": "कुल चुकानी वाली रकम {value} रुपये है।",
+      "en": "In total you pay back {value} rupees."
+    }
+  },
+  "screens": [
+    {
+      "id": "welcome",
+      "title": {
+        "hi": "दुकान के लिए लोन",
+        "en": "A loan for your shop"
+      },
+      "explain": {
+        "hi": "कुछ आसान कदमों में आवेदन करें।",
+        "en": "Apply in a few simple steps."
+      },
+      "fields": [
+        {
+          "id": "start",
+          "selector": "#start",
+          "type": "button",
+          "protected": false,
+          "actions": [
+            "next"
+          ],
+          "label": {
+            "hi": "शुरू करें",
+            "en": "Start"
+          },
+          "explain": {
+            "hi": "इस बटन से आवेदन शुरू होता है।",
+            "en": "This button starts the application."
+          },
+          "phrases": {
+            "hi": [
+              "शुरू",
+              "शुरू कैसे करें"
+            ],
+            "en": [
+              "start",
+              "how do i begin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aadhaar_upload",
+      "title": {
+        "hi": "नमूना आधार",
+        "en": "Sample Aadhaar"
+      },
+      "explain": {
+        "hi": "पहले नमूना आधार कार्ड चुनें।",
+        "en": "First use the sample Aadhaar card."
+      },
+      "fields": [
+        {
+          "id": "aadhaar_file",
+          "selector": "#aadhaar_file",
+          "type": "upload",
+          "protected": true,
+          "actions": [],
+          "label": {
+            "hi": "नमूना आधार कार्ड इस्तेमाल करें",
+            "en": "Use Sample Aadhar card"
+          },
+          "explain": {
+            "hi": "बटन खुद दबाएँ। यह बनावटी नमूना है; किसी फ़ाइल की ज़रूरत नहीं।",
+            "en": "Tap the button yourself. It is a made-up sample; no file is needed."
+          },
+          "phrases": {
+            "hi": [
+              "आधार",
+              "अपलोड",
+              "फ़ाइल",
+              "नमूना"
+            ],
+            "en": [
+              "aadhaar",
+              "aadhar",
+              "adhar",
+              "upload",
+              "file",
+              "attach",
+              "sample"
+            ]
+          }
+        },
+        {
+          "id": "aadhaar_next",
+          "selector": "#aadhaar_next",
+          "type": "button",
+          "protected": false,
+          "actions": [
+            "next"
+          ],
+          "label": {
+            "hi": "आगे बढ़ें",
+            "en": "Continue"
+          },
+          "explain": {
+            "hi": "अगले कदम पर जाएं।",
+            "en": "Go to the next step."
+          },
+          "phrases": {
+            "hi": [
+              "आगे बढ़ें"
+            ],
+            "en": [
+              "continue"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan",
+      "title": {
+        "hi": "लोन की जानकारी",
+        "en": "Loan details"
+      },
+      "explain": {
+        "hi": "अपने और अपने काम के बारे में बताएं।",
+        "en": "Tell us about you and your work."
+      },
+      "fields": [
+        {
+          "id": "name",
+          "selector": "#name",
+          "type": "text",
+          "protected": false,
+          "actions": [
+            "fill",
+            "scroll"
+          ],
+          "label": {
+            "hi": "आपका नाम",
+            "en": "Your name"
+          },
+          "explain": {
+            "hi": "अपना पूरा नाम बताएँ।",
+            "en": "Your full name."
+          },
+          "phrases": {
+            "hi": [
+              "नाम"
+            ],
+            "en": [
+              "name"
+            ]
+          },
+          "capture": {
+            "hi": [
+              "मेरा नाम है",
+              "मेरा नाम",
+              "नाम है",
+              "नाम"
+            ],
+            "en": [
+              "my name is",
+              "name is"
+            ]
+          },
+          "ask": {
+            "hi": "सबसे पहले, आपका नाम क्या है?",
+            "en": "First, what is your name?"
+          },
+          "said": {
+            "hi": "आपका नाम {value} है।",
+            "en": "Your name is {value}."
+          },
+          "pattern": "[\\p{L}\\p{M} .'’\\-\\u200c\\u200d]+"
+        },
+        {
+          "id": "business",
+          "selector": "#business",
+          "type": "text",
+          "protected": false,
+          "actions": [
+            "fill",
+            "scroll"
+          ],
+          "label": {
+            "hi": "आपका काम या दुकान",
+            "en": "Your business"
+          },
+          "explain": {
+            "hi": "जैसे सिलाई की दुकान।",
+            "en": "For example, a tailoring shop."
+          },
+          "phrases": {
+            "hi": [
+              "दुकान",
+              "काम",
+              "व्यापार"
+            ],
+            "en": [
+              "business",
+              "shop",
+              "work"
+            ]
+          },
+          "capture": {
+            "hi": [
+              "मेरी दुकान",
+              "मेरा काम",
+              "मेरा व्यापार"
+            ],
+            "en": [
+              "my business is",
+              "my shop is",
+              "my work is",
+              "business is",
+              "i have a",
+              "i run a",
+              "i am a"
+            ]
+          },
+          "ask": {
+            "hi": "आप क्या काम या दुकान करते हैं?",
+            "en": "What work or shop do you have?"
+          },
+          "said": {
+            "hi": "आपका काम {value} है।",
+            "en": "Your business is {value}."
+          },
+          "pattern": ".*\\p{L}.*"
+        },
+        {
+          "id": "monthly_income",
+          "selector": "#monthly_income",
+          "type": "number",
+          "protected": false,
+          "actions": [
+            "fill",
+            "scroll"
+          ],
+          "min": 1000,
+          "max": 1000000,
+          "label": {
+            "hi": "महीने की कमाई (₹)",
+            "en": "Monthly income (₹)"
+          },
+          "explain": {
+            "hi": "एक महीने में लगभग कितना कमाते हैं।",
+            "en": "About how much you earn in a month."
+          },
+          "phrases": {
+            "hi": [
+              "कमाई",
+              "आमदनी",
+              "आय",
+              "कमाता",
+              "कमाती",
+              "महीने की कमाई",
+              "महीने की आमदनी"
+            ],
+            "en": [
+              "income",
+              "earn",
+              "salary",
+              "i get",
+              "monthly income"
+            ]
+          },
+          "ask": {
+            "hi": "आप महीने में लगभग कितना कमाते हैं?",
+            "en": "About how much do you earn in a month?"
+          },
+          "said": {
+            "hi": "आप महीने में {value} कमाते हैं।",
+            "en": "You earn {value} a month."
+          }
+        },
+        {
+          "id": "existing_emi",
+          "selector": "#existing_emi",
+          "type": "number",
+          "protected": false,
+          "actions": [
+            "fill",
+            "scroll"
+          ],
+          "min": 0,
+          "max": 1000000,
+          "label": {
+            "hi": "अभी की महीने की EMI (₹)",
+            "en": "Current monthly EMIs (₹)"
+          },
+          "explain": {
+            "hi": "अभी चल रहे सभी लोन की महीने की कुल किस्त। कोई लोन नहीं है तो 0 लिखें।",
+            "en": "The total you pay every month now on all loans. Enter 0 if you have none."
+          },
+          "phrases": {
+            "hi": [
+              "emi",
+              "ईएमआई",
+              "पुरानी किस्त",
+              "लोन की emi",
+              "लोन की किस्त",
+              "किस्त भरता",
+              "किस्त भरती",
+              "पुराने लोन"
+            ],
+            "en": [
+              "emi",
+              "emis",
+              "e m i",
+              "existing emi",
+              "existing emis",
+              "current emi",
+              "old loan",
+              "other loan",
+              "instalment",
+              "installment",
+              "existing loan"
+            ]
+          },
+          "zero": {
+            "hi": [
+              "नहीं",
+              "नही",
+              "ना",
+              "जी नहीं",
+              "कोई नहीं",
+              "कोई नहीं है",
+              "कुछ नहीं",
+              "कुछ भी नहीं",
+              "नहीं है",
+              "शून्य",
+              "ज़ीरो",
+              "जीरो",
+              "कोई लोन नहीं",
+              "कोई लोन नहीं है",
+              "nahi",
+              "koi nahi"
+            ],
+            "en": [
+              "no",
+              "none",
+              "zero",
+              "nil",
+              "nothing",
+              "no loan",
+              "no loans",
+              "no i dont",
+              "i dont",
+              "i have none",
+              "i have no loan",
+              "i have no loans",
+              "i dont have any",
+              "i dont have any loan",
+              "not any",
+              "no i don't",
+              "i don't",
+              "i don't have any",
+              "i don't have any loan"
+            ]
+          },
+          "none": {
+            "hi": [
+              "कोई emi नहीं",
+              "कोई ईएमआई नहीं",
+              "कोई किस्त नहीं",
+              "emi नहीं है",
+              "किस्त नहीं है"
+            ],
+            "en": [
+              "no emi",
+              "no emis",
+              "no existing emi",
+              "no current emi",
+              "zero emi",
+              "dont have any emi",
+              "dont pay any emi",
+              "not paying any emi",
+              "don't have any emi",
+              "don't pay any emi"
+            ]
+          },
+          "ask": {
+            "hi": "क्या आप अभी किसी लोन की किस्त भरते हैं? हर महीने की रकम बताइए, या कहिए कोई नहीं।",
+            "en": "Are you paying any loan instalment now? Tell me how much each month, or say none."
+          },
+          "said": {
+            "hi": "आपकी मौजूदा किस्त महीने की {value} है।",
+            "en": "Your current instalments are {value} a month."
+          }
+        },
+        {
+          "id": "loan_amount",
+          "selector": "#loan_amount",
+          "type": "number",
+          "protected": false,
+          "actions": [
+            "fill",
+            "scroll"
+          ],
+          "label": {
+            "hi": "लोन की रकम (₹)",
+            "en": "Loan amount (₹)"
+          },
+          "explain": {
+            "hi": "आपको कितने रुपये चाहिए।",
+            "en": "How much money you need."
+          },
+          "phrases": {
+            "hi": [
+              "रकम",
+              "लोन कितना",
+              "कितने रुपये",
+              "चाहिए",
+              "लोन"
+            ],
+            "en": [
+              "amount",
+              "how much loan",
+              "how much can i",
+              "need",
+              "loan of",
+              "want"
+            ]
+          },
+          "min": 100,
+          "max": 1000000000,
+          "ask": {
+            "hi": "आप कितना लोन लेना चाहेंगे?",
+            "en": "How much money would you like to borrow?"
+          },
+          "said": {
+            "hi": "आप {value} का लोन लेना चाहते हैं।",
+            "en": "You would like to borrow {value}."
+          }
+        },
+        {
+          "id": "purpose",
+          "selector": "#purpose",
+          "type": "text",
+          "protected": false,
+          "actions": [
+            "fill",
+            "scroll"
+          ],
+          "label": {
+            "hi": "लोन किस लिए",
+            "en": "Purpose of the loan"
+          },
+          "explain": {
+            "hi": "पैसे किस काम में लगेंगे, अपने शब्दों में।",
+            "en": "What the money will be used for, in your own words."
+          },
+          "phrases": {
+            "hi": [
+              "किस लिए",
+              "मकसद",
+              "उद्देश्य",
+              "किस काम",
+              "पैसे किस काम"
+            ],
+            "en": [
+              "purpose",
+              "what for",
+              "loan purpose"
+            ]
+          },
+          "capture": {
+            "hi": [
+              "लोन का मकसद",
+              "मकसद है",
+              "उद्देश्य है"
+            ],
+            "en": [
+              "purpose is",
+              "i need it for",
+              "the loan is for",
+              "it is for",
+              "loan for buying"
+            ]
+          },
+          "ask": {
+            "hi": "यह पैसा किस काम में लगाएँगे?",
+            "en": "What will you use the money for?"
+          },
+          "said": {
+            "hi": "पैसा इस काम के लिए है: {value}।",
+            "en": "The money is for {value}."
+          },
+          "pattern": ".*\\p{L}.*"
+        },
+        {
+          "id": "tenure",
+          "selector": "#tenure",
+          "type": "select",
+          "protected": false,
+          "actions": [
+            "select",
+            "scroll"
+          ],
+          "label": {
+            "hi": "कितने महीनों में चुकाएंगे",
+            "en": "Repay over"
+          },
+          "explain": {
+            "hi": "ज़्यादा महीने मतलब छोटी किस्त, पर कुल रकम ज़्यादा।",
+            "en": "More months means a smaller instalment but a higher total."
+          },
+          "options": [
+            {
+              "value": "3",
+              "label": {
+                "hi": "3 महीने",
+                "en": "3 months"
+              },
+              "phrases": {
+                "hi": [
+                  "तीन महीने"
+                ],
+                "en": [
+                  "quarter of a year"
+                ]
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "hi": "6 महीने",
+                "en": "6 months"
+              },
+              "phrases": {
+                "hi": [
+                  "आधा साल"
+                ],
+                "en": [
+                  "half a year"
+                ]
+              }
+            },
+            {
+              "value": "9",
+              "label": {
+                "hi": "9 महीने",
+                "en": "9 months"
+              },
+              "phrases": {
+                "hi": [
+                  "नौ महीने"
+                ],
+                "en": [
+                  "nine months"
+                ]
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "hi": "12 महीने",
+                "en": "12 months"
+              },
+              "phrases": {
+                "hi": [
+                  "एक साल",
+                  "१ साल"
+                ],
+                "en": [
+                  "one year",
+                  "a year"
+                ]
+              }
+            }
+          ],
+          "phrases": {
+            "hi": [
+              "कितने महीने",
+              "महीने",
+              "अवधि",
+              "महीनों",
+              "महीनों की संख्या",
+              "चुकाने का समय"
+            ],
+            "en": [
+              "months",
+              "tenure",
+              "how long",
+              "repay",
+              "repayment period",
+              "number of months",
+              "repayment time"
+            ]
+          },
+          "ask": {
+            "hi": "और इसे कितने समय में चुकाना चाहेंगे? तीन, छह, नौ या बारह महीने ले सकते हैं।",
+            "en": "And over how long would you like to repay it? You can take three, six, nine or twelve months."
+          },
+          "said": {
+            "hi": "आप इसे {value} में चुकाएँगे।",
+            "en": "You will repay it over {value}."
+          }
+        },
+        {
+          "id": "loan_next",
+          "selector": "#loan_next",
+          "type": "button",
+          "protected": false,
+          "actions": [
+            "next"
+          ],
+          "label": {
+            "hi": "आगे बढ़ें",
+            "en": "Continue"
+          },
+          "explain": {
+            "hi": "अगले कदम पर जाएं।",
+            "en": "Go to the next step."
+          },
+          "phrases": {
+            "hi": [
+              "आगे बढ़ें"
+            ],
+            "en": [
+              "continue"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ekyc",
+      "title": {
+        "hi": "पहचान जांच (e-KYC)",
+        "en": "Identity check (e-KYC)"
+      },
+      "explain": {
+        "hi": "OTP आधार से जुड़े मोबाइल पर आता है।",
+        "en": "The OTP comes to the mobile linked to your Aadhaar."
+      },
+      "fields": [
+        {
+          "id": "aadhaar",
+          "selector": "#aadhaar",
+          "type": "info",
+          "protected": true,
+          "actions": [],
+          "value": "XXXX XXXX 1234",
+          "label": {
+            "hi": "आधार नंबर",
+            "en": "Aadhaar number"
+          },
+          "explain": {
+            "hi": "सिर्फ़ आख़िरी चार अंक दिखते हैं।",
+            "en": "Only the last four digits are shown."
+          },
+          "phrases": {
+            "hi": [
+              "आधार"
+            ],
+            "en": [
+              "aadhaar",
+              "aadhar",
+              "adhar"
+            ]
+          }
+        },
+        {
+          "id": "otp",
+          "selector": "#otp",
+          "type": "text",
+          "protected": true,
+          "actions": [],
+          "pattern": "[0-9]{6}",
+          "label": {
+            "hi": "OTP (6 अंक)",
+            "en": "OTP (6 digits)"
+          },
+          "explain": {
+            "hi": "डेमो OTP का बटन सिर्फ़ आप दबाएँ। साथी न यह करेगी, न OTP पूछेगी।",
+            "en": "Only you tap the demo OTP button. Sathi will never do it or ask for an OTP."
+          },
+          "phrases": {
+            "hi": [
+              "ओटीपी",
+              "otp",
+              "ओ टी पी"
+            ],
+            "en": [
+              "otp",
+              "o t p",
+              "one time password"
+            ]
+          }
+        },
+        {
+          "id": "ekyc_next",
+          "selector": "#ekyc_next",
+          "type": "button",
+          "protected": false,
+          "actions": [
+            "next"
+          ],
+          "label": {
+            "hi": "जांचें और आगे बढ़ें",
+            "en": "Verify and continue"
+          },
+          "explain": {
+            "hi": "OTP भरने के बाद आगे बढ़ें।",
+            "en": "Continue after entering the OTP."
+          },
+          "phrases": {
+            "hi": [
+              "जांच",
+              "वेरिफाई"
+            ],
+            "en": [
+              "verify"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "statement",
+      "title": {
+        "hi": "बैंक स्टेटमेंट",
+        "en": "Bank statement"
+      },
+      "explain": {
+        "hi": "इससे आपकी आमदनी देखी जाती है।",
+        "en": "The lender uses it to check your income."
+      },
+      "fields": [
+        {
+          "id": "statement_file",
+          "selector": "#statement_file",
+          "type": "upload",
+          "protected": true,
+          "actions": [],
+          "label": {
+            "hi": "नमूना बैंक स्टेटमेंट इस्तेमाल करें",
+            "en": "Use Sample bank statement"
+          },
+          "explain": {
+            "hi": "बटन खुद दबाएँ। यह बनावटी नमूना है; किसी फ़ाइल की ज़रूरत नहीं।",
+            "en": "Tap the button yourself. It is a made-up sample; no file is needed."
+          },
+          "phrases": {
+            "hi": [
+              "स्टेटमेंट",
+              "बैंक स्टेटमेंट",
+              "फ़ाइल",
+              "नमूना"
+            ],
+            "en": [
+              "statement",
+              "file",
+              "upload",
+              "sample"
+            ]
+          }
+        },
+        {
+          "id": "statement_next",
+          "selector": "#statement_next",
+          "type": "button",
+          "protected": false,
+          "actions": [
+            "next"
+          ],
+          "label": {
+            "hi": "आगे बढ़ें",
+            "en": "Continue"
+          },
+          "explain": {
+            "hi": "अगले कदम पर जाएं।",
+            "en": "Go to the next step."
+          },
+          "phrases": {
+            "hi": [
+              "आगे बढ़ें"
+            ],
+            "en": [
+              "continue"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandate",
+      "title": {
+        "hi": "ऑटो-डेबिट मंज़ूरी",
+        "en": "Auto-debit mandate"
+      },
+      "explain": {
+        "hi": "इससे हर महीने की किस्त आपके बैंक खाते से अपने आप कटती है।",
+        "en": "This lets the monthly instalment be taken from your bank account automatically."
+      },
+      "fields": [
+        {
+          "id": "mandate_consent",
+          "selector": "#mandate_consent",
+          "type": "checkbox",
+          "protected": true,
+          "actions": [],
+          "label": {
+            "hi": "मैं ऑटो-डेबिट की अनुमति देता/देती हूँ",
+            "en": "I allow auto-debit"
+          },
+          "explain": {
+            "hi": "यह मंज़ूरी सिर्फ़ आप दे सकते हैं।",
+            "en": "Only you can give this permission."
+          },
+          "phrases": {
+            "hi": [
+              "ऑटो डेबिट",
+              "अनुमति",
+              "पैसे कटेंगे"
+            ],
+            "en": [
+              "auto debit",
+              "autopay",
+              "permission",
+              "deducted"
+            ]
+          }
+        },
+        {
+          "id": "mandate_approve",
+          "selector": "#mandate_approve",
+          "type": "button",
+          "protected": true,
+          "actions": [],
+          "label": {
+            "hi": "मंज़ूरी दें",
+            "en": "Approve mandate"
+          },
+          "explain": {
+            "hi": "यह बटन आप खुद दबाएं।",
+            "en": "Press this button yourself."
+          },
+          "phrases": {
+            "hi": [
+              "मंज़ूरी"
+            ],
+            "en": [
+              "approve"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kfs",
+      "title": {
+        "hi": "मुख्य तथ्य विवरण (KFS)",
+        "en": "Key Fact Statement (KFS)"
+      },
+      "explain": {
+        "hi": "साइन करने से पहले किस्त, कुल रकम और फीस समझें।",
+        "en": "Understand the instalment, total and fees before you sign."
+      },
+      "fields": [
+        {
+          "id": "kfs_consent",
+          "selector": "#kfs_consent",
+          "type": "checkbox",
+          "protected": true,
+          "actions": [],
+          "label": {
+            "hi": "मैंने शर्तें समझ ली हैं",
+            "en": "I have understood the terms"
+          },
+          "explain": {
+            "hi": "समझने के बाद ही आप खुद टिक करें।",
+            "en": "Tick this yourself, only after you understand."
+          },
+          "phrases": {
+            "hi": [
+              "शर्तें",
+              "समझ"
+            ],
+            "en": [
+              "terms",
+              "understood"
+            ]
+          }
+        },
+        {
+          "id": "esign",
+          "selector": "#esign",
+          "type": "button",
+          "protected": true,
+          "actions": [],
+          "label": {
+            "hi": "ई-साइन करें",
+            "en": "E-sign"
+          },
+          "explain": {
+            "hi": "ई-साइन आपका अपना काम है। साथी यह नहीं करेगा।",
+            "en": "E-sign is your own action. Sathi will not do it."
+          },
+          "phrases": {
+            "hi": [
+              "साइन",
+              "ई साइन",
+              "दस्तखत"
+            ],
+            "en": [
+              "sign",
+              "e sign",
+              "esign",
+              "signature"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bankVoice": {
+    "loanWord": {"hi": ["लोन", "कर्ज", "loan"], "en": ["loan", "loans"]},
+    "secret": {"hi": ["ओटीपी", "पिन", "पासवर्ड", "सीवीवी", "otp", "pin", "password", "cvv"], "en": ["otp", "o t p", "pin", "password", "cvv"]},
+    "apply": {"hi": ["लोन चाहिए", "लोन लेना", "लोन के लिए आवेदन", "नया लोन", "लोन अप्लाई", "loan chahiye"], "en": ["apply for a loan", "apply for loan", "i need a loan", "i want a loan", "want a loan", "need a loan", "new loan", "take a loan", "get a loan"]},
+    "calculator": {"hi": ["कैलकुलेटर", "ईएमआई कैलकुलेटर", "किस्त का हिसाब"], "en": ["calculator", "emi calculator", "loan calculator"]},
+    "myLoan": {"hi": ["मेरा लोन", "मेरे लोन", "मेरी किस्त", "किस्त भरो", "किस्त भरनी", "किस्त चुकानी", "लोन चुकाना", "लोन बंद करना", "बकाया लोन", "ईएमआई", "emi", "mera loan"], "en": ["my loan", "my loans", "my emi", "emi", "instalment", "installment", "prepay", "pay off", "repay", "loan balance", "outstanding loan"]},
+    "rates": {"hi": ["ब्याज दर", "लोन के विकल्प", "लोन के शुल्क", "लोन की दर"], "en": ["loan options", "loan rates", "interest rate", "loan charges", "loan offers"]},
+    "creditCard": {"hi": ["क्रेडिट कार्ड", "credit card"], "en": ["credit card"]},
+    "card": {"hi": ["कार्ड", "डेबिट कार्ड", "एटीएम कार्ड", "card"], "en": ["card", "cards", "debit card", "atm card"]},
+    "cardBlock": {"hi": ["कार्ड ब्लॉक", "कार्ड बंद", "कार्ड खो गया", "कार्ड गुम", "कार्ड चोरी", "ब्लॉक करो", "ब्लॉक करना", "block karo"], "en": ["block my card", "block card", "block the card", "block my credit card", "block my debit card", "lost my card", "card is lost", "card is stolen", "replace my card"]},
+    "cardControls": {"hi": ["कार्ड लॉक", "लॉक करो", "कार्ड की सीमा", "लिमिट", "ऑनलाइन पेमेंट", "टैप से भुगतान"], "en": ["lock my card", "lock card", "lock the card", "unlock my card", "card limit", "daily limit", "change limit", "online payments", "tap to pay"]},
+    "limit": {"hi": ["सीमा", "लिमिट"], "en": ["limit"]},
+    "rewards": {"hi": ["रिवॉर्ड", "इनाम", "पॉइंट", "कैशबैक"], "en": ["reward", "rewards", "reward points", "my points", "cashback", "redeem"]},
+    "recurring": {"hi": ["आवर्ती जमा", "रिकरिंग", "आरडी"], "en": ["recurring deposit", "recurring", "rd"]},
+    "deposit": {"hi": ["फिक्स्ड डिपॉजिट", "डिपॉजिट", "सावधि जमा", "एफडी", "मेरी जमा"], "en": ["fixed deposit", "deposit", "deposits", "fd"]},
+    "bills": {"hi": ["बिल", "रिचार्ज"], "en": ["bill", "bills", "recharge"]},
+    "services": {"hi": ["चेक बुक", "चेकबुक", "शिकायत"], "en": ["cheque book", "check book", "chequebook", "complaint", "services"]},
+    "complaint": {"hi": ["शिकायत"], "en": ["complaint"]},
+    "send": {"hi": ["पैसे भेजो", "पैसे भेजने", "पैसा भेजना", "पैसे भेजना", "ट्रांसफर", "paise bhejo"], "en": ["send money", "transfer", "send cash", "pay someone"]},
+    "statement": {"hi": ["स्टेटमेंट", "लेन देन", "हाल का लेनदेन", "लेनदेन", "पासबुक"], "en": ["statement", "transactions", "last transaction", "recent activity", "passbook"]},
+    "balance": {"hi": ["बैलेंस", "शेष राशि", "कितने पैसे हैं", "खाते में कितना", "balance"], "en": ["balance", "how much money do i have", "my account", "account"]},
+    "score": {"hi": ["स्कोर", "क्रेडिट स्कोर", "सिबिल"], "en": ["score", "credit score", "cibil"]},
+    "alerts": {"hi": ["सूचनाएँ", "नोटिफिकेशन", "अलर्ट"], "en": ["notifications", "notification", "alerts"]},
+    "profile": {"hi": ["प्रोफाइल", "मेरी जानकारी", "केवाईसी"], "en": ["profile", "my details", "kyc"]},
+    "settings": {"hi": ["सेटिंग", "सेटिंग्स"], "en": ["settings", "setting"]},
+    "home": {"hi": ["होम", "होम पेज", "मुख्य पन्ना", "वापस चलो"], "en": ["home", "home page", "go back", "main page"]},
+    "doing": {"hi": ["भरो", "भर दो", "भरना", "भरनी", "भुगतान करो", "चुकाना", "चुकानी", "भेजो", "भेजना", "भेजने", "खोलना है", "मंगवाना", "चाहिए", "करनी है", "करना है", "ट्रांसफर", "bharna", "bhejo"], "en": ["pay", "send", "transfer", "order", "redeem", "open a", "open new", "raise", "file", "request", "prepay", "repay", "make a", "block", "lock", "unlock", "replace", "change", "i want", "i need"]}
+  },
+  "commands": {
+    "step": {
+      "hi": [
+        "क्या करना है",
+        "अब क्या करूँ",
+        "अब क्या करना है",
+        "यह कदम",
+        "आगे क्या",
+        "ab kya karna hai",
+        "क्या करना होगा",
+        "मुझे क्या करना है",
+        "अब क्या होगा",
+        "अगला कदम",
+        "यह क्या है",
+        "कौन सा कदम है",
+        "क्या चाहिए आपको",
+        "ab kya karu",
+        "क्या करूं",
+        "मैं क्या करूं",
+        "आगे क्या करना है",
+        "अब क्या करना होगा",
+        "बताओ क्या करना है",
+        "यह पन्ना क्या है",
+        "यह स्क्रीन क्या है",
+        "मैं कहां हूं",
+        "यह कदम समझाओ",
+        "इसे समझाइए",
+        "समझाओ",
+        "अब आगे",
+        "फिर क्या",
+        "aage kya",
+        "kya karna hai",
+        "samjhao"
+      ],
+      "en": [
+        "what do i do",
+        "what should i do",
+        "what now",
+        "what is this step",
+        "what next",
+        "help me",
+        "what to do",
+        "what do i have to do",
+        "what should i do now",
+        "what is next",
+        "next step",
+        "which step is this",
+        "what is happening",
+        "what do you need",
+        "what shall i do",
+        "what am i supposed to do",
+        "what do i do now",
+        "what do i do next",
+        "tell me what to do",
+        "guide me what to do",
+        "what is this",
+        "what is this page",
+        "what is this screen",
+        "where am i",
+        "which page",
+        "what step",
+        "explain this step",
+        "explain this page",
+        "what happens next",
+        "now what",
+        "help me understand",
+        "what should be done"
+      ]
+    },
+    "fees": {
+      "hi": [
+        "फीस",
+        "फ़ीस",
+        "शुल्क",
+        "चार्ज",
+        "कितना खर्च",
+        "मेरी emi क्या",
+        "मेरी emi कितनी",
+        "मेरी किस्त कितनी",
+        "ब्याज कितना",
+        "ब्याज दर",
+        "कितना ब्याज",
+        "कुल कितना देना",
+        "कितना पैसा देना होगा",
+        "क्या चार्ज",
+        "कोई चार्ज",
+        "फीस कितनी",
+        "किस्त कितनी होगी",
+        "हर महीने कितना",
+        "कितनी फीस",
+        "फीस बताओ",
+        "चार्ज बताओ",
+        "लोन का खर्चा",
+        "कितना खर्चा",
+        "ब्याज बताओ",
+        "ब्याज कितना लगेगा",
+        "सूद कितना",
+        "कितना लौटाना",
+        "कितना चुकाना",
+        "हर महीने कितना देना",
+        "महीने की किस्त",
+        "हाथ में कितना मिलेगा",
+        "कितना पैसा मिलेगा",
+        "कुल रकम कितनी",
+        "byaj kitna",
+        "kitni fees",
+        "kist kitni",
+        "ब्याज भी शामिल",
+        "कुल कितना पैसा"
+      ],
+      "en": [
+        "fees",
+        "fee",
+        "charges",
+        "processing fee",
+        "what is my emi",
+        "what will my emi be",
+        "how much is my emi",
+        "how much will my emi be",
+        "how much interest",
+        "interest rate",
+        "what is the interest",
+        "how much will i pay",
+        "total amount to pay",
+        "total repayment",
+        "any charges",
+        "hidden charges",
+        "how much is the fee",
+        "tell me the charges",
+        "what is the emi",
+        "monthly instalment",
+        "what are the fees",
+        "what are the charges",
+        "tell me the fees",
+        "loan charges",
+        "extra charges",
+        "service charge",
+        "how costly",
+        "how much does it cost",
+        "cost of the loan",
+        "what is the cost",
+        "rate of interest",
+        "what rate",
+        "how much do i repay",
+        "how much to repay",
+        "how much per month",
+        "how much every month",
+        "monthly payment",
+        "total payable",
+        "gst charges",
+        "what will i get in hand",
+        "how much will i receive",
+        "including interest",
+        "total amount",
+        "pay anything extra"
+      ]
+    },
+    "help": {
+      "hi": [
+        "बैंक से बात",
+        "हेल्पलाइन",
+        "कस्टमर केयर",
+        "बैंक से बात करनी",
+        "किसी से बात",
+        "आदमी से बात",
+        "मैनेजर से बात",
+        "हेल्पलाइन नंबर",
+        "कस्टमर सर्विस",
+        "बैंक को फोन",
+        "बैंक वाले से बात",
+        "अधिकारी से बात",
+        "कर्मचारी से बात",
+        "इंसान से बात",
+        "कस्टमर केयर नंबर",
+        "बैंक का नंबर",
+        "फोन नंबर दो",
+        "मुझे सहायता चाहिए",
+        "किसी को बुलाओ",
+        "bank se baat",
+        "customer care number"
+      ],
+      "en": [
+        "talk to the bank",
+        "helpline",
+        "customer care",
+        "call the bank",
+        "customer service",
+        "speak to someone",
+        "talk to someone",
+        "talk to a person",
+        "speak to the bank",
+        "bank manager",
+        "contact the bank",
+        "helpline number",
+        "i need a person",
+        "call customer care",
+        "contact customer care",
+        "i want to talk to the bank",
+        "talk to an officer",
+        "speak to an officer",
+        "talk to staff",
+        "speak to staff",
+        "talk to an agent",
+        "real person",
+        "human help",
+        "i need support",
+        "contact support",
+        "phone number of the bank",
+        "give me the number",
+        "branch number",
+        "call me back"
+      ]
+    },
+    "question": {
+      "hi": [
+        "क्या",
+        "कहाँ",
+        "कैसे",
+        "क्यों",
+        "कितना",
+        "कितने",
+        "कौन"
+      ],
+      "en": [
+        "what",
+        "where",
+        "how",
+        "why",
+        "which",
+        "who",
+        "can i",
+        "explain"
+      ]
+    },
+    "doMode": {
+      "hi": [
+        "आप कर दो",
+        "आप करो",
+        "आप कर दीजिए",
+        "तुम करो",
+        "आप भर दो",
+        "आप भरो",
+        "आप ही कर दो",
+        "आप ही करो",
+        "आप ही भर दो",
+        "आप भर दीजिए",
+        "आप ही भर दीजिए",
+        "मेरे लिए कर दो",
+        "मेरे लिए भर दो",
+        "तुम ही कर दो",
+        "तुम भर दो",
+        "आप करिए",
+        "आप कर दें",
+        "फ़ॉर्म आप भर दो",
+        "aap kar do",
+        "aap bhar do",
+        "आप ही",
+        "आप कर दीजिये",
+        "आप भर दीजिये",
+        "आप लिख दो",
+        "आप लिख दीजिए",
+        "मेरा फ़ॉर्म भर दो",
+        "मेरा फ़ॉर्म भर दीजिए",
+        "सब आप करो",
+        "सब आप कर दो",
+        "तुम ही भर दो",
+        "तुम लिख दो",
+        "हमारे लिए भर दो",
+        "हमारा फ़ॉर्म भर दीजिए",
+        "मुझे भरना नहीं आता",
+        "मुझसे नहीं होगा",
+        "मदद कर दीजिए",
+        "भरने में मदद करो",
+        "आप ही देख लो",
+        "aap hi kar do",
+        "aap likh do",
+        "mera form bhar do",
+        "मेरे लिए भर दीजिए",
+        "आप भरना",
+        "आप सवाल पूछो",
+        "फ़ॉर्म भरना नहीं आता"
+      ],
+      "en": [
+        "you do it",
+        "do it for me",
+        "do it",
+        "you fill it",
+        "fill it for me",
+        "please do it",
+        "do it for me please",
+        "you do it for me",
+        "you can do it",
+        "you please fill",
+        "fill it up",
+        "fill the form for me",
+        "fill it up for me",
+        "you fill the form",
+        "do this for me",
+        "help me fill",
+        "you handle it",
+        "fill for me",
+        "you do",
+        "you please do",
+        "please fill it",
+        "please fill the form for me",
+        "fill it yourself",
+        "you type it",
+        "type it for me",
+        "write it for me",
+        "you write it",
+        "you write",
+        "complete it for me",
+        "you complete it",
+        "can you fill it",
+        "can you do it",
+        "do everything for me",
+        "you do everything",
+        "help me fill it",
+        "help me with the form",
+        "i cannot fill it",
+        "i don t know how to fill",
+        "assist me",
+        "you can fill",
+        "you fill in",
+        "you handle the form",
+        "i ll answer your questions"
+      ]
+    },
+    "guideMode": {
+      "hi": [
+        "दिखाओ",
+        "मुझे दिखाओ",
+        "मैं खुद",
+        "खुद करूँगा",
+        "खुद करूँगी",
+        "रास्ता दिखाओ",
+        "मैं खुद करूंगा",
+        "मैं खुद करूंगी",
+        "मैं खुद भरूंगा",
+        "मैं खुद भरूंगी",
+        "मैं भरूंगा",
+        "मैं भरूंगी",
+        "खुद भरना है",
+        "मुझे करने दो",
+        "मुझे बताओ",
+        "कैसे करना है बताओ",
+        "मुझे सिखाओ",
+        "main khud karunga",
+        "mujhe dikhao",
+        "गाइड करो",
+        "गाइड कीजिए",
+        "मुझे गाइड करो",
+        "मैं ही करूंगा",
+        "मैं ही करूंगी",
+        "मैं लिखूंगा",
+        "मैं लिखूंगी",
+        "मुझे भरने दो",
+        "मुझे लिखने दो",
+        "अपने आप भरूंगा",
+        "अपने आप करूंगी",
+        "खुद से करना है",
+        "मुझे तरीका बताओ",
+        "सिर्फ़ बताओ",
+        "हम खुद भरेंगे",
+        "हम कर लेंगे",
+        "main bharunga",
+        "main khud bharungi"
+      ],
+      "en": [
+        "show me",
+        "guide me",
+        "i will do it",
+        "i will do it myself",
+        "show me how",
+        "show me the way",
+        "just show me",
+        "guide me please",
+        "i will fill",
+        "i will fill it",
+        "i will fill the form",
+        "i will fill the form myself",
+        "let me do it",
+        "let me fill it",
+        "i can do it",
+        "i want to do it myself",
+        "tell me how",
+        "do it myself",
+        "by myself",
+        "show me the steps",
+        "show me what to do",
+        "walk me through",
+        "explain and i will fill",
+        "i would like to fill",
+        "i want to fill",
+        "i want to fill it myself",
+        "i can fill it",
+        "i will type",
+        "i will write",
+        "let me type",
+        "let me write",
+        "i prefer to do it",
+        "only guide me",
+        "just guide me",
+        "on my own",
+        "i know how to fill"
+      ]
+    },
+    "undo": {
+      "hi": [
+        "वापस करो",
+        "वापस करें",
+        "पहले जैसा",
+        "पहले जैसा करो",
+        "वापस कर दो",
+        "वो हटा दो",
+        "अंडू",
+        "पिछला हटाओ",
+        "आख़िरी हटाओ",
+        "वापस लो",
+        "पहले वाला रखो",
+        "पुराना वाला करो",
+        "undo karo",
+        "wapas karo"
+      ],
+      "en": [
+        "undo",
+        "undo that",
+        "change it back",
+        "undo it",
+        "undo the last one",
+        "remove that",
+        "take it back",
+        "revert",
+        "undo this",
+        "reverse it",
+        "reverse that",
+        "delete the last one",
+        "remove the last one",
+        "erase that",
+        "put it back",
+        "go back one"
+      ]
+    },
+    "change": {
+      "hi": [
+        "बदलना",
+        "बदलो",
+        "बदलें",
+        "बदलाव",
+        "बदल",
+        "चेंज",
+        "सुधार",
+        "बदलनी है",
+        "बदलना चाहता",
+        "बदलना चाहती",
+        "बदल दो",
+        "बदल दीजिए",
+        "सुधारना",
+        "ठीक करना",
+        "ठीक करो",
+        "अपडेट",
+        "badalna",
+        "badal do",
+        "बदलाव करना है",
+        "कुछ बदलना है",
+        "बदल दें",
+        "बदलिए",
+        "चेंज करो",
+        "चेंज करना है",
+        "एडिट",
+        "एडिट करो",
+        "सुधार करो",
+        "सुधार दीजिए",
+        "ठीक कीजिए",
+        "सही करो",
+        "सही करना है",
+        "दोबारा भरो",
+        "फिर से भरो",
+        "दुरुस्त",
+        "हटाकर लिखो",
+        "change karna hai",
+        "sahi karo",
+        "theek karo",
+        "गलत जानकारी",
+        "गलती हो गई",
+        "पीछे जाकर",
+        "क्या क्या बदल",
+        "बदलनी"
+      ],
+      "en": [
+        "change",
+        "changes",
+        "edit",
+        "modify",
+        "correction",
+        "correct it",
+        "fix it",
+        "fix",
+        "update",
+        "i want to change",
+        "change something",
+        "change it",
+        "rewrite",
+        "make a correction",
+        "changes needed",
+        "need a change",
+        "make changes",
+        "i want a change",
+        "edit it",
+        "modify it",
+        "alter it",
+        "redo",
+        "redo it",
+        "correct this",
+        "correct that",
+        "correct the",
+        "correct it please",
+        "that needs fixing",
+        "enter again",
+        "type again",
+        "fill again",
+        "replace it",
+        "switch it",
+        "wrong information",
+        "wrong answer",
+        "made a mistake",
+        "what i can change",
+        "what can i change",
+        "go back",
+        "need to correct",
+        "incorrectly"
+      ]
+    },
+    "cancel": {
+      "hi": [
+        "रद्द",
+        "कैंसल",
+        "फ़ॉर्म बंद करो",
+        "रद्द करो",
+        "रद्द कर दो",
+        "कैंसल करो",
+        "रहने दो",
+        "छोड़ दो",
+        "सब हटा दो",
+        "फ़ॉर्म रद्द",
+        "नहीं भरना",
+        "बंद करो",
+        "cancel karo",
+        "रद्द कीजिए",
+        "रद्द करें",
+        "कैंसल कीजिए",
+        "कैंसल कर दो",
+        "सब रद्द",
+        "सब मिटा दो",
+        "मिटा दीजिए",
+        "सब साफ़ करो",
+        "फ़ॉर्म हटा दो",
+        "आगे नहीं भरना",
+        "नहीं करना",
+        "मुझे नहीं चाहिए लोन",
+        "रहने दीजिए",
+        "छोड़ दीजिए",
+        "बंद कर दो",
+        "बंद कर दीजिए",
+        "cancel kar do",
+        "rehne do",
+        "band karo",
+        "लोन नहीं चाहिए",
+        "आगे नहीं बढ़ना"
+      ],
+      "en": [
+        "cancel",
+        "stop filling",
+        "stop the form",
+        "cancel it",
+        "cancel the form",
+        "cancel everything",
+        "stop it",
+        "leave it",
+        "drop it",
+        "remove everything",
+        "clear the form",
+        "i do not want to fill",
+        "abort",
+        "cancel this",
+        "cancel that",
+        "cancel all",
+        "cancel the whole form",
+        "please cancel",
+        "stop the process",
+        "stop filling it",
+        "delete everything",
+        "delete all",
+        "clear everything",
+        "clear all",
+        "discard",
+        "discard it",
+        "forget it",
+        "never mind",
+        "i do not want to continue",
+        "i don t want to continue",
+        "not interested",
+        "exit the form",
+        "close the form",
+        "do not want this loan",
+        "don t want this loan",
+        "do not need the loan",
+        "don t need the loan",
+        "stop the application",
+        "stop my application"
+      ]
+    },
+    "unsure": {
+      "hi": [
+        "नहीं पता",
+        "पता नहीं",
+        "मालूम नहीं",
+        "नहीं मालूम",
+        "समझ नहीं",
+        "समझ में नहीं",
+        "फिर से बोलिए",
+        "दोबारा बोलिए",
+        "एक मिनट",
+        "एक सेकंड",
+        "एक सवाल",
+        "याद नहीं",
+        "भूल गया",
+        "भूल गई",
+        "सोचने दो",
+        "सोचने दीजिए",
+        "कन्फ्यूज",
+        "क्या कहा",
+        "एक मिनट रुकिए",
+        "थोड़ा रुकिए",
+        "पक्का नहीं",
+        "मुझे नहीं पता",
+        "पूछना पड़ेगा",
+        "देखना पड़ेगा",
+        "चेक करना है",
+        "सुनाई नहीं दिया",
+        "धीरे बोलिए",
+        "धीरे बोलो",
+        "एक बार और",
+        "फिर से बताओ",
+        "दोबारा बताइए",
+        "क्या बोला",
+        "pata nahi",
+        "yaad nahi",
+        "phir se boliye"
+      ],
+      "en": [
+        "don t know",
+        "dont know",
+        "do not know",
+        "not sure",
+        "don t understand",
+        "did not understand",
+        "didn t understand",
+        "can you repeat",
+        "please repeat",
+        "say that again",
+        "one minute",
+        "one second",
+        "wait a",
+        "a question",
+        "hold on",
+        "no idea",
+        "i have no idea",
+        "cant say",
+        "can t say",
+        "let me think",
+        "i forgot",
+        "i am confused",
+        "pardon",
+        "come again",
+        "give me a minute",
+        "give me a moment",
+        "just a moment",
+        "i am not sure",
+        "not certain",
+        "i do not remember",
+        "i don t remember",
+        "let me check",
+        "let me ask",
+        "i have to ask",
+        "i need to check",
+        "i did not get that",
+        "i didn t get that",
+        "i could not hear",
+        "i couldn t hear",
+        "speak slowly",
+        "say it slowly",
+        "once more",
+        "one more time",
+        "say again",
+        "what did you say",
+        "please say again",
+        "hang on",
+        "wait a moment",
+        "wait a minute"
+      ]
+    },
+    "pause": {
+      "hi": [
+        "रुको",
+        "रुकिए",
+        "हेलो",
+        "नमस्ते",
+        "क्या",
+        "माफ़ कीजिए",
+        "पीछे जाओ",
+        "ठहरिए",
+        "रुक जाओ",
+        "सुनो",
+        "सुनिए",
+        "अरे सुनो",
+        "क्या आप सुन रही हैं",
+        "हैलो हैलो"
+      ],
+      "en": [
+        "wait",
+        "hello",
+        "hi",
+        "sorry",
+        "what",
+        "repeat",
+        "again",
+        "go back",
+        "excuse me",
+        "skip",
+        "hold",
+        "stop",
+        "one sec",
+        "say that",
+        "come again",
+        "pardon me",
+        "excuse me please",
+        "are you there",
+        "can you hear me"
+      ]
+    },
+    "spell": {
+      "hi": [
+        "स्पेलिंग",
+        "स्पेल",
+        "वर्तनी",
+        "हिज्जे",
+        "spelling galat",
+        "अक्षर गलत"
+      ],
+      "en": [
+        "spelling",
+        "spell",
+        "spelt",
+        "misspelt",
+        "misspelled",
+        "spelled"
+      ]
+    },
+    "again": {
+      "hi": [
+        "फिर से पढ़",
+        "फिर से पढ़कर",
+        "फिर से सुनाओ",
+        "पढ़कर सुनाओ",
+        "फिर से बता",
+        "फिर से बताओ",
+        "फिर से समझा",
+        "दोबारा",
+        "एक बार फिर",
+        "एक बार और",
+        "सब देखना",
+        "याद नहीं",
+        "समझ नहीं आया",
+        "phir se batao"
+      ],
+      "en": [
+        "read it again",
+        "read again",
+        "read all",
+        "repeat",
+        "say that again",
+        "say it again",
+        "tell me again",
+        "once more",
+        "one more time",
+        "check again",
+        "check everything",
+        "explain it again",
+        "explain again",
+        "how much did you say",
+        "do not remember",
+        "don t remember",
+        "can t remember",
+        "did not understand",
+        "didn t understand"
+      ]
+    },
+    "wait": {
+      "hi": [
+        "रुको",
+        "रुकिए",
+        "ठहरिए",
+        "थोड़ा समय",
+        "समय चाहिए",
+        "समय दो",
+        "एक मिनट",
+        "सोचने दो",
+        "सोचने दीजिए",
+        "सोचकर",
+        "देख लूँ",
+        "अभी कुछ मत"
+      ],
+      "en": [
+        "wait",
+        "need some time",
+        "need time",
+        "give me time",
+        "give me a moment",
+        "give me a minute",
+        "one minute",
+        "one moment",
+        "a moment",
+        "hold on",
+        "let me think",
+        "let me check",
+        "think first",
+        "not yet"
+      ]
+    },
+    "explain": {
+      "hi": [
+        "समझा दो",
+        "समझाओ",
+        "समझाइए",
+        "समझ नहीं",
+        "आसान भाषा",
+        "कहाँ दबाना",
+        "कहाँ डालना",
+        "कहाँ साइन"
+      ],
+      "en": [
+        "explain",
+        "do not understand",
+        "don t understand",
+        "what happens",
+        "where should i click",
+        "where do i click",
+        "where should i enter",
+        "where should i sign",
+        "where do i sign",
+        "how do i sign"
+      ]
+    }
+  },
+  "terms": {
+    "rates": [
+      {
+        "minScore": 750,
+        "interestRate": 11
+      },
+      {
+        "minScore": 680,
+        "interestRate": 14.5
+      },
+      {
+        "minScore": 0,
+        "interestRate": 19
+      }
+    ],
+    "interestRate": 19,
+    "feePercent": 2,
+    "gstPercent": 18,
+    "incomeShare": 50,
+    "minAmount": 1000,
+    "maxAmount": 500000,
+    "examples": [
+      {
+        "amount": 10000,
+        "tenureMonths": 3
+      },
+      {
+        "amount": 20000,
+        "tenureMonths": 6
+      },
+      {
+        "amount": 50000,
+        "tenureMonths": 9
+      },
+      {
+        "amount": 100000,
+        "tenureMonths": 12
+      }
+    ]
+  },
+  "bank": {
+    "holder": {
+      "hi": "नमूना ग्राहक",
+      "en": "Sample Customer"
+    },
+    "account": "XXXX XXXX 4321",
+    "mobile": "XXXXXX0000",
+    "card": "XXXX  XXXX  XXXX  4321",
+    "balance": 18450,
+    "transactions": [
+      {
+        "label": {
+          "hi": "दुकान की बिक्री मिली",
+          "en": "Shop sales received"
+        },
+        "date": {
+          "hi": "27 नवंबर",
+          "en": "27 Nov"
+        },
+        "amount": 3200
+      },
+      {
+        "label": {
+          "hi": "कपड़ा सप्लायर",
+          "en": "Cloth supplier"
+        },
+        "date": {
+          "hi": "26 नवंबर",
+          "en": "26 Nov"
+        },
+        "amount": -1850
+      },
+      {
+        "label": {
+          "hi": "बिजली बिल",
+          "en": "Electricity bill"
+        },
+        "date": {
+          "hi": "24 नवंबर",
+          "en": "24 Nov"
+        },
+        "amount": -640
+      },
+      {
+        "label": {
+          "hi": "सिलाई का भुगतान",
+          "en": "Stitching payment"
+        },
+        "date": {
+          "hi": "22 नवंबर",
+          "en": "22 Nov"
+        },
+        "amount": 1500
+      },
+      {
+        "label": {
+          "hi": "नकद निकासी",
+          "en": "Cash withdrawal"
+        },
+        "date": {
+          "hi": "20 नवंबर",
+          "en": "20 Nov"
+        },
+        "amount": -2000
+      }
+    ],
+    "deposits": [
+      {
+        "months": 6,
+        "rate": 6.25
+      },
+      {
+        "months": 12,
+        "rate": 6.75
+      },
+      {
+        "months": 24,
+        "rate": 7
+      }
+    ],
+    "payees": [
+      {
+        "id": "rina",
+        "name": {
+          "hi": "रीना कपड़ा भंडार",
+          "en": "Rina Cloth Store"
+        }
+      },
+      {
+        "id": "amit",
+        "name": {
+          "hi": "अमित थ्रेड्स",
+          "en": "Amit Threads"
+        }
+      },
+      {
+        "id": "landlord",
+        "name": {
+          "hi": "दुकान मालिक",
+          "en": "Shop owner"
+        }
+      },
+      {
+        "id": "meena",
+        "name": {
+          "hi": "मीना",
+          "en": "Meena"
+        }
+      }
+    ],
+    "bills": [
+      {"id": "power", "group": "utility", "icon": "zap", "name": {"hi": "बिजली", "en": "Electricity"}, "due": {"hi": "19 दिसंबर", "en": "19 Dec"}, "amount": 720},
+      {"id": "water", "group": "utility", "icon": "droplet", "name": {"hi": "पानी", "en": "Water"}, "due": {"hi": "26 दिसंबर", "en": "26 Dec"}, "amount": 180},
+      {"id": "gas", "group": "utility", "icon": "flame", "name": {"hi": "पाइप गैस", "en": "Piped gas"}, "due": {"hi": "28 दिसंबर", "en": "28 Dec"}, "amount": 950},
+      {"id": "lpg", "group": "utility", "icon": "flame", "name": {"hi": "एलपीजी सिलेंडर", "en": "LPG cylinder"}, "due": {"hi": "23 दिसंबर", "en": "23 Dec"}, "amount": 903},
+      {"id": "phone", "group": "telecom", "icon": "smartphone", "name": {"hi": "मोबाइल रिचार्ज", "en": "Mobile recharge"}, "due": {"hi": "22 दिसंबर", "en": "22 Dec"}, "amount": 299},
+      {"id": "postpaid", "group": "telecom", "icon": "smartphone", "name": {"hi": "मोबाइल पोस्टपेड", "en": "Mobile postpaid"}, "due": {"hi": "25 दिसंबर", "en": "25 Dec"}, "amount": 499},
+      {"id": "broadband", "group": "telecom", "icon": "tv", "name": {"hi": "ब्रॉडबैंड", "en": "Broadband"}, "due": {"hi": "15 दिसंबर", "en": "15 Dec"}, "amount": 699},
+      {"id": "landline", "group": "telecom", "icon": "phone", "name": {"hi": "लैंडलाइन", "en": "Landline"}, "due": {"hi": "16 दिसंबर", "en": "16 Dec"}, "amount": 220},
+      {"id": "dth", "group": "telecom", "icon": "tv", "name": {"hi": "टीवी रिचार्ज", "en": "TV recharge"}, "due": {"hi": "18 दिसंबर", "en": "18 Dec"}, "amount": 250},
+      {"id": "cable", "group": "telecom", "icon": "tv", "name": {"hi": "केबल टीवी", "en": "Cable TV"}, "due": {"hi": "19 दिसंबर", "en": "19 Dec"}, "amount": 300},
+      {"id": "rent", "group": "home", "icon": "home", "name": {"hi": "दुकान का किराया", "en": "Shop rent"}, "due": {"hi": "15 दिसंबर", "en": "15 Dec"}, "amount": 3500},
+      {"id": "society", "group": "home", "icon": "home", "name": {"hi": "सोसाइटी रखरखाव", "en": "Society maintenance"}, "due": {"hi": "21 दिसंबर", "en": "21 Dec"}, "amount": 850},
+      {"id": "property", "group": "home", "icon": "home", "name": {"hi": "संपत्ति कर", "en": "Property tax"}, "due": {"hi": "28 दिसंबर", "en": "28 Dec"}, "amount": 1450},
+      {"id": "municipal", "group": "home", "icon": "receipt", "name": {"hi": "नगर निगम कर", "en": "Municipal tax"}, "due": {"hi": "24 दिसंबर", "en": "24 Dec"}, "amount": 640},
+      {"id": "insurance", "group": "finance", "icon": "shield", "name": {"hi": "दुकान बीमा", "en": "Shop insurance"}, "due": {"hi": "20 दिसंबर", "en": "20 Dec"}, "amount": 600},
+      {"id": "life", "group": "finance", "icon": "shield", "name": {"hi": "जीवन बीमा प्रीमियम", "en": "Life insurance premium"}, "due": {"hi": "22 दिसंबर", "en": "22 Dec"}, "amount": 1100},
+      {"id": "health", "group": "finance", "icon": "shield", "name": {"hi": "स्वास्थ्य बीमा प्रीमियम", "en": "Health insurance premium"}, "due": {"hi": "23 दिसंबर", "en": "23 Dec"}, "amount": 950},
+      {"id": "school", "group": "education", "icon": "cap", "name": {"hi": "स्कूल फ़ीस", "en": "School fees"}, "due": {"hi": "24 दिसंबर", "en": "24 Dec"}, "amount": 1200},
+      {"id": "college", "group": "education", "icon": "cap", "name": {"hi": "कॉलेज फ़ीस", "en": "College fees"}, "due": {"hi": "26 दिसंबर", "en": "26 Dec"}, "amount": 4500},
+      {"id": "tuition", "group": "education", "icon": "cap", "name": {"hi": "ट्यूशन फ़ीस", "en": "Tuition fees"}, "due": {"hi": "20 दिसंबर", "en": "20 Dec"}, "amount": 800},
+      {"id": "fastag", "group": "other", "icon": "card", "name": {"hi": "फ़ास्टैग रिचार्ज", "en": "FASTag recharge"}, "due": {"hi": "27 दिसंबर", "en": "27 Dec"}, "amount": 500},
+      {"id": "metro", "group": "other", "icon": "card", "name": {"hi": "मेट्रो कार्ड", "en": "Metro card"}, "due": {"hi": "17 दिसंबर", "en": "17 Dec"}, "amount": 200},
+      {"id": "hospital", "group": "other", "icon": "receipt", "name": {"hi": "अस्पताल बिल", "en": "Hospital bill"}, "due": {"hi": "21 दिसंबर", "en": "21 Dec"}, "amount": 1350},
+      {"id": "subscription", "group": "other", "icon": "bell", "name": {"hi": "सदस्यता शुल्क", "en": "Subscription"}, "due": {"hi": "27 दिसंबर", "en": "27 Dec"}, "amount": 149},
+      {"id": "donation", "group": "other", "icon": "wallet", "name": {"hi": "दान", "en": "Donation"}, "due": {"hi": "30 दिसंबर", "en": "30 Dec"}, "amount": 101}
+    ],
+    "credit": {"number": "XXXX  XXXX  XXXX  8765", "limit": 50000, "due": 4350, "dueDate": {"hi": "15 दिसंबर", "en": "15 Dec"}, "points": 1240, "transactions": [{"label": {"hi": "कपड़ा थोक खरीद", "en": "Wholesale cloth purchase"}, "date": {"hi": "25 नवंबर", "en": "25 Nov"}, "amount": -2800}, {"label": {"hi": "सिलाई का सामान", "en": "Sewing supplies"}, "date": {"hi": "21 नवंबर", "en": "21 Nov"}, "amount": -950}, {"label": {"hi": "मोबाइल दुकान", "en": "Mobile shop"}, "date": {"hi": "18 नवंबर", "en": "18 Nov"}, "amount": -600}, {"label": {"hi": "पिछले बिल का भुगतान", "en": "Last bill payment"}, "date": {"hi": "15 नवंबर", "en": "15 Nov"}, "amount": 3100}]},
+    "rewards": [
+      {"id": "cash50", "points": 200, "cash": 50},
+      {"id": "cash100", "points": 400, "cash": 100},
+      {"id": "cash250", "points": 900, "cash": 250}
+    ],
+    "offers": [
+      {"icon": "card", "title": {"hi": "किरणपथ क्रेडिट कार्ड", "en": "Kiranpath credit card"}, "text": {"hi": "हर खर्च पर पॉइंट", "en": "Points on every spend"}, "href": "#cards/credit"},
+      {"icon": "wallet", "title": {"hi": "फ़िक्स्ड डिपॉज़िट", "en": "Fixed deposit"}, "text": {"hi": "बचत पर ब्याज कमाएँ", "en": "Earn interest on savings"}, "href": "#deposits"},
+      {"icon": "percent", "title": {"hi": "व्यापार लोन", "en": "Business loan"}, "text": {"hi": "बोलकर आवेदन करें", "en": "Apply by speaking"}, "href": "#loans"},
+      {"icon": "receipt", "title": {"hi": "ऑटो-पे", "en": "Auto-pay"}, "text": {"hi": "बिल की तारीख़ न भूलें", "en": "Never miss a bill date"}, "href": "#bills"}
+    ],
+    "alerts": [
+      {
+        "title": {
+          "hi": "लोन बोलकर भी ले सकते हैं",
+          "en": "Your loan can be applied by voice"
+        },
+        "body": {
+          "hi": "साथी दबाएँ और हिंदी या अंग्रेज़ी में बोलें।",
+          "en": "Tap Sathi and speak in Hindi or English."
+        }
+      },
+      {
+        "title": {
+          "hi": "बिजली बिल बाकी",
+          "en": "Electricity bill due"
+        },
+        "body": {
+          "hi": "19 दिसंबर तक भरें।",
+          "en": "Due on 19 Dec."
+        }
+      },
+      {
+        "title": {
+          "hi": "OTP गुप्त रखें",
+          "en": "Keep your OTP secret"
+        },
+        "body": {
+          "hi": "बैंक कभी OTP या PIN नहीं माँगता।",
+          "en": "The bank never asks for your OTP or PIN."
+        }
+      }
+    ],
+    "customerId": "XXXX1234",
+    "email": "s••••••@example.com",
+    "birth": "•• ••• ••••",
+    "aadhaar": "XXXX XXXX XXXX",
+    "pan": "XXXXX0000X"
+  }
+}

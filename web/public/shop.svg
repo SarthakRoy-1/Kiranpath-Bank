@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <rect width="360" height="200" rx="16" fill="#e8edfb"/>
+  <rect x="34" y="52" width="292" height="128" rx="6" fill="#fff"/>
+  <path d="M24 52 48 22h264l24 30z" fill="#14275e"/>
+  <g fill="#f59e0b"><path d="M24 52h39a19.5 14 0 0 1-39 0z"/><path d="M102 52h39a19.5 14 0 0 1-39 0z"/><path d="M180 52h39a19.5 14 0 0 1-39 0z"/><path d="M258 52h39a19.5 14 0 0 1-39 0z"/></g>
+  <g fill="#1e3a8a"><path d="M63 52h39a19.5 14 0 0 1-39 0z"/><path d="M141 52h39a19.5 14 0 0 1-39 0z"/><path d="M219 52h39a19.5 14 0 0 1-39 0z"/><path d="M297 52h39a19.5 14 0 0 1-39 0z"/></g>
+  <!-- cloth rolls on shelves -->
+  <g stroke="#cbd5e1" stroke-width="4"><path d="M50 104h78M50 138h78"/></g>
+  <g><rect x="54" y="80" width="18" height="22" rx="5" fill="#0f6e64"/><rect x="78" y="84" width="18" height="18" rx="5" fill="#dc6b4a"/><rect x="102" y="78" width="18" height="24" rx="5" fill="#6d83c9"/><rect x="58" y="116" width="26" height="20" rx="5" fill="#f2b53a"/><rect x="92" y="112" width="26" height="24" rx="5" fill="#b4538a"/></g>
+  <!-- shopkeeper -->
+  <path d="M150 180v-38c0-20 15-32 33-32s33 12 33 32v38z" fill="#0f6e64"/>
+  <path d="M168 180v-44l15 10 15-10v44z" fill="#e6f4f1"/>
+  <circle cx="183" cy="90" r="21" fill="#c98b64"/>
+  <path d="M161 90c-3-22 12-33 25-32 16 1 22 13 20 28-6-10-12-12-18-14-6 9-17 13-27 18z" fill="#2b2130"/>
+  <path d="M175 99q8 7 16 0" fill="none" stroke="#5b3320" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="176" cy="89" r="2.2" fill="#2b2130"/><circle cx="191" cy="89" r="2.2" fill="#2b2130"/>
+  <!-- sewing machine -->
+  <path d="M236 150v-34q0-10 10-10h48q12 0 12 12v32h-16v-22h-38v22z" fill="#1e3a8a"/>
+  <circle cx="306" cy="124" r="9" fill="#f59e0b"/>
+  <path d="M248 128v18" stroke="#334155" stroke-width="2.5"/>
+  <rect x="226" y="150" width="90" height="10" rx="3" fill="#334155"/>
+  <rect x="20" y="168" width="320" height="16" rx="4" fill="#a8744a"/>
+</svg>

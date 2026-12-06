@@ -1,0 +1,9 @@
+services:
+  sathi:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - bank-data:/app/data
+volumes:
+  bank-data:

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "kiranpath", "runtimeExecutable": "node", "runtimeArgs": ["server/index.ts"], "port": 3001 }
+  ]
+}
