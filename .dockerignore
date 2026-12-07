@@ -1,0 +1,10 @@
+node_modules
+data
+dist
+.git
+.env
+.env.*
+.vercel
+*.db
+sathi-key.json
+*.log

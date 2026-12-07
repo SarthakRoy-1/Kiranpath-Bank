@@ -17,3 +17,8 @@ ROUND2-PLAN.md
 # Vercel CLI
 .vercel
 .env.local
+
+# Local databases and keys: never publish
+*.db
+*.db-*
+sathi-key.json
