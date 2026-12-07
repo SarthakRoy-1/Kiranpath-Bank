@@ -13,3 +13,7 @@ CONTEXT.md
 # Personal files and private plans: never publish
 resume/
 ROUND2-PLAN.md
+
+# Vercel CLI
+.vercel
+.env.local
