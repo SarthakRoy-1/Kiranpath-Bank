@@ -6,6 +6,7 @@ import { createApp } from '../server/app.ts'
 import { openAuth } from '../server/auth.ts'
 import { bankApi } from '../server/bankApi.ts'
 import { openBank } from '../server/bankDb.ts'
+import { openDb } from '../server/db.ts'
 import { normalizePhone, passwordChecks, passwordScore, signupError } from '../web/src/authRules.ts'
 import type { Pack } from '../web/src/journey.ts'
 
@@ -52,32 +53,32 @@ describe('sign-up rules', () => {
 
 describe('accounts and sessions', () => {
   let clock = 0
-  const open = () => {
-    const bank = openBank(':memory:', pack)
-    return { bank, auth: openAuth(bank.db, () => clock) }
+  const open = async () => {
+    const db = await openDb({}, ':memory:')
+    return { db, auth: openAuth(db, () => clock) }
   }
 
   it('keeps a salted hash, never the password', async () => {
-    const { bank, auth } = open()
+    const { db, auth } = await open()
     const { token } = (await auth.signup(form)) as { token: string }
     await auth.signup({ ...form, email: 'b@example.com', confirmEmail: 'b@example.com', phone: '9000000002' })
-    const rows = bank.db.prepare('SELECT * FROM users').all() as { salt: Uint8Array; hash: Uint8Array }[]
+    const rows = (await db.execute('SELECT * FROM users')).rows as { salt: Uint8Array; hash: Uint8Array }[]
     expect(JSON.stringify(rows)).not.toContain(PASS)
     // The same password gives a different hash, because each has its own salt.
     expect(Buffer.from(rows[0].hash).equals(Buffer.from(rows[1].hash))).toBe(false)
-    const sessions = bank.db.prepare('SELECT * FROM sessions').all()
+    const sessions = (await db.execute('SELECT * FROM sessions')).rows
     expect(JSON.stringify(sessions)).not.toContain(token)
   })
 
   it('refuses a second account with the same email or phone', async () => {
-    const { auth } = open()
+    const { auth } = await open()
     await auth.signup(form)
     expect(await auth.signup({ ...form, phone: '9000000002' })).toEqual({ error: 'accountExists' })
     expect(await auth.signup({ ...form, email: 'b@example.com', confirmEmail: 'b@example.com' })).toEqual({ error: 'accountExists' })
   })
 
   it('signs in with email or phone, shows masked details, and says the same for any wrong sign-in', async () => {
-    const { auth } = open()
+    const { auth } = await open()
     await auth.signup(form)
     for (const who of ['Test.Person@Example.com', '+91 9000000001']) {
       const result = await auth.login(who, PASS)
@@ -89,7 +90,7 @@ describe('accounts and sessions', () => {
   })
 
   it('locks an account for 15 minutes after five wrong passwords, by either name', async () => {
-    const { auth } = open()
+    const { auth } = await open()
     await auth.signup(form)
     for (let i = 0; i < 5; i++) await auth.login(i % 2 ? form.email : form.phone, 'wrong-Password-1')
     expect(await auth.login(form.email, PASS)).toEqual({ error: 'tooManyTries' })
@@ -98,28 +99,28 @@ describe('accounts and sessions', () => {
   })
 
   it('ends a session on sign-out, when idle, after 8 hours, and when a newer sign-in is made', async () => {
-    const { auth } = open()
+    const { auth } = await open()
     const token = async () => ((await auth.login(form.email, PASS)) as { token: string }).token
     await auth.signup(form)
 
     const first = await token()
     const second = await token()
-    expect(auth.user(first)).toBeNull()
-    expect(auth.user(second)).not.toBeNull()
-    auth.logout(second)
-    expect(auth.user(second)).toBeNull()
+    expect(await auth.user(first)).toBeNull()
+    expect(await auth.user(second)).not.toBeNull()
+    await auth.logout(second)
+    expect(await auth.user(second)).toBeNull()
 
     const idle = await token()
     clock += 31 * 60_000
-    expect(auth.user(idle)).toBeNull()
+    expect(await auth.user(idle)).toBeNull()
 
     const long = await token()
     for (let i = 0; i < 16; i++) {
       clock += 29 * 60_000
-      auth.user(long)
+      await auth.user(long)
     }
     clock += 29 * 60_000
-    expect(auth.user(long)).toBeNull()
+    expect(await auth.user(long)).toBeNull()
   })
 })
 
@@ -128,8 +129,8 @@ describe('sign-in over the API', () => {
   let base: string
 
   beforeAll(async () => {
-    const bank = openBank(':memory:', pack)
-    server = createApp(tmpdir(), bankApi(bank, openAuth(bank.db)))
+    const db = await openDb({}, ':memory:')
+    server = createApp(tmpdir(), bankApi(openBank(db, pack), openAuth(db)))
     await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`
   })

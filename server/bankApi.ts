@@ -26,7 +26,12 @@ function limiter(perMinute: number) {
 const tokenOf = (req: IncomingMessage) =>
   req.headers.cookie?.split(';').map((c) => c.trim().split('=')).find(([name]) => name === COOKIE)?.[1] ?? ''
 
-export function bankApi(bank: BankDb, auth: Auth, sathi?: Connector) {
+/** Who is asking. The first address in X-Forwarded-For is believed only behind a proxy we trust (TRUST_PROXY=1); otherwise it could be forged. */
+const addressOf = (req: IncomingMessage, trustProxy: boolean) =>
+  (trustProxy && String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim()) || req.socket.remoteAddress || ''
+
+// shortcut: the two limiters count in the memory of one server instance (on Vercel, each instance counts alone); move them to the database to limit across instances.
+export function bankApi(bank: BankDb, auth: Auth, sathi?: Connector, trustProxy = false) {
   const bankTooFast = limiter(60)
   const authTooFast = limiter(20)
 
@@ -52,7 +57,7 @@ export function bankApi(bank: BankDb, auth: Auth, sathi?: Connector) {
       // Another site cannot send JSON here without being asked first, so only our own pages get through.
       if (req.headers['sec-fetch-site'] === 'cross-site') return send(403, { error: 'Forbidden' })
       if (!req.headers['content-type']?.startsWith('application/json')) return send(415, { error: 'JSON only' })
-      if (tooFast(req.socket.remoteAddress ?? '')) return send(429, { error: 'tooManyTries' })
+      if (tooFast(addressOf(req, trustProxy))) return send(429, { error: 'tooManyTries' })
       let body = ''
       let size = 0
       req.on('data', (chunk: Buffer) => {
@@ -78,19 +83,20 @@ export function bankApi(bank: BankDb, auth: Auth, sathi?: Connector) {
     const answer = (result: SignedIn | { error: AuthError }) =>
       'error' in result ? send(STATUS[result.error] ?? 400, result) : send(200, { user: result.user }, cookie(result.token))
 
-    const routes: Record<string, Partial<Record<string, () => void>>> = {
+    const routes: Record<string, Partial<Record<string, () => void | Promise<void>>>> = {
       '/api/auth/me': {
-        GET: () => {
-          const user = auth.user(tokenOf(req))
+        GET: async () => {
+          const user = await auth.user(tokenOf(req))
           send(200, { user: user && { name: user.name, email: user.email, phone: user.phone } })
         },
       },
       // Sathi's script is only for signed-in pages, so its page token is given only to a signed-in user.
       '/api/sathi-token': {
-        GET: () => {
-          if (!auth.user(tokenOf(req))) return send(401, { error: 'Sign in first' })
+        GET: async () => {
+          if (!(await auth.user(tokenOf(req)))) return send(401, { error: 'Sign in first' })
           if (!sathi) return send(200, {})
-          sathi.pageToken().then((token) => send(200, token ? { url: sathi.url, token } : {}), fail)
+          const token = await sathi.pageToken()
+          send(200, token ? { url: sathi.url, token } : {})
         },
       },
       '/api/auth/signup': { POST: () => withBody(authTooFast, async (body) => answer(await auth.signup(body))) },
@@ -101,37 +107,33 @@ export function bankApi(bank: BankDb, auth: Auth, sathi?: Connector) {
         }),
       },
       '/api/auth/logout': {
-        POST: () => withBody(authTooFast, () => {
-          auth.logout(tokenOf(req))
+        POST: () => withBody(authTooFast, async () => {
+          await auth.logout(tokenOf(req))
           send(200, {}, cookie('', '; Max-Age=0'))
         }),
       },
       '/api/bank': {
-        GET: () => {
-          const user = auth.user(tokenOf(req))
+        GET: async () => {
+          const user = await auth.user(tokenOf(req))
           if (!user) return send(401, { error: 'Sign in first' })
-          send(200, bank.read(user.id))
+          send(200, await bank.read(user.id))
         },
-        POST: () => {
-          const user = auth.user(tokenOf(req))
+        POST: async () => {
+          const user = await auth.user(tokenOf(req))
           if (!user) return send(401, { error: 'Sign in first' })
-          withBody(bankTooFast, (action) => {
-            const result = bank.act(user.id, action)
+          withBody(bankTooFast, async (action) => {
+            const result = await bank.act(user.id, action)
             send(result.refusal === 'badRequest' ? 400 : 200, result)
           })
         },
       },
     }
 
-    try {
-      const route = Object.hasOwn(routes, path) ? routes[path] : undefined
-      const handler = route?.[req.method ?? '']
-      if (!route) send(404, { error: 'Not found' })
-      else if (!handler) send(405, { error: 'Method not allowed' })
-      else handler()
-    } catch (error) {
-      fail(error)
-    }
+    const route = Object.hasOwn(routes, path) ? routes[path] : undefined
+    const handler = route?.[req.method ?? '']
+    if (!route) send(404, { error: 'Not found' })
+    else if (!handler) send(405, { error: 'Method not allowed' })
+    else Promise.resolve().then(handler).catch(fail)
     return true
   }
 }

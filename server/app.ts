@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
 import type { BankApi } from './bankApi.ts'
 import type { Connector } from './sathiConnector.ts'
@@ -39,14 +40,19 @@ export function resolveStatic(root: string, url: string): string | null {
   return file.startsWith(base + sep) ? file : null
 }
 
-/** The policy that lets the signed-in page load Sathi's script later: only Sathi's own address is added. The sign-in page never gets the script itself. */
+/** The policy that lets the signed-in page load Sathi's script later: only Sathi's own address is added, and its spoken answers (blob: audio) may play. The sign-in page never gets the script itself. */
 export function sathiHeaders(url: string): typeof HEADERS {
-  const csp = HEADERS['Content-Security-Policy'].replace("default-src 'self';", `default-src 'self'; script-src 'self' ${url}; connect-src 'self' ${url};`)
+  const csp = HEADERS['Content-Security-Policy'].replace("default-src 'self';", `default-src 'self'; script-src 'self' ${url}; connect-src 'self' ${url}; media-src 'self' blob:;`)
   return { ...HEADERS, 'Content-Security-Policy': csp }
 }
 
-export function createApp(root: string, api?: BankApi, sathi?: Connector) {
-  return createServer(async (req, res) => {
+/**
+ * The request handler, for Node's own server or for a serverless function.
+ * index names the file that is the home page: on Vercel it is app.html, kept out of the public files so that this handler, not the CDN, sends it and can add Sathi's address to its policy.
+ */
+export function createHandler(root: string, api?: BankApi, sathi?: Connector, index = 'index.html') {
+  const home = resolve(root, index)
+  return async (req: IncomingMessage, res: ServerResponse) => {
     const send = (status: number, type: string, body: string | Buffer, headers = HEADERS) => {
       res.writeHead(status, { ...headers, 'Content-Type': type })
       res.end(req.method === 'HEAD' ? undefined : body)
@@ -55,12 +61,13 @@ export function createApp(root: string, api?: BankApi, sathi?: Connector) {
 
     if (api?.(req, res, HEADERS)) return
     if (req.method !== 'GET' && req.method !== 'HEAD') return fail(405, 'Method not allowed')
-    const file = resolveStatic(root, req.url ?? '/')
+    let file = resolveStatic(root, req.url ?? '/')
     if (!file) return fail(400, 'Bad request')
+    if (file === resolve(root, 'index.html')) file = home
 
     try {
       const content = await readFile(file)
-      if (sathi && file === resolve(root, 'index.html')) return send(200, TYPES['.html'], content, sathiHeaders(sathi.url))
+      if (file === home) return send(200, TYPES['.html'], content, sathi ? sathiHeaders(sathi.url) : HEADERS)
       send(200, TYPES[extname(file)] ?? 'application/octet-stream', content)
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code
@@ -68,5 +75,7 @@ export function createApp(root: string, api?: BankApi, sathi?: Connector) {
       console.error('static file error', code)
       fail(500, 'Something went wrong')
     }
-  })
+  }
 }
+
+export const createApp = (root: string, api?: BankApi, sathi?: Connector) => createServer(createHandler(root, api, sathi))

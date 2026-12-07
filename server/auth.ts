@@ -1,8 +1,9 @@
 // Demo accounts and sessions. Passwords are kept only as salted scrypt hashes, and session tokens only as hashes.
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
-import type { DatabaseSync } from 'node:sqlite'
 import { MAX_PASSWORD, normalizeEmail, normalizePhone, signupError } from '../web/src/authRules.ts'
 import type { SignupError } from '../web/src/authRules.ts'
+import { once } from './db.ts'
+import type { Db } from './db.ts'
 
 const IDLE_MS = 30 * 60_000
 const LONGEST_MS = 8 * 60 * 60_000
@@ -25,11 +26,12 @@ const sha = (token: string) => createHash('sha256').update(token).digest('hex')
 const masked = ({ name, email, phone }: Row): User =>
   ({ name, email: `${email[0]}••••${email.slice(email.indexOf('@'))}`, phone: `XXXXXX${phone.slice(-4)}` })
 
-export function openAuth(db: DatabaseSync, now: () => number = Date.now) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, phone TEXT NOT NULL UNIQUE, salt BLOB NOT NULL, hash BLOB NOT NULL, created INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users (id), created INTEGER NOT NULL, seen INTEGER NOT NULL);
-  `)
+export function openAuth(db: Db, now: () => number = Date.now) {
+  // Accounts and sessions live in the database, so every instance of the server sees the same ones.
+  const ready = once(() => db.batch([
+    { sql: 'CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, phone TEXT NOT NULL UNIQUE, salt BLOB NOT NULL, hash BLOB NOT NULL, created INTEGER NOT NULL)' },
+    { sql: 'CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users (id), created INTEGER NOT NULL, seen INTEGER NOT NULL)' },
+  ]))
 
   let hashing = 0
   const derive = (password: string, salt: Uint8Array) =>
@@ -46,17 +48,21 @@ export function openAuth(db: DatabaseSync, now: () => number = Date.now) {
 
   // Used when no account matches, so a wrong name takes as long to refuse as a wrong password.
   const noSalt = randomBytes(16)
-  // shortcut: failures are counted in memory, so a restart forgets them; keep them in the database for a real service.
+  // shortcut: failures are counted in the memory of one server instance, so a restart or another instance forgets them; keep them in the database for a real service.
   const failures = new Map<string, { count: number; until: number }>()
 
-  const find = (email: string | null, phone: string | null) =>
-    db.prepare('SELECT * FROM users WHERE email = ? OR phone = ?').get(email, phone) as Row | undefined
+  async function find(email: string | null, phone: string | null) {
+    await ready()
+    return (await db.execute('SELECT * FROM users WHERE email = ? OR phone = ?', [email, phone])).rows[0] as unknown as Row | undefined
+  }
 
   /** One session per account: signing in ends the earlier one. */
-  function start(row: Row): SignedIn {
+  async function start(row: Row): Promise<SignedIn> {
     const token = randomBytes(32).toString('base64url')
-    db.prepare('DELETE FROM sessions WHERE user_id = ?').run(row.id)
-    db.prepare('INSERT INTO sessions (token_hash, user_id, created, seen) VALUES (?, ?, ?, ?)').run(sha(token), row.id, now(), now())
+    await db.batch([
+      { sql: 'DELETE FROM sessions WHERE user_id = ?', args: [row.id] },
+      { sql: 'INSERT INTO sessions (token_hash, user_id, created, seen) VALUES (?, ?, ?, ?)', args: [sha(token), row.id, now(), now()] },
+    ])
     return { token, user: masked(row) }
   }
 
@@ -67,19 +73,25 @@ export function openAuth(db: DatabaseSync, now: () => number = Date.now) {
       const form = input as Record<string, string>
       const email = normalizeEmail(form.email)!
       const phone = normalizePhone(form.phone)!
-      if ((db.prepare('SELECT COUNT(*) AS n FROM users').get() as { n: number }).n >= MOST_USERS) return { error: 'tooManyTries' }
+      await ready()
+      if (Number((await db.execute('SELECT COUNT(*) AS n FROM users')).rows[0].n) >= MOST_USERS) return { error: 'tooManyTries' }
       const salt = randomBytes(16)
       const hash = await hashed(form.password, salt)
       if (!hash) return { error: 'tooManyTries' }
-      // Checked after hashing, with no wait before the insert, so two sign-ups cannot both get through.
-      if (find(email, phone)) return { error: 'accountExists' }
-      db.prepare('INSERT INTO users (name, email, phone, salt, hash, created) VALUES (?, ?, ?, ?, ?, ?)').run(form.name.trim(), email, phone, salt, hash, now())
-      return start(find(email, phone)!)
+      if (await find(email, phone)) return { error: 'accountExists' }
+      try {
+        await db.execute('INSERT INTO users (name, email, phone, salt, hash, created) VALUES (?, ?, ?, ?, ?, ?)', [form.name.trim(), email, phone, salt, hash, now()])
+      } catch (error) {
+        // Two sign-ups can pass the check above together; the database's UNIQUE rule lets only one in.
+        if (/UNIQUE/i.test((error as Error).message)) return { error: 'accountExists' }
+        throw error
+      }
+      return start((await find(email, phone))!)
     },
 
     async login(identifier: unknown, password: unknown): Promise<SignedIn | { error: AuthError }> {
       if (typeof identifier !== 'string' || typeof password !== 'string' || password.length > MAX_PASSWORD) return { error: 'loginWrong' }
-      const row = find(normalizeEmail(identifier), normalizePhone(identifier))
+      const row = await find(normalizeEmail(identifier), normalizePhone(identifier))
       const key = row ? `user ${row.id}` : `name ${identifier.trim().toLowerCase().slice(0, 254)}`
       let failed = failures.get(key)
       if (failed && failed.until < now()) failed = undefined
@@ -96,21 +108,23 @@ export function openAuth(db: DatabaseSync, now: () => number = Date.now) {
     },
 
     /** The account behind a session token, or null when there is none or it has run out. */
-    user(token: string): (User & { id: number }) | null {
+    async user(token: string): Promise<(User & { id: number }) | null> {
+      await ready()
       const hash = sha(token)
-      const row = db.prepare('SELECT u.*, s.created AS started, s.seen FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?')
-        .get(hash) as (Row & { started: number; seen: number }) | undefined
+      const row = (await db.execute('SELECT u.*, s.created AS started, s.seen FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?', [hash]))
+        .rows[0] as unknown as (Row & { started: number; seen: number }) | undefined
       if (!row) return null
       if (now() - row.seen > IDLE_MS || now() - row.started > LONGEST_MS) {
-        db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hash)
+        await db.execute('DELETE FROM sessions WHERE token_hash = ?', [hash])
         return null
       }
-      db.prepare('UPDATE sessions SET seen = ? WHERE token_hash = ?').run(now(), hash)
+      await db.execute('UPDATE sessions SET seen = ? WHERE token_hash = ?', [now(), hash])
       return { id: row.id, ...masked(row) }
     },
 
-    logout(token: string) {
-      db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha(token))
+    async logout(token: string) {
+      await ready()
+      await db.execute('DELETE FROM sessions WHERE token_hash = ?', [sha(token)])
     },
   }
 }

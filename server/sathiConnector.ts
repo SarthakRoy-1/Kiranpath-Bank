@@ -1,9 +1,7 @@
 // Connects this bank to Sathi, the voice-helper service it is a customer of: pair once with a code, then ask for a
 // page token (signed with the key) whenever a page is sent. The key stays on this server. Any failure means the
-// page is sent without Sathi; the bank never depends on it.
+// page is sent without Sathi; the bank never depends on it. Where the key is kept is up to a KeyStore (see sathiKey.ts).
 import { createHmac } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
 
 const TIMEOUT_MS = 8000
 /** A token is asked for again this long before it runs out. */
@@ -18,7 +16,14 @@ export interface SathiConfig {
   code: string
   /** This site's own exact origin, as registered with Sathi. */
   origin: string
-  keyFile: string
+}
+
+interface Saved { siteId: number; key: string }
+
+/** Keeps the key between runs. */
+export interface KeyStore {
+  load(): Promise<Saved | null>
+  save(saved: Saved): Promise<void>
 }
 
 export interface Connector {
@@ -28,7 +33,7 @@ export interface Connector {
 }
 
 /** Reads the settings from the environment; null (and no Sathi) when the address is missing or not a web address. */
-export function sathiConfig(env: Record<string, string | undefined>, keyFile: string): SathiConfig | null {
+export function sathiConfig(env: Record<string, string | undefined>): SathiConfig | null {
   const raw = env.SATHI_URL?.trim()
   if (!raw) return null
   let url: URL
@@ -39,26 +44,15 @@ export function sathiConfig(env: Record<string, string | undefined>, keyFile: st
     return null
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
-  return { url: url.origin, siteId: Number(env.SATHI_SITE_ID), code: env.SATHI_PAIRING_CODE?.trim() ?? '', origin: env.PUBLIC_ORIGIN?.trim() || 'http://localhost:3001', keyFile }
+  return { url: url.origin, siteId: Number(env.SATHI_SITE_ID), code: env.SATHI_PAIRING_CODE?.trim() ?? '', origin: env.PUBLIC_ORIGIN?.trim() || 'http://localhost:3001' }
 }
 
-interface Saved { siteId: number; key: string }
-
-export function sathiConnector(config: SathiConfig, fetchFn: typeof fetch = fetch, now: () => number = Date.now): Connector {
-  let saved: Saved | null = load()
+export function sathiConnector(config: SathiConfig, store: KeyStore, fetchFn: typeof fetch = fetch, now: () => number = Date.now): Connector {
+  let saved: Saved | null = null
   let cached: { token: string; expires: number } | null = null
   let lastTry = 0
   let complained = false
   let pairing: Promise<void> | null = null
-
-  function load(): Saved | null {
-    try {
-      const data = JSON.parse(readFileSync(config.keyFile, 'utf8'))
-      return typeof data.key === 'string' && data.key && Number.isInteger(data.siteId) ? data : null
-    } catch {
-      return null
-    }
-  }
 
   /** Said once, with no key, code or token in it. */
   function complain(why: string) {
@@ -83,16 +77,29 @@ export function sathiConnector(config: SathiConfig, fetchFn: typeof fetch = fetc
       if (!response.ok) return complain(`pairing was refused (${response.status}); ask the Sathi admin for a new code`)
       const data = (await response.json()) as { siteId?: unknown; key?: unknown }
       if (!Number.isInteger(data.siteId) || typeof data.key !== 'string' || !data.key) return complain('pairing gave an unusable answer')
-      saved = { siteId: data.siteId as number, key: data.key }
-      mkdirSync(dirname(config.keyFile), { recursive: true })
-      writeFileSync(config.keyFile, JSON.stringify(saved), { mode: 0o600 })
+      const paired = { siteId: data.siteId as number, key: data.key }
+      saved = paired
       complained = false
+      try {
+        await store.save(paired)
+      } catch {
+        complain('the key could not be saved, so a restart needs a new code')
+      }
     } catch {
       complain('Sathi could not be reached')
     }
   }
 
   async function pageToken(): Promise<string> {
+    if (!saved) {
+      // Asked each time while unpaired: another instance may have paired and saved the key already.
+      try {
+        saved = await store.load()
+      } catch {
+        complain('the saved key could not be read')
+        return ''
+      }
+    }
     if (!saved) {
       if (!config.code || now() - lastTry < RETRY_MS) return ''
       await (pairing ??= pair().finally(() => (pairing = null)))

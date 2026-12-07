@@ -8,40 +8,44 @@ import { createApp } from '../server/app.ts'
 import { bankApi } from '../server/bankApi.ts'
 import { openAuth } from '../server/auth.ts'
 import { openBank } from '../server/bankDb.ts'
+import { openDb } from '../server/db.ts'
 import { openAccount, statementCsv } from '../web/src/account.ts'
 import { findOffer, schedule } from '../web/src/journey.ts'
 import type { Pack } from '../web/src/journey.ts'
 
 const pack: Pack = JSON.parse(readFileSync(new URL('../web/public/journey.json', import.meta.url), 'utf8'))
 const start = pack.bank.balance
+const memory = async () => openBank(await openDb({}, ':memory:'), pack)
 let dir: string
 
 beforeAll(async () => (dir = await mkdtemp(join(tmpdir(), 'bank-'))))
 afterAll(() => rm(dir, { recursive: true, force: true }))
 
 describe('bank database', () => {
-  it('starts from the made-up sample', () => {
-    const state = openBank(':memory:', pack).read(1)
+  it('starts from the made-up sample', async () => {
+    const state = await (await memory()).read(1)
     expect(state.balance).toBe(start)
     expect(state.entries).toEqual(pack.bank.transactions)
   })
 
-  it('still has every change after it is closed and opened again', () => {
+  it('still has every change after it is closed and opened again', async () => {
     const path = join(dir, 'kept.db')
-    const first = openBank(path, pack)
-    expect(first.act(1, { type: 'transfer', payee: 'rina', amount: 500 }).refusal).toBeNull()
-    expect(first.act(1, { type: 'bill', bill: 'phone' }).refusal).toBeNull()
-    expect(first.act(1, { type: 'deposit', months: 12, amount: 1000, recurring: false }).refusal).toBeNull()
-    expect(first.act(1, { type: 'switch', name: 'lockCard', on: true }).refusal).toBeNull()
-    const saved = first.read(1)
-    first.close()
-    const again = openBank(path, pack)
-    expect(again.read(1)).toEqual(saved)
+    const firstDb = await openDb({}, path)
+    const first = openBank(firstDb, pack)
+    expect((await first.act(1, { type: 'transfer', payee: 'rina', amount: 500 })).refusal).toBeNull()
+    expect((await first.act(1, { type: 'bill', bill: 'phone' })).refusal).toBeNull()
+    expect((await first.act(1, { type: 'deposit', months: 12, amount: 1000, recurring: false })).refusal).toBeNull()
+    expect((await first.act(1, { type: 'switch', name: 'lockCard', on: true })).refusal).toBeNull()
+    const saved = (await first.read(1))
+    firstDb.close()
+    const againDb = await openDb({}, path)
+    const again = openBank(againDb, pack)
+    expect((await again.read(1))).toEqual(saved)
     expect(saved.balance).toBe(start - 500 - 299 - 1000)
     expect(saved.entries.map((e) => e.amount).slice(0, 3)).toEqual([-1000, -299, -500])
     expect(saved.paidBills).toEqual(['phone'])
     expect(saved.cardSwitches).toEqual(['lockCard'])
-    again.close()
+    againDb.close()
   })
 
   it.each([
@@ -50,21 +54,21 @@ describe('bank database', () => {
     [{ type: 'transfer', payee: 'rina', amount: 99999 }], [{ type: 'bill', bill: "x'; DROP TABLE entries;--" }],
     [{ type: 'deposit', months: 7, amount: 5000, recurring: false }], [{ type: 'switch', name: 'other', on: true }],
     [{ type: 'switch', name: 'lockCard', on: 'yes' }], [{ type: 'request', topic: 'other' }],
-  ])('refuses %j and changes nothing', (action) => {
-    const bank = openBank(':memory:', pack)
-    const before = bank.read(1)
-    expect(bank.act(1, action).refusal).not.toBeNull()
-    expect(bank.read(1)).toEqual(before)
+  ])('refuses %j and changes nothing', async (action) => {
+    const bank = await memory()
+    const before = (await bank.read(1))
+    expect((await bank.act(1, action)).refusal).not.toBeNull()
+    expect((await bank.read(1))).toEqual(before)
   })
 })
 
 describe('service requests', () => {
-  it('keeps each one once', () => {
-    const bank = openBank(':memory:', pack)
-    expect(bank.act(1, { type: 'request', topic: 'cheque25' }).refusal).toBeNull()
-    expect(bank.act(1, { type: 'request', topic: 'complaintApp' }).refusal).toBeNull()
-    expect(bank.act(1, { type: 'request', topic: 'cheque25' }).refusal).toBe('alreadyAsked')
-    expect(bank.read(1).requests).toEqual(['cheque25', 'complaintApp'])
+  it('keeps each one once', async () => {
+    const bank = await memory()
+    expect((await bank.act(1, { type: 'request', topic: 'cheque25' })).refusal).toBeNull()
+    expect((await bank.act(1, { type: 'request', topic: 'complaintApp' })).refusal).toBeNull()
+    expect((await bank.act(1, { type: 'request', topic: 'cheque25' })).refusal).toBe('alreadyAsked')
+    expect((await bank.read(1)).requests).toEqual(['cheque25', 'complaintApp'])
   })
 
   it('puts the prototype notice and every entry in the statement file', () => {
@@ -75,46 +79,46 @@ describe('service requests', () => {
 })
 
 describe('bills and cards', () => {
-  const fresh = () => openBank(':memory:', pack)
+  const fresh = memory
 
-  it('keeps auto-pay choices and takes no unknown bill', () => {
-    const bank = fresh()
-    bank.act(1, { type: 'autopay', bill: 'water', on: true })
-    bank.act(1, { type: 'autopay', bill: 'water', on: true })
-    expect(bank.read(1).autopay).toEqual(['water'])
-    bank.act(1, { type: 'autopay', bill: 'water', on: false })
-    expect(bank.read(1).autopay).toEqual([])
-    expect(bank.act(1, { type: 'autopay', bill: 'nothing', on: true }).refusal).toBe('badRequest')
+  it('keeps auto-pay choices and takes no unknown bill', async () => {
+    const bank = await fresh()
+    await bank.act(1, { type: 'autopay', bill: 'water', on: true })
+    await bank.act(1, { type: 'autopay', bill: 'water', on: true })
+    expect((await bank.read(1)).autopay).toEqual(['water'])
+    await bank.act(1, { type: 'autopay', bill: 'water', on: false })
+    expect((await bank.read(1)).autopay).toEqual([])
+    expect((await bank.act(1, { type: 'autopay', bill: 'nothing', on: true })).refusal).toBe('badRequest')
   })
 
-  it('pays no more of the card bill than is owed', () => {
-    const bank = fresh()
+  it('pays no more of the card bill than is owed', async () => {
+    const bank = await fresh()
     const { due } = pack.bank.credit
-    expect(bank.act(1, { type: 'cardpay', amount: due + 1 }).refusal).toBe('badAmount')
-    expect(bank.act(1, { type: 'cardpay', amount: -1 }).refusal).toBe('badAmount')
-    expect(bank.act(1, { type: 'cardpay', amount: due }).state).toMatchObject({ creditDue: 0, balance: start - due })
+    expect((await bank.act(1, { type: 'cardpay', amount: due + 1 })).refusal).toBe('badAmount')
+    expect((await bank.act(1, { type: 'cardpay', amount: -1 })).refusal).toBe('badAmount')
+    expect((await bank.act(1, { type: 'cardpay', amount: due })).state).toMatchObject({ creditDue: 0, balance: start - due })
   })
 
-  it('turns points into cashback only while there are enough', () => {
-    const bank = fresh()
-    expect(bank.act(1, { type: 'redeem', reward: 'cash250' }).state).toMatchObject({ points: pack.bank.credit.points - 900, balance: start + 250 })
-    expect(bank.act(1, { type: 'redeem', reward: 'cash250' }).refusal).toBe('noPoints')
-    expect(bank.act(1, { type: 'redeem', reward: 'free-money' }).refusal).toBe('badRequest')
+  it('turns points into cashback only while there are enough', async () => {
+    const bank = await fresh()
+    expect((await bank.act(1, { type: 'redeem', reward: 'cash250' })).state).toMatchObject({ points: pack.bank.credit.points - 900, balance: start + 250 })
+    expect((await bank.act(1, { type: 'redeem', reward: 'cash250' })).refusal).toBe('noPoints')
+    expect((await bank.act(1, { type: 'redeem', reward: 'free-money' })).refusal).toBe('badRequest')
   })
 
-  it('takes only the listed limits and cards', () => {
-    const bank = fresh()
-    expect(bank.act(1, { type: 'limit', name: 'limitAtm', amount: 25000 }).refusal).toBeNull()
-    expect(bank.act(1, { type: 'limit', name: 'limitAtm', amount: 999999 }).refusal).toBe('badRequest')
-    expect(bank.act(1, { type: 'limit', name: 'toString', amount: 1 }).refusal).toBe('badRequest')
-    expect(bank.act(1, { type: 'block', card: 'credit' }).state.blocked).toEqual(['credit'])
-    expect(bank.act(1, { type: 'switch', name: 'creditOnline', on: true }).refusal).toBe('blockedText')
-    expect(bank.act(1, { type: 'switch', name: 'onlinePayments', on: true }).refusal).toBeNull()
-    bank.act(1, { type: 'block', card: 'debit' })
-    expect(bank.act(1, { type: 'limit', name: 'limitAtm', amount: 5000 }).refusal).toBe('blockedText')
-    bank.act(1, { type: 'replace', card: 'debit' })
-    expect(bank.act(1, { type: 'replace', card: 'credit' }).state.blocked).toEqual([])
-    expect(bank.act(1, { type: 'block', card: 'gold' }).refusal).toBe('badRequest')
+  it('takes only the listed limits and cards', async () => {
+    const bank = await fresh()
+    expect((await bank.act(1, { type: 'limit', name: 'limitAtm', amount: 25000 })).refusal).toBeNull()
+    expect((await bank.act(1, { type: 'limit', name: 'limitAtm', amount: 999999 })).refusal).toBe('badRequest')
+    expect((await bank.act(1, { type: 'limit', name: 'toString', amount: 1 })).refusal).toBe('badRequest')
+    expect((await bank.act(1, { type: 'block', card: 'credit' })).state.blocked).toEqual(['credit'])
+    expect((await bank.act(1, { type: 'switch', name: 'creditOnline', on: true })).refusal).toBe('blockedText')
+    expect((await bank.act(1, { type: 'switch', name: 'onlinePayments', on: true })).refusal).toBeNull()
+    await bank.act(1, { type: 'block', card: 'debit' })
+    expect((await bank.act(1, { type: 'limit', name: 'limitAtm', amount: 5000 })).refusal).toBe('blockedText')
+    await bank.act(1, { type: 'replace', card: 'debit' })
+    expect((await bank.act(1, { type: 'replace', card: 'credit' })).state.blocked).toEqual([])
+    expect((await bank.act(1, { type: 'block', card: 'gold' })).refusal).toBe('badRequest')
   })
 })
 
@@ -124,8 +128,9 @@ describe('bank API', () => {
   let cookie: string
 
   beforeAll(async () => {
-    const bank = openBank(':memory:', pack)
-    const auth = openAuth(bank.db)
+    const db = await openDb({}, ':memory:')
+    const bank = openBank(db, pack)
+    const auth = openAuth(db)
     server = createApp(dir, bankApi(bank, auth))
     const joined = await auth.signup({ name: 'Test Person', email: 'a@example.com', confirmEmail: 'a@example.com', phone: '9000000001', password: 'Blue-Kettle-42!x', confirmPassword: 'Blue-Kettle-42!x', consent: true })
     cookie = `kp_session=${(joined as { token: string }).token}`
@@ -171,19 +176,19 @@ describe('demo loans', () => {
   const take = { type: 'loan', amount: 20000, months: 6, rate }
   const offer = findOffer({ ...pack, terms: { ...pack.terms, interestRate: rate } }, '20000', '6')!
 
-  it('pays out what is received after charges', () => {
-    const { refusal, state } = openBank(':memory:', pack).act(1, take)
+  it('pays out what is received after charges', async () => {
+    const { refusal, state } = await (await memory()).act(1, take)
     expect(refusal).toBeNull()
     expect(state.balance).toBe(start + offer.kfs.amountReceived)
     expect(state.loans).toEqual([{ id: 1, amount: 20000, months: 6, rate, emi: offer.kfs.emi, paid: 0, closed: false }])
   })
 
-  it('takes no rate, amount or period the pack does not offer', () => {
-    const bank = openBank(':memory:', pack)
+  it('takes no rate, amount or period the pack does not offer', async () => {
+    const bank = await memory()
     for (const wrong of [{ rate: 1 }, { amount: pack.terms.maxAmount + 1 }, { months: 7 }, { amount: '20000' }]) {
-      expect(bank.act(1, { ...take, ...wrong }).refusal).toBe('badRequest')
+      expect((await bank.act(1, { ...take, ...wrong })).refusal).toBe('badRequest')
     }
-    expect(bank.read(1).loans).toEqual([])
+    expect((await bank.read(1)).loans).toEqual([])
   })
 
   it('has a schedule that clears exactly the amount lent', () => {
@@ -193,23 +198,32 @@ describe('demo loans', () => {
     expect(Math.abs(rows.at(-1)!.pay - offer.kfs.emi)).toBeLessThan(10)
   })
 
-  it('closes after the last instalment or when paid off', () => {
-    const bank = openBank(':memory:', pack)
-    bank.act(1, take)
-    for (let i = 0; i < 6; i++) expect(bank.act(1, { type: 'emi', loan: 1 }).refusal).toBeNull()
-    expect(bank.read(1).loans[0]).toMatchObject({ paid: 6, closed: true })
-    expect(bank.act(1, { type: 'emi', loan: 1 }).refusal).toBe('loanClosed')
-    bank.act(1, take)
-    const before = bank.read(1).balance
-    expect(bank.act(1, { type: 'prepay', loan: 2 }).state.balance).toBe(before - 20000)
-    expect(bank.act(1, { type: 'prepay', loan: 9 }).refusal).toBe('badRequest')
+  it('closes after the last instalment or when paid off', async () => {
+    const bank = await memory()
+    await bank.act(1, take)
+    for (let i = 0; i < 6; i++) expect((await bank.act(1, { type: 'emi', loan: 1 })).refusal).toBeNull()
+    expect((await bank.read(1)).loans[0]).toMatchObject({ paid: 6, closed: true })
+    expect((await bank.act(1, { type: 'emi', loan: 1 })).refusal).toBe('loanClosed')
+    await bank.act(1, take)
+    const before = (await bank.read(1)).balance
+    expect((await bank.act(1, { type: 'prepay', loan: 2 })).state.balance).toBe(before - 20000)
+    expect((await bank.act(1, { type: 'prepay', loan: 9 })).refusal).toBe('badRequest')
   })
 
-  it('keeps no more than five, dropping a closed one first', () => {
-    const bank = openBank(':memory:', pack)
-    for (let i = 0; i < 5; i++) bank.act(1, take)
-    expect(bank.act(1, take).refusal).toBe('tooManyLoans')
-    bank.act(1, { type: 'prepay', loan: 1 })
-    expect(bank.act(1, take).state.loans.map((l) => l.id)).toEqual([2, 3, 4, 5, 6])
+  it('keeps no more than five, dropping a closed one first', async () => {
+    const bank = await memory()
+    for (let i = 0; i < 5; i++) (await bank.act(1, take))
+    expect((await bank.act(1, take)).refusal).toBe('tooManyLoans')
+    await bank.act(1, { type: 'prepay', loan: 1 })
+    expect((await bank.act(1, take)).state.loans.map((l) => l.id)).toEqual([2, 3, 4, 5, 6])
+  })
+})
+
+describe('two requests at once', () => {
+  it('never lose a change: the later one is tried again on the newer state', async () => {
+    const bank = await memory()
+    const results = await Promise.all([1, 2, 3, 4].map(() => bank.act(1, { type: 'transfer', payee: 'rina', amount: 100 })))
+    expect(results.every((r) => r.refusal === null)).toBe(true)
+    expect((await bank.read(1)).balance).toBe(start - 400)
   })
 })
