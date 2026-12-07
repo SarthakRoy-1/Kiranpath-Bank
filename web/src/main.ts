@@ -13,6 +13,7 @@ import { sampleScore } from './score.ts'
 import { loginScreen } from './login.ts'
 import { signOut, whoAmI } from './authClient.ts'
 import type { User } from './authClient.ts'
+import { loadSathi } from './sathiLoader.ts'
 import { markIdle, takeIdle, watchIdle } from './idle.ts'
 
 const app = document.querySelector<HTMLElement>('#app')!
@@ -325,6 +326,7 @@ async function signIn(who: User | null) {
     history.replaceState(null, '', location.pathname)
     location.reload()
   })
+  void loadSathi()
   afterSignIn()
 }
 

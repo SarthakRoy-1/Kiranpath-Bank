@@ -20,8 +20,8 @@ Sathi shows a round "Sathi" button on the bank's pages, opens pages, reads figur
 
 1. In Sathi's admin site, add this bank with its **exact address** (default `http://localhost:3001`, no path). Upload `web/public/journey.json` as the bank's pack (the admin does this; the pack's `site` section lists the pages, figures and buttons Sathi may use).
 2. Make a one-time code in the admin site (valid 10 minutes). Copy `.env.example` to `.env` and fill in `SATHI_URL`, `SATHI_SITE_ID`, `SATHI_PAIRING_CODE` (and `PUBLIC_ORIGIN` if the address is not `http://localhost:3001`).
-3. Start the bank. The server spends the code, saves the key in `data/sathi-key.json` and, for every page it sends, asks Sathi for a page token and adds `<script src="{SATHI_URL}/sathi.js" data-token="..." defer>`. A restart needs no new code; a lost key file needs a new one.
-4. If Sathi is down or not configured, the pages are sent without the script and the bank works as usual (one line is logged).
+3. Start the bank. The server spends the code, saves the key in `data/sathi-key.json` and, asks Sathi for a page token. Only a signed-in customer can get it (`GET /api/sathi-token`); the page then adds `<script src="{SATHI_URL}/sathi.js" data-token="...">` itself. The sign-in and sign-up screens never load Sathi. A restart needs no new code; a lost key file needs a new one.
+4. If Sathi is down or not configured, no script is added and the bank works as usual (one line is logged).
 
 The key and the code stay on the server. Never commit `.env` or `data/`. Details: [Architecture.md](Architecture.md). Under Docker, `SATHI_URL` must be reachable from both the container and the visitor's browser.
 

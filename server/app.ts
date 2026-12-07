@@ -39,16 +39,10 @@ export function resolveStatic(root: string, url: string): string | null {
   return file.startsWith(base + sep) ? file : null
 }
 
-/** Where index.html says the Sathi script goes. A copy served without Sathi leaves it as a harmless comment. */
-export const SATHI_SLOT = '<!--sathi-->'
-
-const escapeAttr = (value: string) => value.replace(/[&"'<>]/g, (c) => `&#${c.charCodeAt(0)};`)
-
-/** The Sathi script tag for this page, and the policy that lets the page load it: only Sathi's own address is added. */
-export function withSathi(html: string, url: string, token: string): { html: string; headers: typeof HEADERS } {
-  const tag = `<script src="${escapeAttr(url)}/sathi.js" data-token="${escapeAttr(token)}" defer></script>`
+/** The policy that lets the signed-in page load Sathi's script later: only Sathi's own address is added. The sign-in page never gets the script itself. */
+export function sathiHeaders(url: string): typeof HEADERS {
   const csp = HEADERS['Content-Security-Policy'].replace("default-src 'self';", `default-src 'self'; script-src 'self' ${url}; connect-src 'self' ${url};`)
-  return { html: html.replace(SATHI_SLOT, () => tag), headers: { ...HEADERS, 'Content-Security-Policy': csp } }
+  return { ...HEADERS, 'Content-Security-Policy': csp }
 }
 
 export function createApp(root: string, api?: BankApi, sathi?: Connector) {
@@ -66,14 +60,7 @@ export function createApp(root: string, api?: BankApi, sathi?: Connector) {
 
     try {
       const content = await readFile(file)
-      if (sathi && file === resolve(root, 'index.html')) {
-        // The page is sent with Sathi only when the bank is connected and Sathi answers; otherwise as it is.
-        const token = await sathi.pageToken()
-        if (token) {
-          const page = withSathi(content.toString('utf8'), sathi.url, token)
-          return send(200, TYPES['.html'], page.html, page.headers)
-        }
-      }
+      if (sathi && file === resolve(root, 'index.html')) return send(200, TYPES['.html'], content, sathiHeaders(sathi.url))
       send(200, TYPES[extname(file)] ?? 'application/octet-stream', content)
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code

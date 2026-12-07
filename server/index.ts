@@ -25,4 +25,4 @@ const sathi = config ? sathiConnector(config) : undefined
 // Pairs now, rather than at the first page.
 void sathi?.pageToken()
 
-createApp(root, bankApi(bank, openAuth(bank.db)), sathi).listen(port, host, () => console.log(`Kiranpath is running at http://localhost:${port}`))
+createApp(root, bankApi(bank, openAuth(bank.db), sathi), sathi).listen(port, host, () => console.log(`Kiranpath is running at http://localhost:${port}`))

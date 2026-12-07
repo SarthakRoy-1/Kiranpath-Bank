@@ -25,7 +25,7 @@ Pin exact versions and commit the lockfile. Ask before adding any other dependen
 
 ## 4. What to avoid
 
-- React or other UI frameworks; real bank accounts or payments. A demo SQLite database and demo sign-up and sign-in (email, phone, password) are allowed. Passwords are stored only as salted scrypt hashes; users are told to use made-up details.
+- React or other UI frameworks; real bank accounts or payments. A demo database (Node's built-in SQLite) and demo sign-up and sign-in with email, phone and password are allowed by the owner's decision of 2026-12-03. Passwords are stored only as salted scrypt hashes, users are told to use made-up details, and Sathi is not loaded on the sign-in screens.
 - Any real Aadhaar, PAN, bank or personal data. The document steps and the OTP use made-up samples behind buttons only the user presses; the app asks for no file and accepts no typed OTP.
 - Inventing loan terms or giving advice. Loan figures come from the fixed formula and the numbers under `terms` in the pack.
 - Claiming a real lender, KYC or e-sign integration. A visible "Prototype" label stays on every page.

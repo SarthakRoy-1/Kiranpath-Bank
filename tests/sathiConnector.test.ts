@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { AddressInfo } from 'node:net'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createApp, HEADERS, SATHI_SLOT, withSathi } from '../server/app.ts'
+import { HEADERS, sathiHeaders } from '../server/app.ts'
 import { sathiConfig, sathiConnector } from '../server/sathiConnector.ts'
 import type { SathiConfig } from '../server/sathiConnector.ts'
 
@@ -91,39 +91,16 @@ describe('connector', () => {
   })
 })
 
-describe('page with Sathi', () => {
-  it('adds the script tag and only Sathi\'s address to script-src and connect-src', () => {
-    const page = withSathi(`<body>${SATHI_SLOT}</body>`, 'http://sathi.test', 'a.b"><script>x')
-    expect(page.html).toBe('<body><script src="http://sathi.test/sathi.js" data-token="a.b&#34;&#62;&#60;script&#62;x" defer></script></body>')
-    const csp = page.headers['Content-Security-Policy']
+describe('policy for Sathi', () => {
+  it('adds only the address of Sathi to script-src and connect-src', () => {
+    const headers = sathiHeaders('http://sathi.test')
+    const csp = headers['Content-Security-Policy']
     expect(csp).toContain("script-src 'self' http://sathi.test;")
     expect(csp).toContain("connect-src 'self' http://sathi.test;")
-    expect(page.headers['Permissions-Policy']).toBe(HEADERS['Permissions-Policy'])
+    expect(headers['Permissions-Policy']).toBe(HEADERS['Permissions-Policy'])
   })
 
   it('leaves the normal policy without Sathi', () => {
     expect(HEADERS['Content-Security-Policy']).not.toContain('script-src')
-  })
-})
-
-describe('server with Sathi', () => {
-  async function get(token: string) {
-    writeFileSync(join(dir, 'index.html'), `<p>bank</p>${SATHI_SLOT}`)
-    const server = createApp(dir, undefined, { url: 'http://sathi.test', pageToken: async () => token })
-    await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
-    const response = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/`)
-    const result = { html: await response.text(), csp: response.headers.get('content-security-policy') }
-    server.close()
-    return result
-  }
-
-  it('sends the tag when connected, and the plain page when Sathi gives no token', async () => {
-    const on = await get('tok')
-    expect(on.html).toContain('data-token="tok"')
-    expect(on.csp).toContain('script-src')
-    const off = await get('')
-    expect(off.html).toContain(SATHI_SLOT)
-    expect(off.html).not.toContain('<script')
-    expect(off.csp).toBe(HEADERS['Content-Security-Policy'])
   })
 })

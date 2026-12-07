@@ -1,6 +1,6 @@
 # Kiranpath Bank: Architecture
 
-Kiranpath Bank is a made-up bank for a demo. It is a **customer of Sathi**, a separate voice-helper service: the bank has no voice or AI code of its own. It connects to Sathi the way a real bank would (a pairing code, a key on the server, a script in the page). The bank works fully without Sathi.
+Kiranpath Bank is a made-up bank for a demo. It is a **customer of Sathi**, a separate voice-helper service: the bank has no voice or AI code of its own. It connects to Sathi the way a real bank would (a pairing code, a key on the server, a script loaded after sign-in). The bank works fully without Sathi.
 
 ## 1. Pieces
 
@@ -26,7 +26,7 @@ Settings (`.env`, names only in `.env.example`): `SATHI_URL`, `SATHI_SITE_ID`, `
 `server/sathiConnector.ts`:
 1. **Pairing.** On start, if there is no saved key and a code is set, `POST {SATHI_URL}/api/sathi/pair {code, origin}`. The answer `{siteId, key}` is saved in `data/sathi-key.json` (outside git, mode 0600). A later restart needs no code. If pairing fails (wrong or expired code, Sathi down) one line is logged, without the code, and the bank runs without Sathi; the next page request after 30 seconds tries again.
 2. **Page token.** For a page request the server signs `stamp + "." + body` (body `{}`) with HMAC-SHA256 and the key, and `POST`s it to `/api/sathi/token`. The token (15 minutes) is cached until one minute before it ends. All calls time out after 8 seconds.
-3. **Script tag.** `server/app.ts` replaces the `<!--sathi-->` comment in `index.html` with `<script src="{SATHI_URL}/sathi.js" data-token="{token}" defer></script>` (attribute values escaped) and, for that response only, adds `script-src 'self' {SATHI_URL}` and `connect-src 'self' {SATHI_URL}` to the content policy. `Permissions-Policy: microphone=(self)` is always sent. With no token the page is sent unchanged.
+3. **Script, after sign-in only.** `index.html` has no Sathi tag. `GET /api/sathi-token` (`server/bankApi.ts`) answers `{url, token}` only to a signed-in user (401 otherwise, `{}` when Sathi is not connected or gives no token). After sign-in, `web/src/sathiLoader.ts` inserts `<script src="{SATHI_URL}/sathi.js" data-token="{token}">` once. `server/app.ts` adds `script-src 'self' {SATHI_URL}` and `connect-src 'self' {SATHI_URL}` to the content policy of `index.html` when Sathi is configured. Logout and idle lock reload the page, which removes Sathi. `Permissions-Policy: microphone=(self)` is always sent.
 
 The key and the code never reach the page, a log or git. `sathi.js` fetches the pack from Sathi with the token, and shows its own button. It never clicks, types or presses anything on a bank page.
 

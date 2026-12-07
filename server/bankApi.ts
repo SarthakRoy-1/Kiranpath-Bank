@@ -2,6 +2,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Auth, AuthError, SignedIn } from './auth.ts'
 import type { BankDb } from './bankDb.ts'
+import type { Connector } from './sathiConnector.ts'
 
 const MAX_BODY = 2048
 const COOKIE = 'kp_session'
@@ -25,7 +26,7 @@ function limiter(perMinute: number) {
 const tokenOf = (req: IncomingMessage) =>
   req.headers.cookie?.split(';').map((c) => c.trim().split('=')).find(([name]) => name === COOKIE)?.[1] ?? ''
 
-export function bankApi(bank: BankDb, auth: Auth) {
+export function bankApi(bank: BankDb, auth: Auth, sathi?: Connector) {
   const bankTooFast = limiter(60)
   const authTooFast = limiter(20)
 
@@ -82,6 +83,14 @@ export function bankApi(bank: BankDb, auth: Auth) {
         GET: () => {
           const user = auth.user(tokenOf(req))
           send(200, { user: user && { name: user.name, email: user.email, phone: user.phone } })
+        },
+      },
+      // Sathi's script is only for signed-in pages, so its page token is given only to a signed-in user.
+      '/api/sathi-token': {
+        GET: () => {
+          if (!auth.user(tokenOf(req))) return send(401, { error: 'Sign in first' })
+          if (!sathi) return send(200, {})
+          sathi.pageToken().then((token) => send(200, token ? { url: sathi.url, token } : {}), fail)
         },
       },
       '/api/auth/signup': { POST: () => withBody(authTooFast, async (body) => answer(await auth.signup(body))) },
