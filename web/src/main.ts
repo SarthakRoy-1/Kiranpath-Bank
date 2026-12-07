@@ -343,7 +343,7 @@ try {
   // Still signed in from before a reload.
   if (session.user) await signIn(session.user)
   else render()
-  welcome(pack, setLang, (next) => {
+  welcome(pack, () => lang, (next) => {
     if (signedIn) next()
     else afterSignIn = next
   })

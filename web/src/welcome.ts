@@ -1,9 +1,7 @@
 // What a customer meets first: a greeting that asks for their language, then a short walkthrough.
-import { LANGS } from './journey.ts'
 import type { Lang, Pack } from './journey.ts'
 import { el } from './dom.ts'
 import { icon } from './icons.ts'
-import { logo } from './site.ts'
 
 /** Each step: what to point at on the home page, and what to say about it. */
 const TOUR = [
@@ -96,23 +94,7 @@ function tour(pack: Pack, lang: Lang) {
   show()
 }
 
-/** Greets the customer in each language and asks which one they want. */
-export function welcome(pack: Pack, setLang: (lang: Lang) => void, whenSignedIn: (next: () => void) => void) {
-  const box = dialog('welcome')
-  const choose = (lang: Lang) => {
-    setLang(lang)
-    box.close()
-    // The language is asked every time; the walkthrough only until it has been seen once.
-    // It points at the home page, so it waits for the sign-in.
-    whenSignedIn(() => tourSeen() || tour(pack, lang))
-  }
-  const buttons = LANGS.map((lang) => {
-    const button = el('button', { type: 'button', className: 'button', lang }, icon('languages'), el('span', { textContent: pack.languages[lang] }))
-    button.onclick = () => choose(lang)
-    return button
-  })
-  box.append(el('p', { className: 'prototype-tag', textContent: pack.ui.prototypeTag.en }), logo(), el('h2', { textContent: pack.app }),
-    ...LANGS.map((lang) => el('p', { lang, textContent: pack.ui.welcomeAsk[lang] })), ...buttons)
-  // Escape keeps the language already shown.
-  box.showModal()
+/** No language question at the door: the site starts in English and the language is changed only on the Settings page. The walkthrough waits for the sign-in. */
+export function welcome(pack: Pack, getLang: () => Lang, whenSignedIn: (next: () => void) => void) {
+  whenSignedIn(() => tourSeen() || tour(pack, getLang()))
 }
