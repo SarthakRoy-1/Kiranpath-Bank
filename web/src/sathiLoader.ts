@@ -13,6 +13,7 @@ export async function loadSathi(): Promise<void> {
     const script = document.createElement('script')
     script.src = `${url}/sathi.js`
     script.dataset.token = token
+    script.dataset.tokenUrl = '/api/sathi-token'
     document.body.append(script)
   } catch {
     // The bank works without Sathi.
