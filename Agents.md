@@ -13,7 +13,7 @@ Kiranpath Bank is a **demo bank website** (all data made up) that is a customer 
 | Node 22 built-ins (`http`, `fs`, `fetch`, `node:sqlite`) | Server |
 | Vitest | Tests |
 | `@libsql/client` (exact version, `/web` entry, HTTP only; owner's decision of 2026-12-07) | Turso database on Vercel; the local file uses `node:sqlite` |
-| Inline Phosphor duotone SVGs, Microsoft Fluent 3D pictures (both MIT, files in the repo) | Icons and pictures |
+| Google Material Symbols (Apache 2.0), path data inlined in `icons.ts` (owner's decision, 2026-12-07; Phosphor and the 3D pictures are no longer used) | Icons and pictures |
 
 Pin exact versions and commit the lockfile. The server code is async and reaches the database only through `server/db.ts`. Ask before adding any other dependency. Small files, one job each, plain functions. All user-facing text comes from `web/public/journey.json` in `hi` and `en`. Colours, spacing and fonts come from Design.md tokens.
 

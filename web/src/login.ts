@@ -4,6 +4,7 @@ import type { User } from './authClient.ts'
 import { MAX_PASSWORD, normalizeEmail, passwordChecks, passwordScore, signupError } from './authRules.ts'
 import type { Lang, Pack } from './journey.ts'
 import { el } from './dom.ts'
+import { icon } from './icons.ts'
 import { logo } from './site.ts'
 
 const STRENGTH = ['strengthNone', 'strengthWeak', 'strengthFair', 'strengthGood', 'strengthStrong']
@@ -87,7 +88,7 @@ function signUpForm(t: Translate, done: (user: User) => void) {
   meter.setAttribute('aria-hidden', 'true')
   const level = el('p', { className: 'hint' })
   level.setAttribute('aria-live', 'polite')
-  const rules = Object.keys(passwordChecks('')).map((key) => el('li', { textContent: t(key) }))
+  const rules = Object.keys(passwordChecks('')).map((key) => el('li', {}, el('span', { className: 'off' }, icon('unchecked')), el('span', { className: 'on' }, icon('done')), el('span', { textContent: t(key) })))
   const emailMatch = el('p', { className: 'hint' })
   const passwordMatch = el('p', { className: 'hint' })
   const values = () => ({

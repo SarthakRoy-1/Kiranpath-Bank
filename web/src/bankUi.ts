@@ -63,13 +63,13 @@ export const menu = (entries: [IconName, string, string][]) =>
     return el('li', {}, link)
   }))
 
-/** A 3D picture (Microsoft Fluent Emoji, MIT licence) for an icon that has one. Decorative only. */
-const PICTURES: Partial<Record<IconName, string>> = {
-  card: 'card', wallet: 'money', percent: 'coin', gauge: 'chart', shield: 'shield', receipt: 'receipt', bell: 'bell', bank: 'bank',
+/** A larger icon for a tile or an empty screen. Decorative only. */
+export const picture = (glyph: IconName, size = 64): Element => {
+  const svg = icon(glyph)
+  svg.classList.add('art')
+  svg.style.width = svg.style.height = `${Math.round(size * 0.6)}px`
+  return svg
 }
-export const picture = (glyph: IconName, size = 64): Element => PICTURES[glyph]
-  ? el('img', { src: `/3d/${PICTURES[glyph]}.png`, alt: '', width: size, height: size, className: 'art' })
-  : icon(glyph)
 
 /** The bank's own offer: a coloured top with the words, and a pale strip with the action. */
 export const tile = (colour: 'gold' | 'violet' | 'sky' | 'rose', glyph: IconName, title: string, text: string, action: string, href: string) =>

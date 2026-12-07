@@ -61,7 +61,7 @@ Accessibility: touch targets 48px or more, visible focus ring, captions announce
 
 ## 6. Icons
 
-**2026-11-29:** icons are Phosphor duotone, inlined in `icons.ts`. Ads, offer tiles, empty screens, the walkthrough and the finished screen use Microsoft Fluent 3D pictures from `web/public/3d/` (MIT licences kept there). A greeting asks for the language when the app opens, followed by a walkthrough whose arrow points at the loan Start button and Reach us.
+**2026-11-29 (icons replaced 2026-12-07):** every icon, including those on tiles, empty screens and the finished screen, is a Google Material Symbols (Outlined) path inlined in `icons.ts`; Phosphor and the Fluent 3D pictures are no longer used. A greeting asks for the language when the app opens, followed by a walkthrough whose arrow points at the loan Start button and Reach us.
 
 ## 7. Layout
 

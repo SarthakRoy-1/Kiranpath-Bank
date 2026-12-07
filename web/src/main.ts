@@ -4,6 +4,7 @@ import type { Field, Lang, Pack } from './journey.ts'
 import { el } from './dom.ts'
 import { asciiDigits } from './digits.ts'
 import { welcome } from './welcome.ts'
+import { picture } from './bankUi.ts'
 import { loanSummary, progress, safetyCard, scoreCard, siteFooter, topBar } from './site.ts'
 import { bankHeader, bankPage, tabFrom, TAB_TITLES } from './bank.ts'
 import type { BankPage } from './bank.ts'
@@ -272,7 +273,7 @@ function render() {
     again.onclick = leave('')
     const see = el('button', { type: 'button', className: 'button', textContent: t('seeLoan') })
     see.onclick = leave('#loans/mine')
-    app.replaceChildren(el('div', { className: 'page' }, el('div', { className: 'card finished' }, el('img', { src: '/3d/party.png', alt: '', width: 120, height: 120 }), heading, el('p', { textContent: t('doneText') }), el('p', { textContent: t(loanRefusal ?? 'loanListed') }), ...(loanRefusal ? [] : [see]), again)))
+    app.replaceChildren(el('div', { className: 'page' }, el('div', { className: 'card finished' }, picture('party', 120), heading, el('p', { textContent: t('doneText') }), el('p', { textContent: t(loanRefusal ?? 'loanListed') }), ...(loanRefusal ? [] : [see]), again)))
     return
   }
 
@@ -306,6 +307,8 @@ function render() {
 /** Everything behind the sign-in is drawn only now. */
 async function signIn(who: User | null) {
   user = who
+  // Sathi is asked for at once, while the account data loads, so it appears with the page and not after it.
+  void loadSathi()
   store = await openStore(pack)
   signedIn = true
   // A new page starts at its top, at once.
@@ -326,7 +329,6 @@ async function signIn(who: User | null) {
     history.replaceState(null, '', location.pathname)
     location.reload()
   })
-  void loadSathi()
   afterSignIn()
 }
 
