@@ -12,16 +12,17 @@ Kiranpath Bank is a **demo bank website** (all data made up) that is a customer 
 | Vite | Front-end build |
 | Node 22 built-ins (`http`, `fs`, `fetch`, `node:sqlite`) | Server |
 | Vitest | Tests |
+| `@libsql/client` (exact version, `/web` entry, HTTP only; owner's decision of 2026-12-07) | Turso database on Vercel; the local file uses `node:sqlite` |
 | Inline Phosphor duotone SVGs, Microsoft Fluent 3D pictures (both MIT, files in the repo) | Icons and pictures |
 
-Pin exact versions and commit the lockfile. Ask before adding any other dependency. Small files, one job each, plain functions. All user-facing text comes from `web/public/journey.json` in `hi` and `en`. Colours, spacing and fonts come from Design.md tokens.
+Pin exact versions and commit the lockfile. The server code is async and reaches the database only through `server/db.ts`. Ask before adding any other dependency. Small files, one job each, plain functions. All user-facing text comes from `web/public/journey.json` in `hi` and `en`. Colours, spacing and fonts come from Design.md tokens.
 
 ## 3. Sathi is a separate service
 
 - Do not build voice, speech, AI or a "Sathi" feature into the bank, and do not copy Sathi's code here. The bank's job is to be a good customer: a connector (`server/sathiConnector.ts`), a script tag, the `site` section of the pack and stable ids.
 - Keep every `#id` that the `site` section lists. If you rename or remove an element, change the pack in the same commit and tell the owner to upload the pack again in Sathi's admin site.
 - Anything that pays, transfers, confirms, deletes, signs or takes an OTP, PIN or password is the customer's to press. Never list one as something Sathi may do; `buttons` are only lit up, never pressed. Keep `#otp` in `site.protect`.
-- The Sathi key, the pairing code and page tokens never go into a page, a log, a test fixture or git. `.env` and `data/` are gitignored.
+- The Sathi key, the pairing code and page tokens never go into a page, a log, a test fixture or git. `.env` and `data/` are gitignored. The key is kept in the database table `sathi_key` and read only by the connector; the Turso token stays in the environment.
 
 ## 4. What to avoid
 
