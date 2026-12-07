@@ -3,6 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build && mv dist/index.html dist/app.html",
   "outputDirectory": "dist",
+  "regions": ["bom1"],
   "functions": {
     "api/index.ts": { "includeFiles": "dist/{app.html,journey.json}", "maxDuration": 30 }
   },
