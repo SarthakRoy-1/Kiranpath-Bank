@@ -9,7 +9,7 @@ interface Prefs { speak: boolean; greet: boolean; nick: string; side: 'left' | '
 interface SathiPrefs {
   prefs?: { get: () => Prefs; set: (next: Partial<Prefs>) => boolean }
   tour?: () => void
-  prints?: { available: () => boolean; max: number; list: () => { name: string }[]; rename: (index: number, name: string) => boolean; remove: (index: number) => boolean; enrol: () => boolean }
+  prints?: { available: () => boolean; max: number; list: () => { name: string }[]; rename: (index: number, name: string) => boolean; remove: (index: number) => boolean; enrol: () => boolean; onChange: (fn: () => void) => void }
 }
 
 const WORDS = {
@@ -79,9 +79,7 @@ export function sathiSettingsCard(lang: Lang): Node | null {
     }
   }
   drawVoices()
-  // One listener for good; it calls whichever copy of the card is on the page now.
-  const hook = window as { onsathivoices?: () => void; sathiVoicesHooked?: boolean }
-  hook.onsathivoices = drawVoices
-  if (!hook.sathiVoicesHooked) (hook.sathiVoicesHooked = true), addEventListener('sathi-voices', () => hook.onsathivoices?.())
+  // Redrawn when Sathi's voice screen closes; each draw of the card replaces the last one's callback.
+  prints?.onChange(drawVoices)
   return card(WORDS.title[lang], tick('speak'), tick('greet'), el('label', { textContent: WORDS.nick[lang] }, nick), el('label', { textContent: WORDS.side[lang] }, side), again, voices, status)
 }
