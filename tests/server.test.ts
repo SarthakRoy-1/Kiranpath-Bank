@@ -112,7 +112,7 @@ describe('home page as a function sends it (Vercel)', () => {
     const res = await fetch(base + '/')
     expect(await res.text()).toBe('<h1>home</h1>')
     const csp = res.headers.get('content-security-policy')
-    expect(csp).toContain("script-src 'self' https://sathi.example;")
+    expect(csp).toContain("script-src 'self' https://sathi.example 'wasm-unsafe-eval';")
     expect(csp).toContain("connect-src 'self' https://sathi.example;")
     expect(csp).toContain("media-src 'self' blob:;")
     expect(await (await fetch(base + '/index.html')).text()).toBe('<h1>home</h1>')

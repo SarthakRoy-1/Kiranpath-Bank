@@ -108,7 +108,7 @@ describe('policy for Sathi', () => {
   it('adds only the address of Sathi to script-src and connect-src', () => {
     const headers = sathiHeaders('http://sathi.test')
     const csp = headers['Content-Security-Policy']
-    expect(csp).toContain("script-src 'self' http://sathi.test;")
+    expect(csp).toContain("script-src 'self' http://sathi.test 'wasm-unsafe-eval';")
     expect(csp).toContain("connect-src 'self' http://sathi.test;")
     expect(csp).toContain("media-src 'self' blob:;")
     expect(headers['Permissions-Policy']).toBe(HEADERS['Permissions-Policy'])

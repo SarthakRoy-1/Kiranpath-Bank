@@ -42,7 +42,7 @@ export function resolveStatic(root: string, url: string): string | null {
 
 /** The policy that lets the signed-in page load Sathi's script later: only Sathi's own address is added, and its spoken answers (blob: audio) may play. The sign-in page never gets the script itself. */
 export function sathiHeaders(url: string): typeof HEADERS {
-  const csp = HEADERS['Content-Security-Policy'].replace("default-src 'self';", `default-src 'self'; script-src 'self' ${url}; connect-src 'self' ${url}; media-src 'self' blob:;`)
+  const csp = HEADERS['Content-Security-Policy'].replace("default-src 'self';", `default-src 'self'; script-src 'self' ${url} 'wasm-unsafe-eval'; connect-src 'self' ${url}; media-src 'self' blob:;`)
   return { ...HEADERS, 'Content-Security-Policy': csp }
 }
 
