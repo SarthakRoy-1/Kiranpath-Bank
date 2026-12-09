@@ -16,7 +16,7 @@ const MOST_HASHING = 4
 // The OWASP scrypt setting.
 const COST = { N: 2 ** 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 }
 
-export type AuthError = SignupError | 'accountExists' | 'loginWrong' | 'tooManyTries'
+export type AuthError = SignupError | 'accountExists' | 'loginWrong' | 'noAccount' | 'tooManyTries'
 /** What the page is told about the person signed in. Contact details are masked. */
 export interface User { name: string; email: string; phone: string }
 export interface SignedIn { token: string; user: User }
@@ -101,7 +101,8 @@ export function openAuth(db: Db, now: () => number = Date.now) {
       if (!row || !timingSafeEqual(hash, row.hash)) {
         if (failures.size > 1000) failures.clear()
         failures.set(key, { count: (failed?.count ?? 0) + 1, until: now() + LOCK_MS })
-        return { error: 'loginWrong' }
+        // Owner's choice: an unknown email or number is told so (the page offers sign-up), which shows who has an account. Fine for made-up demo data.
+        return { error: row ? 'loginWrong' : 'noAccount' }
       }
       failures.delete(key)
       return start(row)

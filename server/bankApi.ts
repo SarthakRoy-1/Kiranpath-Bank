@@ -6,7 +6,7 @@ import type { Connector } from './sathiConnector.ts'
 
 const MAX_BODY = 2048
 const COOKIE = 'kp_session'
-const STATUS: Partial<Record<AuthError, number>> = { accountExists: 409, loginWrong: 401, tooManyTries: 429 }
+const STATUS: Partial<Record<AuthError, number>> = { accountExists: 409, loginWrong: 401, noAccount: 404, tooManyTries: 429 }
 
 /** Counts requests per address. */
 function limiter(perMinute: number) {

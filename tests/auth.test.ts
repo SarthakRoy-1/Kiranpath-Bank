@@ -77,7 +77,7 @@ describe('accounts and sessions', () => {
     expect(await auth.signup({ ...form, email: 'b@example.com', confirmEmail: 'b@example.com' })).toEqual({ error: 'accountExists' })
   })
 
-  it('signs in with email or phone, shows masked details, and says the same for any wrong sign-in', async () => {
+  it('signs in with email or phone, shows masked details, and tells an unknown account from a wrong password', async () => {
     const { auth } = await open()
     await auth.signup(form)
     for (const who of ['Test.Person@Example.com', '+91 9000000001']) {
@@ -85,7 +85,7 @@ describe('accounts and sessions', () => {
       expect(result).toMatchObject({ user: { name: 'Test Person', email: 't••••@example.com', phone: 'XXXXXX0001' } })
     }
     expect(await auth.login(form.email, 'wrong-Password-1')).toEqual({ error: 'loginWrong' })
-    expect(await auth.login('nobody@example.com', PASS)).toEqual({ error: 'loginWrong' })
+    expect(await auth.login('nobody@example.com', PASS)).toEqual({ error: 'noAccount' })
     expect(await auth.login(null, null)).toEqual({ error: 'loginWrong' })
   })
 

@@ -10,6 +10,8 @@ import { logo } from './site.ts'
 const STRENGTH = ['strengthNone', 'strengthWeak', 'strengthFair', 'strengthGood', 'strengthStrong']
 
 let joining = false
+/** What was typed in the sign-in box when no account was found; opens the sign-up form with it filled in. */
+let typed = ''
 
 /** The terms of the demo, opened from the sign-up form. */
 function showTerms(t: Translate) {
@@ -63,15 +65,20 @@ function form(t: Translate, action: string, send: () => Promise<{ user: User } |
   return node
 }
 
-function signInForm(t: Translate, done: (user: User) => void) {
+function signInForm(t: Translate, done: (user: User) => void, noAccount: (typed: string) => void) {
   const who = box('login-id', t('identifierLabel'), { type: 'text', autocomplete: 'username', maxLength: 254 })
   const password = secret(t, 'login-password', t('passwordLabel'), 'current-password')
   return form(t, 'signInButton',
-    () => submit('login', { identifier: who.input.value, password: password.input.value }),
-    () => (who.input.value.trim() && password.input.value ? null : 'loginWrong'), done, who.field, password.field)
+    async () => {
+      const result = await submit('login', { identifier: who.input.value, password: password.input.value })
+      // Nobody signed up with this email or number: the sign-up form opens with it filled in (never the password).
+      if ('error' in result && result.error === 'noAccount') noAccount(who.input.value.trim())
+      return result
+    },
+    () => (who.input.value.trim() && password.input.value ? null : 'loginFill'), done, who.field, password.field)
 }
 
-function signUpForm(t: Translate, done: (user: User) => void) {
+function signUpForm(t: Translate, done: (user: User) => void, typed = '') {
   const name = box('join-name', t('nameLabel'), { type: 'text', autocomplete: 'name', maxLength: 60 })
   const email = box('join-email', t('emailLabel'), { type: 'email', autocomplete: 'email', maxLength: 254 })
   const confirmEmail = box('join-email2', t('confirmEmailLabel'), { type: 'email', autocomplete: 'off', maxLength: 254 })
@@ -79,6 +86,8 @@ function signUpForm(t: Translate, done: (user: User) => void) {
   const password = secret(t, 'join-password', t('passwordLabel'), 'new-password')
   const confirmPassword = secret(t, 'join-password2', t('confirmPasswordLabel'), 'new-password')
   const consent = el('input', { type: 'checkbox', id: 'join-consent' })
+  if (typed.includes('@')) email.input.value = typed
+  else if (/^\+?[\d\s-]{10,16}$/.test(typed)) phone.input.value = typed
 
   const readTerms = el('button', { type: 'button', id: 'read-terms', className: 'link', textContent: t('termsLink') })
   readTerms.onclick = () => showTerms(t)
@@ -140,11 +149,13 @@ export function loginScreen(pack: Pack, lang: Lang, options: { server: boolean; 
     const other = el('button', { type: 'button', id: 'auth-switch', className: 'link', textContent: t(joining ? 'haveAccount' : 'noAccount') })
     other.onclick = () => {
       joining = !joining
+      typed = ''
       draw()
       card.querySelector('input')?.focus()
     }
     card.replaceChildren(logo(), el('h1', { tabIndex: -1, textContent: t(joining ? 'signUpTitle' : 'signInTitle') }), notice,
-      el('p', { className: 'hint', textContent: t('authNote') }), (joining ? signUpForm : signInForm)(t, onDone), other)
+      el('p', { className: 'hint', textContent: t('authNote') }), typed ? el('p', { className: 'hint', textContent: t('noAccountFound'), role: 'status' }) : '',
+      joining ? signUpForm(t, onDone, typed) : signInForm(t, onDone, (said) => { joining = true; typed = said; draw(); card.querySelector('input')?.focus() }), other)
   }
   draw()
   // Shown beside the form where the screen is wide enough.
