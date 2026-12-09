@@ -24,7 +24,7 @@ const WORDS = {
 
 export function sathiVoiceCard(lang: Lang): Node | null {
   const sathi = (window as { sathi?: SathiVoices }).sathi
-  if (!sathi) return null
+  if (!sathi?.voices) return null
   const now = sathi.get()
   const name = (id: string) => id[0].toUpperCase() + id.slice(1)
   const speaker = el('select', { id: 'sathi-speaker' }, ...sathi.voices.map((v) => {

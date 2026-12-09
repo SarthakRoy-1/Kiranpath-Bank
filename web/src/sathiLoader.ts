@@ -2,7 +2,7 @@
 // Logging out or locking reloads the page, which removes Sathi. Without Sathi (or a server) nothing happens.
 let loaded = false
 
-export async function loadSathi(): Promise<void> {
+export async function loadSathi(who?: { name: string; email: string } | null): Promise<void> {
   if (loaded) return
   loaded = true
   try {
@@ -14,6 +14,8 @@ export async function loadSathi(): Promise<void> {
     script.src = `${url}/sathi.js`
     script.dataset.token = token
     script.dataset.tokenUrl = '/api/sathi-token'
+    // So Sathi can greet this customer by name and show the walkthrough once. Only the name and the masked sign-in id are given.
+    if (who?.name) Object.assign(script.dataset, { name: who.name, user: who.email })
     document.body.append(script)
   } catch {
     // The bank works without Sathi.

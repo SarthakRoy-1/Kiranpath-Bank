@@ -4,6 +4,7 @@ import type { BankPage, Tab } from './bankUi.ts'
 import { LANGS } from './journey.ts'
 import { el } from './dom.ts'
 import { icon } from './icons.ts'
+import { sathiSettingsCard } from './sathiSettings.ts'
 import { sathiVoiceCard } from './sathiVoice.ts'
 import { card, disclosure, rows, safetyRows, steps, terms } from './site.ts'
 
@@ -40,7 +41,7 @@ export function settings({ pack, lang, setLang }: BankPage): Node[] {
   return [
     el('h2', { className: 'group', textContent: t('preferences') }),
     card(t('language'), el('div', { className: 'chips' }, ...chips)),
-    ...[sathiVoiceCard(lang)].filter((n): n is Node => n !== null),
+    ...[sathiSettingsCard(lang), sathiVoiceCard(lang)].filter((n): n is Node => n !== null),
     menu([['card', t('cardControls'), '#cards'], ['bell', t('navAlerts'), '#alerts']]),
     el('h2', { className: 'group', textContent: t('support') }),
     menu([['help', t('navHelp'), '#help'], ['file', t('docsTitle'), '#help/papers'], ['list', t('faqTitle'), '#help/questions'], ['shield', t('safetyTitle'), '#help/safety']]),

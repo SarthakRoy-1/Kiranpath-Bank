@@ -79,6 +79,8 @@ function bottomBar(page: BankPage): HTMLElement {
   })
   const nav = el('nav', { className: 'app-nav' }, el('div', { className: 'nav-brand wide-only' }, logo(), el('strong', { textContent: page.pack.app })), ...links)
   nav.setAttribute('aria-label', page.pack.app)
+  // Sathi's walkthrough lights this up and reads these words.
+  Object.assign(nav.dataset, { sathiTour: 'Home, cards, payments and more are here.', sathiTourEn: 'These are your main pages: home, cards, payments and more. Just tell me where you want to go.', sathiTourHi: 'ये आपके मुख्य पेज हैं: होम, कार्ड, भुगतान और बहुत कुछ। बस बताइए कि कहाँ जाना है।' })
   return nav
 }
 
@@ -89,6 +91,7 @@ function balancePanel(page: BankPage): HTMLElement {
   const label = el('span', { textContent: t('viewBalance') })
   const toggle = el('button', { type: 'button', className: 'balance' }, label, icon('eye'))
   toggle.setAttribute('aria-pressed', 'false')
+  Object.assign(toggle.dataset, { sathiTour: 'Your balance is hidden until you tap here.', sathiTourEn: 'Your balance stays hidden until you tap here. I can read it out when you ask.', sathiTourHi: 'आपका बैलेंस यहाँ दबाने तक छिपा रहता है। कहेंगे तो मैं पढ़कर सुना दूँगा।' })
   toggle.onclick = () => {
     const shown = toggle.getAttribute('aria-pressed') === 'false'
     toggle.setAttribute('aria-pressed', String(shown))

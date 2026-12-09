@@ -308,7 +308,7 @@ function render() {
 async function signIn(who: User | null) {
   user = who
   // Sathi is asked for at once, while the account data loads, so it appears with the page and not after it.
-  void loadSathi()
+  void loadSathi(who)
   store = await openStore(pack)
   signedIn = true
   // A new page starts at its top, at once.
