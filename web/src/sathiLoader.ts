@@ -4,7 +4,8 @@ import { signOut } from './authClient.ts'
 
 let loaded = false
 
-export async function loadSathi(who?: { name: string; email: string } | null): Promise<void> {
+/** `ready` is called once Sathi has connected, which can be after the page was drawn: a settings page drawn before then is drawn again. */
+export async function loadSathi(who?: { name: string; email: string } | null, ready?: () => void): Promise<void> {
   if (loaded) return
   loaded = true
   try {
@@ -21,6 +22,11 @@ export async function loadSathi(who?: { name: string; email: string } | null): P
     // Sathi did not recognise the voice: sign out, so the bank's own screen asks for the password. Sathi never sees it.
     Object.assign(window, { sathiVerify: () => { void signOut().then(() => location.reload()); return true } })
     document.body.append(script)
+    let tries = 0
+    const wait = setInterval(() => {
+      if ((window as { sathi?: { prefs?: unknown } }).sathi?.prefs) (clearInterval(wait), ready?.())
+      else if (++tries > 60) clearInterval(wait)
+    }, 500)
   } catch {
     // The bank works without Sathi.
   }
