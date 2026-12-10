@@ -12,7 +12,7 @@ import { openStore } from './bankStore.ts'
 import type { Store } from './bankStore.ts'
 import { sampleScore } from './score.ts'
 import { loginScreen } from './login.ts'
-import { signOut, whoAmI } from './authClient.ts'
+import { forgetSathi, signOut, whoAmI } from './authClient.ts'
 import type { User } from './authClient.ts'
 import { loadSathi } from './sathiLoader.ts'
 import { markIdle, takeIdle, watchIdle } from './idle.ts'
@@ -344,7 +344,10 @@ try {
   server = session.server
   // Still signed in from before a reload.
   if (session.user) await signIn(session.user)
-  else render()
+  else {
+    forgetSathi()
+    render()
+  }
   welcome(pack, () => lang, (next) => {
     if (signedIn) next()
     else afterSignIn = next

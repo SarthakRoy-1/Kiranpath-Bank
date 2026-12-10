@@ -28,8 +28,19 @@ export async function submit(path: 'signup' | 'login', body: object): Promise<{ 
   }
 }
 
+/** Sathi forgets the conversation: signed out, locked for being idle, or the session has run out. */
+export function forgetSathi(): void {
+  try {
+    ;(window as { sathi?: { forget?: () => void } }).sathi?.forget?.()
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith('sathi-log-')) sessionStorage.removeItem(key)
+  } catch {
+    // No window or storage blocked: nothing was kept.
+  }
+}
+
 /** Ends the session on the server. If it cannot be reached, the session still runs out by itself. */
 export async function signOut(): Promise<void> {
+  forgetSathi()
   try {
     await send('logout', {})
   } catch {

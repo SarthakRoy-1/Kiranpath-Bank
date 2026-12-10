@@ -1,4 +1,5 @@
 // Where the bank pages keep the account: the server's database, or this page's memory when there is no server.
+import { forgetSathi } from './authClient.ts'
 import { applyAction, openAccount, takeState } from './account.ts'
 import type { Account, BankAction, Refusal } from './account.ts'
 import type { Pack } from './journey.ts'
@@ -29,7 +30,7 @@ export async function openStore(pack: Pack): Promise<Store> {
       try {
         const response = await call({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(action) })
         // The session has run out: start again from the sign-in.
-        if (response.status === 401) location.reload()
+        if (response.status === 401) forgetSathi(), location.reload()
         if (!response.ok) return 'bankOffline'
         const { refusal, state } = await response.json()
         takeState(account, state)
